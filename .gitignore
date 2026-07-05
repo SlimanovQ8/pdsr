@@ -1,14 +1,15 @@
 # Briefing pack — local only, never pushed
-pdsr_briefing/
+/pdsr_briefing/
 
 # Raw recordings — governed separately, never in the repo (01_DATA.md §4)
-audios/
+/audios/
+/audios.zip
 
-# Pipeline outputs
-data/
-runs/
-reports/
-deploy/
+# Pipeline outputs (root-anchored so pdsr/data the *package* is not ignored)
+/data/
+/runs/
+/reports/
+/deploy/
 
 # Python
 __pycache__/
