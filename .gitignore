@@ -1,0 +1,35 @@
+# Briefing pack — local only, never pushed
+pdsr_briefing/
+
+# Raw recordings — governed separately, never in the repo (01_DATA.md §4)
+audios/
+
+# Pipeline outputs
+data/
+runs/
+reports/
+deploy/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets / environment
+.env
+
+# ML caches
+wandb/
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

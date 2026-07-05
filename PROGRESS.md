@@ -1,0 +1,86 @@
+# PROGRESS — pdsr (Personalized Dysarthric Speech Recognition Using Transfer Learning)
+
+**Status:** All 8 briefing docs read. Raw data audited and repaired (740 files, filenames now fully consistent). Git repo initialized. Python 3.12 installing. No pipeline code written. **Awaiting your "go".**
+**Last updated:** 2026-07-05
+
+---
+
+## (a) Goal, in my own words
+
+Take a strong pre-trained ASR model and make it reliably transcribe *your* voice — English isolated words spoken with dysarthria — using parameter-efficient fine-tuning on the ~740 recordings you made, since off-the-shelf models are trained on typical speech and fail on yours. Whisper-medium is the primary backbone (adapted with LoRA and AdaLoRA, ~1 % trainable params), wav2vec2-large-960h is the secondary comparison (zero-shot, plus a top-4-layer conventional fine-tune as the non-PEFT reference guarding against Huber 2026's finding that LoRA can underperform full FT at n=1). Every configuration is measured on WER, CER, semantic similarity, and real-time factor, with fine-tuned rows run over three seeds, and the pipeline emits a ready-to-paste results table for your KU project chapter. Voiced disfluencies are part of the target signal and are never removed; only leading/trailing silence is trimmed.
+
+## (b) The five experimental configurations (+ one optional)
+
+| # | Config | Model | Adaptation | Trainable | Role |
+|---|---|---|---|---|---|
+| 1 | `whisper_medium_zeroshot.yaml` | openai/whisper-medium | none | 0 % | Reference point for everything |
+| 2 | `wav2vec2_large_zeroshot.yaml` | facebook/wav2vec2-large-960h | none | 0 % | Justifies Whisper as primary |
+| 3 | `whisper_medium_lora.yaml` | openai/whisper-medium | LoRA r=8, α=16, q/k/v/out proj, encoder+decoder | ≈1 % | Standard PEFT baseline |
+| 4 | `whisper_medium_adalora.yaml` | openai/whisper-medium | AdaLoRA init_r=12→target_r=8, `total_step` set at runtime | ≈1 % | Wagner 2025 replication — expected best |
+| 5 | `wav2vec2_large_top4ft.yaml` | facebook/wav2vec2-large-960h | top-4 Transformer layers + CTC head, conv encoder + bottom 20 layers frozen | ≈15 % | Non-PEFT reference (Huber 2026 guard) |
+| 6 (optional, week 4) | `whisper_medium_adalora_aug.yaml` | whisper-medium + AdaLoRA | + audiomentations (train only) | ≈1 % | Does augmentation add anything? |
+
+Every fine-tuned row (3, 4, 5, and 6 if run) uses seeds 1337 / 2024 / 42, reported mean ± std. Zero-shot rows run once (deterministic at temperature 0).
+
+**Split design** (`01_DATA.md` §6): 80 % train / 10 % dev / 10 % test (~592/74/74 at 740 files), stratified by category **and** session, assigned by a stable hash of `(session, category, filename)` — no RNG — so re-running `prepare` always reproduces the same split. Hashes logged to `data/processed/split_hashes.json`; test is frozen and never used for tuning.
+
+## (c) File structure I will create
+
+At this workspace root (see open question 1):
+
+```
+├── pyproject.toml / requirements.txt / .gitignore / .env.example / README.md
+├── configs/                  # the 6 YAMLs above
+├── data/
+│   ├── raw/                  # gitignored; audios/ is consumed read-only via --raw
+│   └── processed/{train,dev,test}/  + manifests + split_hashes.json
+├── pdsr/
+│   ├── __main__.py, cli.py   # typer: prepare / train / eval / report / inspect / export
+│   ├── config.py             # pydantic RunConfig, extra="forbid"
+│   ├── data/                 # prepare.py, dataset.py, augment.py, splits.py
+│   ├── models/               # registry.py, whisper_peft.py, wav2vec2_finetune.py
+│   ├── train.py, evaluate.py, report.py
+│   ├── metrics/              # wer_cer.py, semantic.py, rtf.py
+│   └── utils/                # seeding.py, logging.py, io.py
+├── tests/                    # test_config.py, test_splits.py, test_metrics.py, fixtures/tiny.wav
+├── runs/                     # gitignored
+└── reports/                  # gitignored
+```
+
+Build order = `04_PIPELINE.md` §12 exactly: utils → config → data → models → metrics → train/eval → report → CLI → configs → README, tests green before each next step.
+
+## (d) Open questions
+
+1. ~~**Repo root.**~~ **Resolved 2026-07-05:** git repo initialized at the workspace root. `pdsr_briefing/` and `audios/` are gitignored. No remote configured; nothing gets pushed.
+2. ~~**`charge` vs `charger`.**~~ **Resolved 2026-07-05:** intended word is `charge`. `audios/1/technology_and_devices/charger_01.wav` renamed to `charge_01.wav` (rename authorized by Sulaiman — the read-only rule for `audios/` remains in force for the *pipeline code*).
+3. ~~**Python version.**~~ **Resolved 2026-07-05:** Python 3.12 installed via winget. Code targets 3.11+ as the constraints require.
+4. **Resample warnings** — still open. `01_DATA.md` §2 says to "log a warning listing the offending file" for every non-16 kHz WAV, but 695 of 740 files are offending, i.e. 695 warning lines on every `prepare` run. Default is what the doc says. My proposal: one summary warning with the count + the full per-file list written to `data/processed/resample_report.json`. Silence = doc behavior.
+
+## Data audit — what's actually on disk vs `01_DATA.md`
+
+Verified before writing this file:
+
+- ✅ Exactly **740 WAVs**: 185 per session × 4 sessions, all 9 canonical categories present in every session, no rogue category directories.
+- ⚠️ **Sample rates don't match the spec.** Only 45 files are 16 kHz mono as specified. **689 files are 44.1 kHz mono**, 5 are 16 kHz *stereo*, 1 is 44.1 kHz stereo. The spec already mandates resampling in `prepare` (`01_DATA.md` §2), so no design change — but see open question 4 about how to log 695 offending files.
+- ✅ **Filename anomalies — all repaired 2026-07-05** (renames authorized by Sulaiman):
+  - `1/technology_and_devices/charger_01.wav` → `charge_01.wav` (intended word: charge)
+  - `1/time/week_014.wav` → `week_01.wav` (malformed suffix)
+  - `3/numbers/fifty.wav` → `fifty_03.wav` (missing suffix)
+  - `4/questions_and_connectors/because.wav` → `because_04.wav` (missing suffix)
+  - `4/time/now_04 .wav` → `now_04.wav` (trailing space)
+  - `2/technology_and_devices/buttion_02.wav` → `button_02.wav` (typo, found in second audit pass)
+  - `4/greetings_and_social/nsme_04.wav` → `name_04.wav` (typo, found in second audit pass)
+
+  Post-repair verification: all 740 stems match `word_0N`, all 4 sessions contain the identical 185 words, and every word sits in the same category in all sessions.
+- ⚠️ Take-number suffixes do **not** consistently match the session directory (e.g. session 1 contains `_02`/`_03`/`_04` suffixes; session 3 contains `_05`). Per `01_DATA.md` §4 the session comes from the directory name, so suffixes are ignored as metadata.
+- ✅ All stems are single words after suffix stripping — no multi-word transcripts to worry about yet.
+
+## Decisions made without asking (conservative picks, per `06_CONSTRAINTS.md` §1)
+
+- **Transcript rule:** filename stem → trim whitespace → strip one trailing `_<digits>` → lowercase. (The anomalies it was designed around are now repaired, but the rule stays as a safety net for future recordings.)
+- **Resample conversion:** everything converted to 16 kHz mono 16-bit in `prepare` — this part is spec-mandated. (Only the *logging format* is open — question 4.)
+- **`audios/` treated as read-only** in every code path, as required.
+
+## What happens on "go"
+
+Steps 1–10 of `04_PIPELINE.md` §12, tests before/alongside code at each step, pytest output pasted in chat after each step, logical commits, this file updated as steps complete.
