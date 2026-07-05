@@ -1,7 +1,50 @@
 # PROGRESS — pdsr (Personalized Dysarthric Speech Recognition Using Transfer Learning)
 
-**Status:** All 8 briefing docs read. Raw data audited and repaired (740 files, filenames now fully consistent). Git repo initialized. Python 3.12 installing. No pipeline code written. **Awaiting your "go".**
+**Status:** Pipeline built — all 10 steps of `04_PIPELINE.md` §12 complete. Full test suite green (82 passed, 0 failed). Nothing committed yet (on hold at Sulaiman's request). Remaining: end-to-end run of `prepare` on the real `audios/`, adversarial code review, commits, then the actual experiments.
 **Last updated:** 2026-07-05
+
+## Build-time decisions not spelled out in the docs (06_CONSTRAINTS.md §1)
+
+1. **Training schedules made coherent with the real data size.** The example
+   train block in `03_EXPERIMENTS.md` §2 (epochs 3, eval_every 200) is
+   internally inconsistent at our scale: 592 train files at effective batch 16
+   gives ~37 optimizer steps/epoch, so 3 epochs ≈ 111 steps — `eval_every: 200`
+   would never fire (no dev evals, no early stopping, no best-checkpoint
+   selection) and AdaLoRA's calibrated `tinit=200/tfinal=1000` schedule from
+   `02_MODELS.md` §4 could never run. The configs now use: LoRA/top-4 FT →
+   epochs 20, eval_every 40, patience 3; AdaLoRA → epochs 35 (~1295 steps so
+   tfinal=1000 fits), eval_every 40, early stopping disabled so the budget
+   schedule always completes (best checkpoint still picked by dev WER). All
+   PEFT hyperparameters from `02_MODELS.md` are unchanged.
+2. **AdaLoRA schedule fields added to the config schema** (`tinit`, `tfinal`,
+   `delta_t`, `beta1`, `beta2`) with the exact `02_MODELS.md` §4 values as
+   defaults, so they are visible and overridable per config instead of buried
+   in code. `total_step` is always computed at runtime.
+3. **Zero-shot rows bootstrap their run dir via `pdsr eval --config`** —
+   they have no training step, but `report` needs a `runs/<id>/metrics.json`
+   for every row. `pdsr train` on a zero-shot config creates the dir and
+   politely refuses to train.
+4. **Dev WER for the results table** comes from the best dev WER recorded
+   during training (`train_summary.json`); an explicit `pdsr eval --split dev`
+   writes `metrics_dev.json` which takes precedence. `metrics.json` always
+   holds the frozen-test numbers.
+5. **`transformers 5.13` / `datasets 5.0` / `peft 0.19`** (latest stable per
+   `04_PIPELINE.md` §9 guidance) instead of the doc's 2024-era minimums; the
+   whole suite is tested against them. `pyarrow` is pinned to 21.x because
+   24.0 crashes with a Windows access violation when imported after torch
+   (found while testing; comment in requirements.txt).
+6. **Resample warnings follow the doc's letter** (one warning per offending
+   file, ~695 lines on the first real `prepare`) *plus* a machine-readable
+   `resample_report.json`. Say the word if you want the summary-only form.
+7. **wav2vec2 loads with `ctc_zero_infinity=True`** — numerics guard against
+   infinite CTC loss on very short (single-word) inputs; not an ML change.
+8. **Silence trim uses frame_length=512/hop=128** at 16 kHz instead of
+   librosa defaults (2048/512), which quantize the trim boundary by up to
+   128 ms and would blur the spec's exact 200 ms pad.
+9. **`pdsr train` refuses to overwrite a finished run dir** (no `--force` on
+   train per the CLI spec) — delete the dir or change run_id/seed.
+
+## Historical status (pre-build)
 
 ---
 

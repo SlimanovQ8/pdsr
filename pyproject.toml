@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdsr"
+version = "0.1.0"
+description = "Personalized Dysarthric Speech Recognition Using Transfer Learning (KU MSc project)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sulaiman Almaamari" }]
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = { find = { include = ["pdsr*"] } }
+
+[tool.setuptools.dynamic]
+dependencies = { file = "requirements.txt" }
+
+[project.scripts]
+pdsr = "pdsr.cli:app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+# typer's Option-in-default pattern is the documented CLI idiom
+"pdsr/cli.py" = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: tests that download models or take minutes (deselect with '-m \"not slow\"')",
+]

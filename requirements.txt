@@ -1,0 +1,25 @@
+# Versions actually installed and tested on 2026-07-05 (04_PIPELINE.md §9).
+# torch was installed from the cu124 index on Windows:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+torch>=2.6.0
+transformers>=5.13.0
+peft>=0.19.1
+datasets>=5.0.0
+accelerate>=1.14.0
+jiwer>=4.0.0
+sentence-transformers>=5.6.0
+audiomentations>=0.43.1
+librosa>=0.11.0
+soundfile>=0.14.0
+soxr>=0.5.0
+pydantic>=2.13.4
+typer>=0.26.8
+pyyaml>=6.0.3
+tensorboard>=2.21.0
+tqdm>=4.68.3
+python-dotenv>=1.2.2
+pytest>=9.1.1
+ruff>=0.15.20
+# pyarrow 24 crashes with an access violation on Windows when imported after
+# torch (torch -> datasets -> pyarrow.dataset DLL conflict); 21.x is clean.
+pyarrow>=21.0.0,<22
