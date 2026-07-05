@@ -46,12 +46,31 @@ def _collect(runs_root: Path) -> list[dict]:
         entry["config"] = read_yaml(cfg_path)
         dev_metrics = run_dir / "metrics_dev.json"
         if dev_metrics.exists():
-            entry["dev_wer"] = read_json(dev_metrics)["wer"]
-        else:
-            summary = run_dir / "train_summary.json"
-            entry["dev_wer"] = read_json(summary).get("best_dev_wer") if summary.exists() else None
+            entry["dev_wer_eval"] = read_json(dev_metrics)["wer"]
+        summary = run_dir / "train_summary.json"
+        entry["dev_wer_train"] = (
+            read_json(summary).get("best_dev_wer") if summary.exists() else None
+        )
         runs.append(entry)
     return runs
+
+
+def _group_dev_wers(group: list[dict]) -> list[float | None]:
+    """Dev WERs for one config, from a single consistent source.
+
+    ``metrics_dev.json`` (post-hoc beam eval) is used only when every seed
+    has one; otherwise the in-training best dev WER is used for all seeds —
+    mixing the two quantities in one mean would be meaningless.
+    """
+    if all("dev_wer_eval" in r for r in group):
+        return [r["dev_wer_eval"] for r in group]
+    if any("dev_wer_eval" in r for r in group):
+        logger.warning(
+            "%s: metrics_dev.json exists for some seeds only — using in-training "
+            "dev WER for all seeds for consistency",
+            group[0]["config"].get("run_id", "?"),
+        )
+    return [r["dev_wer_train"] for r in group]
 
 
 def _fmt(values: list[float | None], decimals: int) -> str:
@@ -77,9 +96,14 @@ def generate_report(runs_root: Path, out_path: Path) -> None:
             f"no runs with metrics.json under {runs_root} — evaluate something first"
         )
 
+    # Group by the config's run_id, not the raw config_path string: the same
+    # experiment run on Windows and Linux (or via absolute vs relative
+    # --config) records different path strings but the same run_id.
     groups: dict[str, list[dict]] = {}
     for run in runs:
-        groups.setdefault(run["metrics"]["config_path"], []).append(run)
+        groups.setdefault(run["config"].get("run_id", run["metrics"]["config_path"]), []).append(
+            run
+        )
 
     header = (
         "| Model | Adaptation | Trainable % | Dev WER | Test WER | Test CER | Semantic | RTF |\n"
@@ -87,7 +111,7 @@ def generate_report(runs_root: Path, out_path: Path) -> None:
     )
     rows = []
     detail_rows = []
-    for config_path, group in sorted(groups.items()):
+    for group_key, group in sorted(groups.items()):
         cfg = group[0]["config"]
         model_label = MODEL_LABELS.get(cfg["model"]["key"], cfg["model"]["key"])
         adaptation = _adaptation_label(cfg)
@@ -95,13 +119,11 @@ def generate_report(runs_root: Path, out_path: Path) -> None:
         if cfg["adaptation"]["type"] != "none" and n_seeds < 3:
             logger.warning(
                 "%s has only %d seed(s) — 03_EXPERIMENTS.md §5 requires 3 for the paper",
-                config_path,
+                group_key,
                 n_seeds,
             )
         trainable_pct = _fmt([r["metrics"]["trainable_pct"] for r in group], 1)
-        dev_wer = (
-            "—" if cfg["adaptation"]["type"] == "none" else _fmt([r["dev_wer"] for r in group], 1)
-        )
+        dev_wer = "—" if cfg["adaptation"]["type"] == "none" else _fmt(_group_dev_wers(group), 1)
         rows.append(
             f"| {model_label} | {adaptation} | {trainable_pct} % | {dev_wer} | "
             f"{_fmt([r['metrics']['wer'] for r in group], 1)} | "

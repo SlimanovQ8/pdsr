@@ -91,12 +91,22 @@ def attach_wav2vec2_transform(dataset: Dataset, processor: Any, augment: bool = 
 class DataCollatorSpeechSeq2SeqWithPadding:
     """Pads Whisper log-Mel features and label ids separately (04_PIPELINE.md §4).
 
-    Label padding is replaced with -100 so it is ignored by the loss; a
-    leading BOS is stripped if the tokenizer already added it (otherwise the
-    model would learn to emit it twice).
+    Label padding is replaced with -100 so it is ignored by the loss. The
+    leading ``<|startoftranscript|>`` is stripped from labels because the
+    model's ``shift_tokens_right`` re-prepends it — leaving it in would train
+    on a double-SOT prompt that never occurs at generation time. The strip
+    must compare against ``decoder_start_token_id`` (50258), NOT
+    ``bos_token_id`` (which for Whisper is ``<|endoftext|>``, 50257).
     """
 
     processor: Any
+    decoder_start_token_id: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.decoder_start_token_id is None:
+            self.decoder_start_token_id = self.processor.tokenizer.convert_tokens_to_ids(
+                "<|startoftranscript|>"
+            )
 
     def __call__(self, features: list[dict[str, Any]]) -> dict[str, torch.Tensor]:
         input_features = [{"input_features": f["input_features"]} for f in features]
@@ -105,7 +115,7 @@ class DataCollatorSpeechSeq2SeqWithPadding:
         label_features = [{"input_ids": f["labels"]} for f in features]
         labels_batch = self.processor.tokenizer.pad(label_features, return_tensors="pt")
         labels = labels_batch["input_ids"].masked_fill(labels_batch.attention_mask.ne(1), -100)
-        if (labels[:, 0] == self.processor.tokenizer.bos_token_id).all().cpu().item():
+        if (labels[:, 0] == self.decoder_start_token_id).all().cpu().item():
             labels = labels[:, 1:]
         batch["labels"] = labels
         return batch

@@ -25,7 +25,10 @@ logger = get_logger(__name__)
 
 def _load_run_config(run_dir: Path) -> tuple[RunConfig, str]:
     resolved = read_json_or_yaml(run_dir / "config.yaml")
-    config_path = resolved.pop("config_path", "unknown")
+    config_path = resolved.pop("config_path", "unknown").replace("\\", "/")
+    # Tolerate run dirs written before paths were stored in POSIX form
+    if isinstance(resolved.get("data", {}).get("processed_dir"), str):
+        resolved["data"]["processed_dir"] = resolved["data"]["processed_dir"].replace("\\", "/")
     return RunConfig.model_validate(resolved), config_path
 
 
@@ -117,6 +120,11 @@ def evaluate(
     import soundfile as sf
     import torch
 
+    if run_dir is not None and config_path is not None:
+        raise ValueError(
+            "--run and --config are mutually exclusive; --config is only for "
+            "bootstrapping zero-shot rows"
+        )
     if run_dir is None:
         if config_path is None:
             raise ValueError("provide --run or --config")
@@ -128,7 +136,7 @@ def evaluate(
             )
         run_dir = make_run_dir(cfg, runs_root, config_path)
         write_dataset_card(cfg, run_dir)
-        cfg_source = str(config_path)
+        cfg_source = Path(config_path).as_posix()
     else:
         run_dir = Path(run_dir)
         cfg, cfg_source = _load_run_config(run_dir)
@@ -149,6 +157,16 @@ def evaluate(
     times: list[float] = []
     durations: list[float] = []
     predictions: list[dict] = []
+
+    # Untimed warm-up: absorbs one-time CUDA/cuBLAS/allocator setup so the
+    # first timed sample doesn't bias the mean RTF (03_EXPERIMENTS.md §3).
+    warmup_wave = np.zeros(16_000, dtype=np.float32)
+    if family == "whisper":
+        _transcribe_whisper(model, processor, warmup_wave, device, cfg.eval.beam_size)
+    else:
+        _transcribe_wav2vec2(model, processor, warmup_wave, device)
+    if device == "cuda":
+        torch.cuda.synchronize()
 
     for row in dataset:
         waveform, _sr = sf.read(row["audio_path"], dtype="float32")

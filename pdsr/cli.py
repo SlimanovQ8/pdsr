@@ -60,6 +60,13 @@ def eval(
     runs: Path = typer.Option(Path("runs"), help="Runs root (for --config mode)"),
 ) -> None:
     """Evaluate a run (or a zero-shot config) on a split."""
+    if run is not None and config is not None:
+        typer.echo(
+            "--run and --config are mutually exclusive; --config is only for zero-shot evaluation",
+            err=True,
+        )
+        raise typer.Exit(2)
+
     from pdsr.evaluate import evaluate as run_eval
 
     metrics = run_eval(run, config_path=config, split=split, runs_root=runs)

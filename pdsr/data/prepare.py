@@ -105,7 +105,13 @@ def discover(raw: Path) -> list[RawRecording]:
                     f"{session} — canonical categories are listed in 01_DATA.md §3; "
                     "rename the folder or update the enum after discussing it"
                 )
-            for wav in sorted(category_dir.glob("*.wav")):
+            # suffix.lower() instead of glob: glob is case-insensitive on
+            # Windows but case-sensitive on Linux, which would silently give
+            # the two platforms different corpora and different splits.
+            wavs = sorted(
+                p for p in category_dir.iterdir() if p.is_file() and p.suffix.lower() == ".wav"
+            )
+            for wav in wavs:
                 stem = wav.stem
                 recordings.append(
                     RawRecording(
@@ -176,16 +182,20 @@ def process_audio(path: Path) -> ProcessedAudio:
         resampled_from = sr
 
     duration_pretrim = len(mono) / TARGET_SR
-    # frame/hop tightened for 16 kHz: default 2048/512 quantizes the boundary
-    # by up to 128 ms, which would blur the exact 200 ms pad the spec asks for
-    _, (start, end) = librosa.effects.trim(
-        mono, top_db=TRIM_TOP_DB, frame_length=512, hop_length=128
-    )
-    pad = int(TRIM_PAD_S * TARGET_SR)
-    if end <= start:
-        logger.warning("%s appears fully silent at -%d dB; keeping it untrimmed", path, TRIM_TOP_DB)
+    # Silence must be detected on absolute level: librosa.effects.trim
+    # measures dB relative to the file's own peak, so an all-silent file
+    # never reports an empty voiced interval.
+    peak = float(np.max(np.abs(mono))) if mono.size else 0.0
+    if peak < 1e-4:  # ~-80 dBFS: effectively silent or corrupt
+        logger.warning("%s appears fully silent; keeping it untrimmed — check the recording", path)
         trimmed = mono
     else:
+        # frame/hop tightened for 16 kHz: default 2048/512 quantizes the
+        # boundary by up to 128 ms, blurring the exact 200 ms pad of the spec
+        _, (start, end) = librosa.effects.trim(
+            mono, top_db=TRIM_TOP_DB, frame_length=512, hop_length=128
+        )
+        pad = int(TRIM_PAD_S * TARGET_SR)
         trimmed = mono[max(0, start - pad) : min(len(mono), end + pad)]
     return ProcessedAudio(
         samples=trimmed,

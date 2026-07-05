@@ -1,7 +1,30 @@
 # PROGRESS — pdsr (Personalized Dysarthric Speech Recognition Using Transfer Learning)
 
-**Status:** Pipeline built — all 10 steps of `04_PIPELINE.md` §12 complete. Full test suite green (82 passed, 0 failed). Nothing committed yet (on hold at Sulaiman's request). Remaining: end-to-end run of `prepare` on the real `audios/`, adversarial code review, commits, then the actual experiments.
+**Status:** Pipeline built, tested (86 tests incl. e2e smoke), committed. Real data prepared: 740 files → 592 train / 80 dev / 68 test (28.2 min audio, split hash `f6080e42c615`). **Rows 1–2 of the results table are done with real numbers** (see below). Remaining: adversarial-review fixes if any, then the 9 fine-tuning runs (rows 3–5 × 3 seeds) on a 16 GB GPU (Kaggle/Colab).
 **Last updated:** 2026-07-05
+
+## Zero-shot results (real, test split n=68, single seed — deterministic)
+
+| Model | Test WER | Test CER | Semantic | RTF |
+|---|---|---|---|---|
+| Whisper-medium zero-shot | 420.6 % | 397.1 % | 0.266 | 0.48 |
+| wav2vec2-large zero-shot | 148.5 % | 101.9 % | 0.262 | 0.02 |
+
+These are far outside the guess-bands in `03_EXPERIMENTS.md` §7 (30–55 % / 40–70 %),
+so per that section I investigated before accepting them:
+
+- The `wav2vec2.masked_spec_embed MISSING` load warning is a train-time-only
+  parameter, unused at inference — harmless.
+- `predictions.jsonl` shows phonetically plausible errors ("corner"→"CROINE",
+  "bathroom"→"BY HIOM", "about"→"About…" scored 0 %), proving the
+  audio→model→metric chain is correct. The models genuinely fail on the speech.
+- WER >100 % is expected with single-word references: Whisper hallucinates
+  multi-word phrases for short/unclear audio ("always"→"I wish."), and every
+  extra word is an insertion. The §7 bands were optimistic for this severity.
+
+Interpretation for the results chapter: off-the-shelf models are unusable on
+this speaker (semantic ≈ 0.26 is near-random) — this is the personalization
+gap the fine-tuned rows must close.
 
 ## Build-time decisions not spelled out in the docs (06_CONSTRAINTS.md §1)
 

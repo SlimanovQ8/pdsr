@@ -148,7 +148,9 @@ def dump_resolved_config(cfg: RunConfig) -> dict:
     """Serialize a validated config for saving into a run directory.
 
     The saved file reflects CLI overrides (e.g. ``--seed``), not just the
-    input YAML — required by 04_PIPELINE.md §7.
+    input YAML — required by 04_PIPELINE.md §7. Paths are stored in POSIX
+    form so a run dir written on Windows still loads on Linux (Kaggle/Colab).
     """
     data = cfg.model_dump(mode="json")
+    data["data"]["processed_dir"] = cfg.data.processed_dir.as_posix()
     return data

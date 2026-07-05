@@ -40,14 +40,16 @@ def make_run_dir(cfg: RunConfig, runs_root: Path, config_path: Path) -> Path:
             run is never silently overwritten.
     """
     run_dir = runs_root / f"{cfg.run_id}_{cfg.seed}"
-    if (run_dir / "metrics.json").exists() or (run_dir / "adapter").exists():
+    sentinels = ("metrics.json", "adapter", "model", "train_summary.json")
+    if any((run_dir / name).exists() for name in sentinels):
         raise FileExistsError(
             f"{run_dir} already contains results — delete it or use a new run_id/seed"
         )
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "git_sha.txt").write_text(get_git_sha() + "\n", encoding="utf-8")
     resolved = dump_resolved_config(cfg)
-    resolved["config_path"] = str(config_path)
+    # POSIX form so a run dir written on Windows stays loadable on Kaggle/Colab
+    resolved["config_path"] = Path(config_path).as_posix()
     write_yaml(run_dir / "config.yaml", resolved)
     add_file_handler(run_dir / "train.log")
     return run_dir
@@ -144,15 +146,29 @@ def total_optimizer_steps(n_train: int, cfg: RunConfig) -> int:
 def _adalora_callback():
     """Callback driving AdaLoRA's budget schedule inside HF Trainer.
 
-    ``update_and_allocate`` needs gradients, so it must fire before the
-    optimizer clears them: ``on_pre_optimizer_step`` runs after backward and
-    before ``optimizer.step()``/``zero_grad()``.
+    peft's documented order is backward -> optimizer.step() ->
+    update_and_allocate -> zero_grad: the rank masks must be applied AFTER
+    the optimizer step, or the step immediately un-zeroes the pruned entries.
+    ``on_optimizer_step`` fires post-step but before ``zero_grad``, so the
+    importance EMAs still see gradients. Non-finite grads (fp16 overflow
+    steps) are skipped so they cannot permanently corrupt the EMAs.
     """
+    import torch
     from transformers import TrainerCallback
 
     class AdaLoraCallback(TrainerCallback):
-        def on_pre_optimizer_step(self, args, state, control, model=None, **kwargs):
-            model.base_model.update_and_allocate(state.global_step)
+        def on_optimizer_step(self, args, state, control, model=None, **kwargs):
+            grads_finite = all(
+                torch.isfinite(p.grad).all()
+                for n, p in model.named_parameters()
+                if "lora_" in n and p.grad is not None
+            )
+            if grads_finite:
+                model.base_model.update_and_allocate(state.global_step)
+            else:
+                logger.warning(
+                    "step %d: non-finite lora grads, skipping AdaLoRA update", state.global_step
+                )
 
     return AdaLoraCallback()
 
@@ -277,6 +293,10 @@ def _make_ctc_compute_metrics(processor):
         pred_ids = pred.predictions
         if pred_ids.ndim == 3:  # logits slipped through without preprocessing
             pred_ids = np.argmax(pred_ids, axis=-1)
+        # The eval loop concatenates variable-length batches padded with -100;
+        # left unmasked those decode to literal "<unk>" words and inflate WER.
+        pred_ids = pred_ids.copy()
+        pred_ids[pred_ids == -100] = processor.tokenizer.pad_token_id
         hyps = processor.batch_decode(pred_ids)
         refs = processor.batch_decode(label_ids, group_tokens=False)
         return {"wer": wer(refs, hyps), "cer": cer(refs, hyps)}
@@ -288,6 +308,7 @@ def _build_whisper_trainer(cfg, spec, run_dir, train_ds, dev_ds, total_steps, ca
     from transformers import Seq2SeqTrainer, Seq2SeqTrainingArguments
 
     model, processor = load_whisper(spec, cfg.model.language, cfg.model.task)
+    decoder_start_token_id = model.config.decoder_start_token_id
     if cfg.adaptation.type == "lora":
         model = apply_lora(model, cfg.adaptation)
     elif cfg.adaptation.type == "adalora":
@@ -309,7 +330,7 @@ def _build_whisper_trainer(cfg, spec, run_dir, train_ds, dev_ds, total_steps, ca
         args=args,
         train_dataset=train_transformed,
         eval_dataset=dev_transformed,
-        data_collator=DataCollatorSpeechSeq2SeqWithPadding(processor),
+        data_collator=DataCollatorSpeechSeq2SeqWithPadding(processor, decoder_start_token_id),
         compute_metrics=_make_whisper_compute_metrics(processor),
         callbacks=callbacks,
         processing_class=processor.feature_extractor,

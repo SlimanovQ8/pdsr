@@ -23,3 +23,5 @@ ruff>=0.15.20
 # pyarrow 24 crashes with an access violation on Windows when imported after
 # torch (torch -> datasets -> pyarrow.dataset DLL conflict); 21.x is clean.
 pyarrow>=21.0.0,<22
+# required by audiomentations' RoomSimulator (01_DATA.md §9 augmentation)
+pyroomacoustics>=0.7

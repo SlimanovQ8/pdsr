@@ -21,11 +21,13 @@ def make_run(
     adaptation: str = "lora",
     best_dev_wer: float | None = 20.0,
 ) -> None:
-    run_dir = runs / run_id
+    run_dir = runs / f"{run_id}_{seed}"
     run_dir.mkdir(parents=True)
     write_yaml(
         run_dir / "config.yaml",
         {
+            # run_id is the config-level id shared across seeds — the report
+            # groups by it, so all seeds of one config land in one table row
             "run_id": run_id,
             "seed": seed,
             "config_path": config_path,
@@ -63,7 +65,7 @@ def make_run(
 def test_multi_seed_mean_std(tmp_path: Path) -> None:
     runs = tmp_path / "runs"
     for seed, wer in [(1337, 20.0), (2024, 22.0), (42, 24.0)]:
-        make_run(runs, f"lora_{seed}", "configs/lora.yaml", seed, wer)
+        make_run(runs, "lora", "configs/lora.yaml", seed, wer)
     out = tmp_path / "reports" / "results.md"
     generate_report(runs, out)
     text = out.read_text(encoding="utf-8")
@@ -72,11 +74,24 @@ def test_multi_seed_mean_std(tmp_path: Path) -> None:
     assert (tmp_path / "reports" / "details.md").exists()
 
 
+def test_grouping_survives_mixed_config_path_strings(tmp_path: Path) -> None:
+    """Windows vs Linux path strings for the same config must land in ONE row."""
+    runs = tmp_path / "runs"
+    make_run(runs, "lora", "configs\\lora.yaml", 1337, 20.0)
+    make_run(runs, "lora", "configs/lora.yaml", 2024, 22.0)
+    make_run(runs, "lora", "/kaggle/working/configs/lora.yaml", 42, 24.0)
+    out = tmp_path / "results.md"
+    generate_report(runs, out)
+    text = out.read_text(encoding="utf-8")
+    assert "n_seeds=3" in text
+    assert "n_seeds=1" not in text
+
+
 def test_zero_shot_dev_wer_dash(tmp_path: Path) -> None:
     runs = tmp_path / "runs"
     make_run(
         runs,
-        "zeroshot_1337",
+        "zeroshot",
         "configs/zeroshot.yaml",
         1337,
         50.0,
@@ -91,7 +106,7 @@ def test_zero_shot_dev_wer_dash(tmp_path: Path) -> None:
 
 def test_missing_seeds_warns(tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
     runs = tmp_path / "runs"
-    make_run(runs, "lora_1337", "configs/lora.yaml", 1337, 20.0)
+    make_run(runs, "lora", "configs/lora.yaml", 1337, 20.0)
     with caplog.at_level("WARNING", logger="pdsr"):
         generate_report(runs, tmp_path / "results.md")
     assert any("only 1 seed" in r.message for r in caplog.records)
@@ -106,7 +121,7 @@ def test_no_runs_raises(tmp_path: Path) -> None:
 def test_details_per_seed_rows(tmp_path: Path) -> None:
     runs = tmp_path / "runs"
     for seed, wer in [(42, 20.0), (1337, 22.0)]:
-        make_run(runs, f"lora_{seed}", "configs/lora.yaml", seed, wer)
+        make_run(runs, "lora", "configs/lora.yaml", seed, wer)
     generate_report(runs, tmp_path / "results.md")
     details = (tmp_path / "details.md").read_text(encoding="utf-8")
     assert details.count("| whisper-medium |".replace("whisper", "Whisper")) == 2

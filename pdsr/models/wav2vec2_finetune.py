@@ -17,14 +17,19 @@ def load_wav2vec2(spec: ModelSpec) -> tuple[Any, Any]:
     """Load a wav2vec2 CTC checkpoint plus its processor.
 
     ``ctc_zero_infinity=True`` guards against infinite CTC loss on very short
-    inputs (single words), a numerics safeguard rather than an ML change.
+    inputs (single words). ``ctc_loss_reduction="mean"`` is the standard HF
+    CTC fine-tuning setting; the 960h checkpoint's config predates the key,
+    whose library default ("sum") makes gradients scale with batch text
+    length and trip clipping every step.
     """
     from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
 
     if spec.family != "wav2vec2":
         raise ValueError(f"{spec.key} is not a wav2vec2 model")
     processor = Wav2Vec2Processor.from_pretrained(spec.hf_id)
-    model = Wav2Vec2ForCTC.from_pretrained(spec.hf_id, ctc_zero_infinity=True)
+    model = Wav2Vec2ForCTC.from_pretrained(
+        spec.hf_id, ctc_loss_reduction="mean", ctc_zero_infinity=True
+    )
     return model, processor
 
 

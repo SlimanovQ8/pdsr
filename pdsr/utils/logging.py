@@ -33,14 +33,27 @@ def get_logger(name: str) -> logging.Logger:
     return logging.getLogger(name)
 
 
+_file_handler: logging.FileHandler | None = None
+
+
 def add_file_handler(path: Path) -> None:
-    """Also write all pdsr logs to ``path`` (used inside run directories).
+    """Write all pdsr logs to ``path`` (used inside run directories).
+
+    Replaces (and closes) any previously installed file handler so multi-run
+    sessions don't cross-contaminate each other's ``train.log`` or leak open
+    file handles (which also lock run dirs on Windows).
 
     Args:
         path: Log file destination; parent directories are created.
     """
+    global _file_handler
     _configure_root()
+    root = logging.getLogger("pdsr")
+    if _file_handler is not None:
+        root.removeHandler(_file_handler)
+        _file_handler.close()
     path.parent.mkdir(parents=True, exist_ok=True)
     handler = logging.FileHandler(path, encoding="utf-8")
     handler.setFormatter(logging.Formatter(_FORMAT, datefmt=_DATEFMT))
-    logging.getLogger("pdsr").addHandler(handler)
+    root.addHandler(handler)
+    _file_handler = handler

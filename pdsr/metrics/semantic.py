@@ -9,6 +9,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from pdsr.metrics.wer_cer import normalize_text
+
 MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
 
 
@@ -29,8 +31,10 @@ def cosine_similarities(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 def semantic_score(references: list[str], hypotheses: list[str]) -> float:
     """Mean reference/hypothesis cosine similarity, 0.000-1.000 scale.
 
-    An empty hypothesis contributes a similarity of 0.0 rather than whatever
-    the embedding of ``""`` happens to be near.
+    A hypothesis that is empty *after the shared WER normalization* (empty,
+    whitespace, or punctuation-only like Whisper's degenerate ``"..."``)
+    contributes 0.0 — consistent with WER/CER, which already score such
+    output as a full deletion.
     """
     if len(references) != len(hypotheses):
         raise ValueError("references and hypotheses must have equal length")
@@ -38,5 +42,5 @@ def semantic_score(references: list[str], hypotheses: list[str]) -> float:
     ref_emb = model.encode(list(references), show_progress_bar=False)
     hyp_emb = model.encode(list(hypotheses), show_progress_bar=False)
     sims = cosine_similarities(np.asarray(ref_emb), np.asarray(hyp_emb))
-    sims = np.where([h.strip() == "" for h in hypotheses], 0.0, sims)
+    sims = np.where([normalize_text(h) == "" for h in hypotheses], 0.0, sims)
     return float(np.clip(sims, 0.0, 1.0).mean())

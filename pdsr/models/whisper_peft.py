@@ -67,14 +67,13 @@ def apply_adalora(model: Any, adaptation: AdaptationSection, total_steps: int) -
     """
     from peft import AdaLoraConfig, get_peft_model
 
-    if total_steps <= 0:
-        raise ValueError("total_steps must be positive for AdaLoRA")
-    if adaptation.tinit >= total_steps:
-        logger.warning(
-            "AdaLoRA tinit=%d >= total steps %d — the budget schedule will never run; "
-            "increase epochs or lower tinit",
-            adaptation.tinit,
-            total_steps,
+    if total_steps <= adaptation.tinit + adaptation.tfinal:
+        # peft raises a generic error for this; fail with an actionable one.
+        raise ValueError(
+            f"AdaLoRA needs total_steps > tinit + tfinal "
+            f"({adaptation.tinit} + {adaptation.tfinal} = "
+            f"{adaptation.tinit + adaptation.tfinal}), got {total_steps} — "
+            "increase epochs / training data or lower tinit/tfinal"
         )
     # task_type omitted for the same input_features reason as apply_lora.
     cfg = AdaLoraConfig(
@@ -91,6 +90,19 @@ def apply_adalora(model: Any, adaptation: AdaptationSection, total_steps: int) -
         total_step=total_steps,
     )
     peft_model = get_peft_model(model, cfg)
+
+    # Without task_type, generic PeftModel.forward routes around AdaLoraModel
+    # .forward — the only place peft adds AdaLoRA's orthogonal regularization
+    # to the loss. Route training forwards through the tuner so the Zhang 2023
+    # objective is actually optimized (verified: base_model loss includes the
+    # orth-reg term, wrapper loss does not).
+    import types
+
+    def _forward_via_tuner(self, *args, **kwargs):
+        return self.base_model(*args, **kwargs)
+
+    peft_model.forward = types.MethodType(_forward_via_tuner, peft_model)
+
     _log_trainable(peft_model)
     return peft_model
 
