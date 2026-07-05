@@ -85,9 +85,7 @@ def test_zero_shot_dev_wer_dash(tmp_path: Path) -> None:
     )
     out = tmp_path / "results.md"
     generate_report(runs, out)
-    row = next(
-        line for line in out.read_text(encoding="utf-8").splitlines() if "zero-shot" in line
-    )
+    row = next(line for line in out.read_text(encoding="utf-8").splitlines() if "zero-shot" in line)
     assert "| — |" in row
 
 

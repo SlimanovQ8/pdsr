@@ -36,8 +36,14 @@ def load_whisper(spec: ModelSpec, language: str, task: str) -> tuple[Any, Any]:
 
 
 def apply_lora(model: Any, adaptation: AdaptationSection) -> Any:
-    """Wrap a Whisper model with the LoRA config from 02_MODELS.md §3."""
-    from peft import LoraConfig, TaskType, get_peft_model
+    """Wrap a Whisper model with the LoRA config from 02_MODELS.md §3.
+
+    Deviation from the doc snippet: ``task_type`` is deliberately omitted.
+    peft's Seq2Seq wrapper assumes text ``input_ids`` and crashes on Whisper's
+    ``input_features``; the generic wrapper passes them through. Which weights
+    are adapted is unchanged.
+    """
+    from peft import LoraConfig, get_peft_model
 
     cfg = LoraConfig(
         r=adaptation.r,
@@ -45,7 +51,6 @@ def apply_lora(model: Any, adaptation: AdaptationSection) -> Any:
         lora_dropout=adaptation.lora_dropout,
         bias="none",
         target_modules=list(adaptation.target_modules),
-        task_type=TaskType.SEQ_2_SEQ_LM,
     )
     peft_model = get_peft_model(model, cfg)
     _log_trainable(peft_model)
@@ -60,7 +65,7 @@ def apply_adalora(model: Any, adaptation: AdaptationSection, total_steps: int) -
             AdaLoRA's ``total_step`` unset silently disables the budget
             schedule (02_MODELS.md §4).
     """
-    from peft import AdaLoraConfig, TaskType, get_peft_model
+    from peft import AdaLoraConfig, get_peft_model
 
     if total_steps <= 0:
         raise ValueError("total_steps must be positive for AdaLoRA")
@@ -71,6 +76,7 @@ def apply_adalora(model: Any, adaptation: AdaptationSection, total_steps: int) -
             adaptation.tinit,
             total_steps,
         )
+    # task_type omitted for the same input_features reason as apply_lora.
     cfg = AdaLoraConfig(
         init_r=adaptation.init_r,
         target_r=adaptation.target_r,
@@ -82,7 +88,6 @@ def apply_adalora(model: Any, adaptation: AdaptationSection, total_steps: int) -
         lora_alpha=adaptation.lora_alpha,
         lora_dropout=adaptation.lora_dropout,
         target_modules=list(adaptation.target_modules),
-        task_type=TaskType.SEQ_2_SEQ_LM,
         total_step=total_steps,
     )
     peft_model = get_peft_model(model, cfg)

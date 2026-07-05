@@ -34,9 +34,7 @@ def load_split(processed_dir: Path, split: str) -> Dataset:
     """
     manifest = Path(processed_dir) / split / "manifest.jsonl"
     if not manifest.exists():
-        raise FileNotFoundError(
-            f"{manifest} not found — run `python -m pdsr prepare` first"
-        )
+        raise FileNotFoundError(f"{manifest} not found — run `python -m pdsr prepare` first")
     rows = read_jsonl(manifest)
     for row in rows:
         row["audio_path"] = str((manifest.parent / row["audio_path"]).resolve())
@@ -51,9 +49,7 @@ def _load_waveform(path: str) -> np.ndarray:
     return samples
 
 
-def attach_whisper_transform(
-    dataset: Dataset, processor: Any, augment: bool = False
-) -> Dataset:
+def attach_whisper_transform(dataset: Dataset, processor: Any, augment: bool = False) -> Dataset:
     """Attach a lazy transform producing Whisper ``input_features`` + ``labels``."""
     augmenter = build_augmenter() if augment else None
 
@@ -71,9 +67,7 @@ def attach_whisper_transform(
     return dataset
 
 
-def attach_wav2vec2_transform(
-    dataset: Dataset, processor: Any, augment: bool = False
-) -> Dataset:
+def attach_wav2vec2_transform(dataset: Dataset, processor: Any, augment: bool = False) -> Dataset:
     """Attach a lazy transform producing wav2vec2 ``input_values`` + ``labels``.
 
     The 960h CTC tokenizer's vocabulary is uppercase, so transcripts are
@@ -110,9 +104,7 @@ class DataCollatorSpeechSeq2SeqWithPadding:
 
         label_features = [{"input_ids": f["labels"]} for f in features]
         labels_batch = self.processor.tokenizer.pad(label_features, return_tensors="pt")
-        labels = labels_batch["input_ids"].masked_fill(
-            labels_batch.attention_mask.ne(1), -100
-        )
+        labels = labels_batch["input_ids"].masked_fill(labels_batch.attention_mask.ne(1), -100)
         if (labels[:, 0] == self.processor.tokenizer.bos_token_id).all().cpu().item():
             labels = labels[:, 1:]
         batch["labels"] = labels

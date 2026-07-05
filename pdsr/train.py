@@ -94,24 +94,26 @@ def write_dataset_card(cfg: RunConfig, run_dir: Path) -> None:
     (run_dir / "dataset_card.md").write_text("\n".join(lines), encoding="utf-8")
 
 
-def _training_args_common(cfg: RunConfig, run_dir: Path, use_cuda: bool) -> dict:
+def _training_args_common(cfg: RunConfig, run_dir: Path, use_cuda: bool, total_steps: int) -> dict:
+    import os
+
     fp16 = cfg.train.fp16 and use_cuda
     if cfg.train.fp16 and not use_cuda:
         logger.warning("fp16 requested but no CUDA device found — training in fp32")
     report_to = [cfg.logging.backend]
-    if cfg.logging.backend == "wandb":
-        import os
-
-        if not os.environ.get("WANDB_API_KEY"):
-            logger.warning("logging.backend=wandb but WANDB_API_KEY unset — using tensorboard")
-            report_to = ["tensorboard"]
+    if cfg.logging.backend == "wandb" and not os.environ.get("WANDB_API_KEY"):
+        logger.warning("logging.backend=wandb but WANDB_API_KEY unset — using tensorboard")
+        report_to = ["tensorboard"]
+    # transformers 5.x deprecations: warmup_ratio and logging_dir are being
+    # removed — express warmup in steps and route TensorBoard via the env var.
+    os.environ["TENSORBOARD_LOGGING_DIR"] = str(run_dir / "tb")
     return {
         "output_dir": str(run_dir / "checkpoints"),
         "per_device_train_batch_size": cfg.train.batch_size,
         "per_device_eval_batch_size": cfg.train.batch_size,
         "gradient_accumulation_steps": cfg.train.grad_accum,
         "learning_rate": cfg.train.lr,
-        "warmup_ratio": cfg.train.warmup_ratio,
+        "warmup_steps": int(cfg.train.warmup_ratio * total_steps),
         "weight_decay": cfg.train.weight_decay,
         "lr_scheduler_type": cfg.train.scheduler,
         "num_train_epochs": cfg.train.epochs,
@@ -120,7 +122,6 @@ def _training_args_common(cfg: RunConfig, run_dir: Path, use_cuda: bool) -> dict
         "save_strategy": "steps",
         "save_steps": cfg.train.save_every,
         "save_total_limit": 2,
-        "logging_dir": str(run_dir / "tb"),
         "logging_steps": 25,
         "load_best_model_at_end": True,
         "metric_for_best_model": "wer",
@@ -216,7 +217,7 @@ def train(cfg: RunConfig, config_path: Path, runs_root: Path = Path("runs")) -> 
         )
     else:
         trainer, processor = _build_wav2vec2_trainer(
-            cfg, spec, run_dir, train_ds, dev_ds, callbacks, use_cuda
+            cfg, spec, run_dir, train_ds, dev_ds, total_steps, callbacks, use_cuda
         )
 
     trainable, total, pct = count_trainable(trainer.model)
@@ -299,7 +300,7 @@ def _build_whisper_trainer(cfg, spec, run_dir, train_ds, dev_ds, total_steps, ca
     dev_transformed = attach_whisper_transform(dev_ds, processor, augment=False)
 
     args = Seq2SeqTrainingArguments(
-        **_training_args_common(cfg, run_dir, use_cuda),
+        **_training_args_common(cfg, run_dir, use_cuda, total_steps),
         predict_with_generate=True,
         generation_max_length=128,
     )
@@ -316,7 +317,7 @@ def _build_whisper_trainer(cfg, spec, run_dir, train_ds, dev_ds, total_steps, ca
     return trainer, processor
 
 
-def _build_wav2vec2_trainer(cfg, spec, run_dir, train_ds, dev_ds, callbacks, use_cuda):
+def _build_wav2vec2_trainer(cfg, spec, run_dir, train_ds, dev_ds, total_steps, callbacks, use_cuda):
     from transformers import Trainer, TrainingArguments
 
     model, processor = load_wav2vec2(spec)
@@ -334,7 +335,7 @@ def _build_wav2vec2_trainer(cfg, spec, run_dir, train_ds, dev_ds, callbacks, use
             logits = logits[0]
         return _torch.argmax(logits, dim=-1)
 
-    args = TrainingArguments(**_training_args_common(cfg, run_dir, use_cuda))
+    args = TrainingArguments(**_training_args_common(cfg, run_dir, use_cuda, total_steps))
     trainer = Trainer(
         model=model,
         args=args,
