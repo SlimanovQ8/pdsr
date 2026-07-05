@@ -26,6 +26,38 @@ Interpretation for the results chapter: off-the-shelf models are unusable on
 this speaker (semantic ≈ 0.26 is near-random) — this is the personalization
 gap the fine-tuned rows must close.
 
+## Adversarial review outcome (2026-07-05)
+
+A 30-agent adversarial review (5 review dimensions, every finding independently
+verified against the installed library source) confirmed 17 distinct defects;
+all are fixed and each has a regression test where practical
+(`tests/test_review_regressions.py`). The ones that would have corrupted
+thesis numbers:
+
+1. **Whisper fine-tune collator double-SOT** — the BOS-strip compared against
+   `bos_token_id` (50257) instead of `decoder_start_token_id` (50258) and
+   never fired, so every LoRA/AdaLoRA step would have trained on a
+   `[SOT, SOT, …]` prompt that never occurs at inference.
+2. **wav2vec2 dev WER inflated by eval-loop padding** — cross-batch `-100`
+   padding decoded to literal `<unk>` words, corrupting early stopping and
+   best-checkpoint selection for the top-4 FT row.
+3. **AdaLoRA trained without its orthogonal regularization** (generic PEFT
+   wrapper bypassed the tuner forward) **and its rank masks were undone every
+   step** (update hook fired before `optimizer.step()` instead of after) —
+   row 4 would not have been a faithful Wagner 2025 replication.
+4. **Run configs stored Windows path strings** (`data\processed`), which
+   would have broken every run directory the moment it was copied to
+   Kaggle/Colab; report grouping by raw path string would likewise have split
+   one experiment into multiple table rows.
+5. Smaller: `augment: true` crashed (pyroomacoustics missing — now installed
+   and pinned), CTC loss used `sum` reduction instead of the standard `mean`,
+   RTF had no CUDA warm-up, punctuation-only hypotheses bypassed the semantic
+   zero-guard, `train.log` handlers leaked across runs, a finished wav2vec2
+   run could be silently overwritten, `.WAV` files would be found on Windows
+   but skipped on Linux, and the fully-silent-file warning was unreachable.
+
+Three review claims were rejected as not-real during verification.
+
 ## Build-time decisions not spelled out in the docs (06_CONSTRAINTS.md §1)
 
 1. **Training schedules made coherent with the real data size.** The example
