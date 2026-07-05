@@ -1,0 +1,27 @@
+# Row 2: off-the-shelf wav2vec2-large-960h, greedy CTC, no adaptation.
+run_id: wav2vec2_large_zeroshot
+seed: 1337
+
+model:
+  key: wav2vec2-large
+
+adaptation:
+  type: none
+
+data:
+  processed_dir: data/processed
+  train_split: train
+  dev_split: dev
+  test_split: test
+  augment: false
+
+train: {}          # unused for zero-shot
+
+eval:
+  beam_size: 5     # ignored by wav2vec2 (greedy CTC); kept for schema uniformity
+  temperature: 0.0
+  compute_semantic_score: true
+
+logging:
+  backend: tensorboard
+  project: pdsr

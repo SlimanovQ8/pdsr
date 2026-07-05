@@ -1,0 +1,41 @@
+# Row 5: wav2vec2-large-960h, conventional top-4-layer + CTC-head fine-tune
+# (02_MODELS.md §5; Baskar 2022 recipe; guards against Huber 2026 finding).
+run_id: wav2vec2_large_top4ft
+seed: 1337
+
+model:
+  key: wav2vec2-large
+
+adaptation:
+  type: top_n_ft
+  top_n: 4
+
+data:
+  processed_dir: data/processed
+  train_split: train
+  dev_split: dev
+  test_split: test
+  augment: false
+
+train:
+  epochs: 20
+  batch_size: 8
+  grad_accum: 2
+  lr: 1.0e-4
+  warmup_ratio: 0.10
+  weight_decay: 0.0
+  scheduler: cosine
+  eval_every: 40
+  save_every: 40
+  early_stop_patience: 3
+  fp16: true
+  bf16: false
+
+eval:
+  beam_size: 5     # ignored: greedy CTC decoding
+  temperature: 0.0
+  compute_semantic_score: true
+
+logging:
+  backend: tensorboard
+  project: pdsr

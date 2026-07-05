@@ -1,0 +1,47 @@
+# Row 3: Whisper-medium + LoRA r=8 (02_MODELS.md §3).
+# ~37 optimizer steps/epoch at 592 train files with effective batch 16;
+# eval every ~epoch, early stop on stalled dev WER.
+run_id: whisper_medium_lora
+seed: 1337
+
+model:
+  key: whisper-medium
+  language: en
+  task: transcribe
+
+adaptation:
+  type: lora
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, out_proj]
+
+data:
+  processed_dir: data/processed
+  train_split: train
+  dev_split: dev
+  test_split: test
+  augment: false
+
+train:
+  epochs: 20
+  batch_size: 8
+  grad_accum: 2              # effective batch 16 on a 16 GB GPU
+  lr: 1.0e-4
+  warmup_ratio: 0.10
+  weight_decay: 0.0
+  scheduler: cosine
+  eval_every: 40
+  save_every: 40
+  early_stop_patience: 3
+  fp16: true
+  bf16: false
+
+eval:
+  beam_size: 5
+  temperature: 0.0
+  compute_semantic_score: true
+
+logging:
+  backend: tensorboard
+  project: pdsr
