@@ -73,6 +73,9 @@ class TrainSection(BaseModel):
     early_stop_patience: int | None = 3
     fp16: bool = True
     bf16: bool = False
+    # Recompute activations in backward: ~2x less VRAM, identical math.
+    # Required for whisper-medium at batch 8 on <=16 GB GPUs (measured).
+    gradient_checkpointing: bool = False
 
 
 class EvalSection(BaseModel):

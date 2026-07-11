@@ -128,6 +128,7 @@ def _training_args_common(cfg: RunConfig, run_dir: Path, use_cuda: bool, total_s
         "load_best_model_at_end": True,
         "metric_for_best_model": "wer",
         "greater_is_better": False,
+        "gradient_checkpointing": cfg.train.gradient_checkpointing,
         "fp16": fp16,
         "bf16": cfg.train.bf16 and use_cuda,
         "seed": cfg.seed,
@@ -317,6 +318,11 @@ def _build_whisper_trainer(cfg, spec, run_dir, train_ds, dev_ds, total_steps, ca
     else:
         raise ValueError(f"unsupported adaptation {cfg.adaptation.type!r} for whisper")
 
+    if cfg.train.gradient_checkpointing:
+        # PEFT + checkpointing: inputs must require grad so the recomputed
+        # graph reaches the frozen backbone's adapter weights.
+        model.enable_input_require_grads()
+
     train_transformed = attach_whisper_transform(train_ds, processor, augment=cfg.data.augment)
     dev_transformed = attach_whisper_transform(dev_ds, processor, augment=False)
 
@@ -345,6 +351,8 @@ def _build_wav2vec2_trainer(cfg, spec, run_dir, train_ds, dev_ds, total_steps, c
     if cfg.adaptation.type != "top_n_ft":
         raise ValueError(f"unsupported adaptation {cfg.adaptation.type!r} for wav2vec2")
     model = apply_top_n_finetune(model, cfg.adaptation.top_n)
+    if cfg.train.gradient_checkpointing:
+        model.enable_input_require_grads()
 
     train_transformed = attach_wav2vec2_transform(train_ds, processor, augment=cfg.data.augment)
     dev_transformed = attach_wav2vec2_transform(dev_ds, processor, augment=False)
