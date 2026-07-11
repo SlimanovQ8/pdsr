@@ -95,13 +95,3 @@ This pipeline builds directly on:
 - Wagner et al., 2025. INTERSPEECH SAP-Challenge submission (AdaLoRA vs
   LoRA for dysarthric ASR). arXiv:2505.12991
 
-If you use this code, please cite:
-
-> Almaamari, S. (2026). *Personalized Dysarthric Speech Recognition Using
-> Transfer Learning*. MSc Project, Department of Computer Science, Kuwait
-> University.
-
-## License
-
-MIT for the code. The speech recordings are not part of this repository and
-are governed separately.
