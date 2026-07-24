@@ -1,7 +1,7 @@
 # PROGRESS — pdsr (Personalized Dysarthric Speech Recognition Using Transfer Learning)
 
-**Status:** Pipeline built, tested (86 tests incl. e2e smoke), committed. Real data prepared: 740 files → 592 train / 80 dev / 68 test (28.2 min audio, split hash `f6080e42c615`). **Rows 1–2 of the results table are done with real numbers** (see below). Remaining: adversarial-review fixes if any, then the 9 fine-tuning runs (rows 3–5 × 3 seeds) on a 16 GB GPU (Kaggle/Colab).
-**Last updated:** 2026-07-05
+**Status:** Rows 1–4 of the results table are FINAL. Zero-shot: Whisper 420.6 % / wav2vec2 148.5 % WER. LoRA (3 seeds): **19.6 ± 0.9 %** test WER. AdaLoRA (3 seeds): **37.2 ± 1.7 %** — a confirmed inversion of Wagner 2025 at n=1 scale (mechanism documented in `reports/adalora_seed2024_run_report.docx`). All training ran locally on the 8 GB RTX 2070 Super with gradient checkpointing. Remaining: wav2vec2 top-4 × 3 seeds (row 5), zero-shot train/dev predictions for the supervisor contributions, optional augmentation row 6.
+**Last updated:** 2026-07-25 (build finished 2026-07-05)
 
 ## Zero-shot results (real, test split n=68, single seed — deterministic)
 
