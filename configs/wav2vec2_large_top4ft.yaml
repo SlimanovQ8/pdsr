@@ -18,7 +18,10 @@ data:
   augment: false
 
 train:
-  epochs: 20
+  # CTC dynamics: dev CER falls long before dev WER moves, so this config
+  # needs far more patience than the Whisper rows (measured: patience 3
+  # stopped seed 1337 at epoch 8.6 with eval loss still falling).
+  epochs: 40
   batch_size: 8
   grad_accum: 2
   lr: 1.0e-4
@@ -27,7 +30,7 @@ train:
   scheduler: cosine
   eval_every: 40
   save_every: 40
-  early_stop_patience: 3
+  early_stop_patience: 10
   fp16: true
   bf16: false
 
