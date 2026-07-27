@@ -1,0 +1,2920 @@
+{
+ "about": {
+  "phonemes": [
+   "AH",
+   "B",
+   "AW",
+   "T"
+  ],
+  "initial_phone": "AH",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "again": {
+  "phonemes": [
+   "AH",
+   "G",
+   "EH",
+   "N"
+  ],
+  "initial_phone": "AH",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "always": {
+  "phonemes": [
+   "AO",
+   "L",
+   "W",
+   "EY",
+   "Z"
+  ],
+  "initial_phone": "AO",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "and": {
+  "phonemes": [
+   "AH",
+   "N",
+   "D"
+  ],
+  "initial_phone": "AH",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "back": {
+  "phonemes": [
+   "B",
+   "AE",
+   "K"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "bad": {
+  "phonemes": [
+   "B",
+   "AE",
+   "D"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "bathroom": {
+  "phonemes": [
+   "B",
+   "AE",
+   "TH",
+   "R",
+   "UW",
+   "M"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 6,
+  "n_vowels": 2,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "battery": {
+  "phonemes": [
+   "B",
+   "AE",
+   "T",
+   "ER",
+   "IY"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 3,
+  "vowel_ratio": 0.6,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "because": {
+  "phonemes": [
+   "B",
+   "IH",
+   "K",
+   "AO",
+   "Z"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "bed": {
+  "phonemes": [
+   "B",
+   "EH",
+   "D"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "big": {
+  "phonemes": [
+   "B",
+   "IH",
+   "G"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "bring": {
+  "phonemes": [
+   "B",
+   "R",
+   "IH",
+   "NG"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "brother": {
+  "phonemes": [
+   "B",
+   "R",
+   "AH",
+   "DH",
+   "ER"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "but": {
+  "phonemes": [
+   "B",
+   "AH",
+   "T"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "button": {
+  "phonemes": [
+   "B",
+   "AH",
+   "T",
+   "AH",
+   "N"
+  ],
+  "initial_phone": "B",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "call": {
+  "phonemes": [
+   "K",
+   "AO",
+   "L"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "camera": {
+  "phonemes": [
+   "K",
+   "AE",
+   "M",
+   "ER",
+   "AH"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 3,
+  "vowel_ratio": 0.6,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "chair": {
+  "phonemes": [
+   "CH",
+   "EH",
+   "R"
+  ],
+  "initial_phone": "CH",
+  "initial_place": "postalveolar",
+  "initial_manner": "affricate",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "charge": {
+  "phonemes": [
+   "CH",
+   "AA",
+   "R",
+   "JH"
+  ],
+  "initial_phone": "CH",
+  "initial_place": "postalveolar",
+  "initial_manner": "affricate",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "clean": {
+  "phonemes": [
+   "K",
+   "L",
+   "IY",
+   "N"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "close": {
+  "phonemes": [
+   "K",
+   "L",
+   "OW",
+   "S"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "cold": {
+  "phonemes": [
+   "K",
+   "OW",
+   "L",
+   "D"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "come": {
+  "phonemes": [
+   "K",
+   "AH",
+   "M"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "computer": {
+  "phonemes": [
+   "K",
+   "AH",
+   "M",
+   "P",
+   "Y",
+   "UW",
+   "T",
+   "ER"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 8,
+  "n_vowels": 3,
+  "vowel_ratio": 0.38,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "corner": {
+  "phonemes": [
+   "K",
+   "AO",
+   "R",
+   "N",
+   "ER"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "dark": {
+  "phonemes": [
+   "D",
+   "AA",
+   "R",
+   "K"
+  ],
+  "initial_phone": "D",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "delete": {
+  "phonemes": [
+   "D",
+   "IH",
+   "L",
+   "IY",
+   "T"
+  ],
+  "initial_phone": "D",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "dirty": {
+  "phonemes": [
+   "D",
+   "ER",
+   "T",
+   "IY"
+  ],
+  "initial_phone": "D",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "doctor": {
+  "phonemes": [
+   "D",
+   "AA",
+   "K",
+   "T",
+   "ER"
+  ],
+  "initial_phone": "D",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "done": {
+  "phonemes": [
+   "D",
+   "AH",
+   "N"
+  ],
+  "initial_phone": "D",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "door": {
+  "phonemes": [
+   "D",
+   "AO",
+   "R"
+  ],
+  "initial_phone": "D",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "down": {
+  "phonemes": [
+   "D",
+   "AW",
+   "N"
+  ],
+  "initial_phone": "D",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "drink": {
+  "phonemes": [
+   "D",
+   "R",
+   "IH",
+   "NG",
+   "K"
+  ],
+  "initial_phone": "D",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 1,
+  "vowel_ratio": 0.2,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "early": {
+  "phonemes": [
+   "ER",
+   "L",
+   "IY"
+  ],
+  "initial_phone": "ER",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 3,
+  "n_vowels": 2,
+  "vowel_ratio": 0.67,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "easy": {
+  "phonemes": [
+   "IY",
+   "Z",
+   "IY"
+  ],
+  "initial_phone": "IY",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 3,
+  "n_vowels": 2,
+  "vowel_ratio": 0.67,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "eat": {
+  "phonemes": [
+   "IY",
+   "T"
+  ],
+  "initial_phone": "IY",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "eight": {
+  "phonemes": [
+   "EY",
+   "T"
+  ],
+  "initial_phone": "EY",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "email": {
+  "phonemes": [
+   "IY",
+   "M",
+   "EY",
+   "L"
+  ],
+  "initial_phone": "IY",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "empty": {
+  "phonemes": [
+   "EH",
+   "M",
+   "P",
+   "T",
+   "IY"
+  ],
+  "initial_phone": "EH",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "family": {
+  "phonemes": [
+   "F",
+   "AE",
+   "M",
+   "AH",
+   "L",
+   "IY"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 6,
+  "n_vowels": 3,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "far": {
+  "phonemes": [
+   "F",
+   "AA",
+   "R"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "fast": {
+  "phonemes": [
+   "F",
+   "AE",
+   "S",
+   "T"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "father": {
+  "phonemes": [
+   "F",
+   "AA",
+   "DH",
+   "ER"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "fifty": {
+  "phonemes": [
+   "F",
+   "IH",
+   "F",
+   "T",
+   "IY"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "file": {
+  "phonemes": [
+   "F",
+   "AY",
+   "L"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "find": {
+  "phonemes": [
+   "F",
+   "AY",
+   "N",
+   "D"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "fine": {
+  "phonemes": [
+   "F",
+   "AY",
+   "N"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "finish": {
+  "phonemes": [
+   "F",
+   "IH",
+   "N",
+   "IH",
+   "SH"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "first": {
+  "phonemes": [
+   "F",
+   "ER",
+   "S",
+   "T"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "five": {
+  "phonemes": [
+   "F",
+   "AY",
+   "V"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "floor": {
+  "phonemes": [
+   "F",
+   "L",
+   "AO",
+   "R"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "food": {
+  "phonemes": [
+   "F",
+   "UW",
+   "D"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "four": {
+  "phonemes": [
+   "F",
+   "AO",
+   "R"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "friend": {
+  "phonemes": [
+   "F",
+   "R",
+   "EH",
+   "N",
+   "D"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 1,
+  "vowel_ratio": 0.2,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "from": {
+  "phonemes": [
+   "F",
+   "R",
+   "AH",
+   "M"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "front": {
+  "phonemes": [
+   "F",
+   "R",
+   "AH",
+   "N",
+   "T"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 1,
+  "vowel_ratio": 0.2,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "full": {
+  "phonemes": [
+   "F",
+   "UH",
+   "L"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "give": {
+  "phonemes": [
+   "G",
+   "IH",
+   "V"
+  ],
+  "initial_phone": "G",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "go": {
+  "phonemes": [
+   "G",
+   "OW"
+  ],
+  "initial_phone": "G",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "good": {
+  "phonemes": [
+   "G",
+   "UH",
+   "D"
+  ],
+  "initial_phone": "G",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "goodbye": {
+  "phonemes": [
+   "G",
+   "UH",
+   "D",
+   "B",
+   "AY"
+  ],
+  "initial_phone": "G",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "great": {
+  "phonemes": [
+   "G",
+   "R",
+   "EY",
+   "T"
+  ],
+  "initial_phone": "G",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "happy": {
+  "phonemes": [
+   "HH",
+   "AE",
+   "P",
+   "IY"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "hard": {
+  "phonemes": [
+   "HH",
+   "AA",
+   "R",
+   "D"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "hello": {
+  "phonemes": [
+   "HH",
+   "AH",
+   "L",
+   "OW"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "help": {
+  "phonemes": [
+   "HH",
+   "EH",
+   "L",
+   "P"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "here": {
+  "phonemes": [
+   "HH",
+   "IY",
+   "R"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "high": {
+  "phonemes": [
+   "HH",
+   "AY"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "home": {
+  "phonemes": [
+   "HH",
+   "OW",
+   "M"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "hot": {
+  "phonemes": [
+   "HH",
+   "AA",
+   "T"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "hour": {
+  "phonemes": [
+   "AW",
+   "ER"
+  ],
+  "initial_phone": "AW",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 2,
+  "n_vowels": 2,
+  "vowel_ratio": 1.0,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "how": {
+  "phonemes": [
+   "HH",
+   "AW"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "hundred": {
+  "phonemes": [
+   "HH",
+   "AH",
+   "N",
+   "D",
+   "R",
+   "AH",
+   "D"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 7,
+  "n_vowels": 2,
+  "vowel_ratio": 0.29,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "hungry": {
+  "phonemes": [
+   "HH",
+   "AH",
+   "NG",
+   "G",
+   "R",
+   "IY"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 6,
+  "n_vowels": 2,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "inside": {
+  "phonemes": [
+   "IH",
+   "N",
+   "S",
+   "AY",
+   "D"
+  ],
+  "initial_phone": "IH",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "internet": {
+  "phonemes": [
+   "IH",
+   "N",
+   "T",
+   "ER",
+   "N",
+   "EH",
+   "T"
+  ],
+  "initial_phone": "IH",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 7,
+  "n_vowels": 3,
+  "vowel_ratio": 0.43,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "keyboard": {
+  "phonemes": [
+   "K",
+   "IY",
+   "B",
+   "AO",
+   "R",
+   "D"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 6,
+  "n_vowels": 2,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "kitchen": {
+  "phonemes": [
+   "K",
+   "IH",
+   "CH",
+   "AH",
+   "N"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "last": {
+  "phonemes": [
+   "L",
+   "AE",
+   "S",
+   "T"
+  ],
+  "initial_phone": "L",
+  "initial_place": "alveolar",
+  "initial_manner": "lateral",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "late": {
+  "phonemes": [
+   "L",
+   "EY",
+   "T"
+  ],
+  "initial_phone": "L",
+  "initial_place": "alveolar",
+  "initial_manner": "lateral",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "later": {
+  "phonemes": [
+   "L",
+   "EY",
+   "T",
+   "ER"
+  ],
+  "initial_phone": "L",
+  "initial_place": "alveolar",
+  "initial_manner": "lateral",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "left": {
+  "phonemes": [
+   "L",
+   "EH",
+   "F",
+   "T"
+  ],
+  "initial_phone": "L",
+  "initial_place": "alveolar",
+  "initial_manner": "lateral",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "light": {
+  "phonemes": [
+   "L",
+   "AY",
+   "T"
+  ],
+  "initial_phone": "L",
+  "initial_place": "alveolar",
+  "initial_manner": "lateral",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "listen": {
+  "phonemes": [
+   "L",
+   "IH",
+   "S",
+   "AH",
+   "N"
+  ],
+  "initial_phone": "L",
+  "initial_place": "alveolar",
+  "initial_manner": "lateral",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "loud": {
+  "phonemes": [
+   "L",
+   "AW",
+   "D"
+  ],
+  "initial_phone": "L",
+  "initial_place": "alveolar",
+  "initial_manner": "lateral",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "love": {
+  "phonemes": [
+   "L",
+   "AH",
+   "V"
+  ],
+  "initial_phone": "L",
+  "initial_place": "alveolar",
+  "initial_manner": "lateral",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "low": {
+  "phonemes": [
+   "L",
+   "OW"
+  ],
+  "initial_phone": "L",
+  "initial_place": "alveolar",
+  "initial_manner": "lateral",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "medicine": {
+  "phonemes": [
+   "M",
+   "EH",
+   "D",
+   "AH",
+   "S",
+   "AH",
+   "N"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 7,
+  "n_vowels": 3,
+  "vowel_ratio": 0.43,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "message": {
+  "phonemes": [
+   "M",
+   "EH",
+   "S",
+   "AH",
+   "JH"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "mine": {
+  "phonemes": [
+   "M",
+   "AY",
+   "N"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "minute": {
+  "phonemes": [
+   "M",
+   "IH",
+   "N",
+   "AH",
+   "T"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "month": {
+  "phonemes": [
+   "M",
+   "AH",
+   "N",
+   "TH"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "more": {
+  "phonemes": [
+   "M",
+   "AO",
+   "R"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "morning": {
+  "phonemes": [
+   "M",
+   "AO",
+   "R",
+   "N",
+   "IH",
+   "NG"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 6,
+  "n_vowels": 2,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "mother": {
+  "phonemes": [
+   "M",
+   "AH",
+   "DH",
+   "ER"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "mouse": {
+  "phonemes": [
+   "M",
+   "AW",
+   "S"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "move": {
+  "phonemes": [
+   "M",
+   "UW",
+   "V"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "music": {
+  "phonemes": [
+   "M",
+   "Y",
+   "UW",
+   "Z",
+   "IH",
+   "K"
+  ],
+  "initial_phone": "M",
+  "initial_place": "bilabial",
+  "initial_manner": "nasal",
+  "n_phonemes": 6,
+  "n_vowels": 2,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "name": {
+  "phonemes": [
+   "N",
+   "EY",
+   "M"
+  ],
+  "initial_phone": "N",
+  "initial_place": "alveolar",
+  "initial_manner": "nasal",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "near": {
+  "phonemes": [
+   "N",
+   "IH",
+   "R"
+  ],
+  "initial_phone": "N",
+  "initial_place": "alveolar",
+  "initial_manner": "nasal",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "never": {
+  "phonemes": [
+   "N",
+   "EH",
+   "V",
+   "ER"
+  ],
+  "initial_phone": "N",
+  "initial_place": "alveolar",
+  "initial_manner": "nasal",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "new": {
+  "phonemes": [
+   "N",
+   "UW"
+  ],
+  "initial_phone": "N",
+  "initial_place": "alveolar",
+  "initial_manner": "nasal",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "night": {
+  "phonemes": [
+   "N",
+   "AY",
+   "T"
+  ],
+  "initial_phone": "N",
+  "initial_place": "alveolar",
+  "initial_manner": "nasal",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "nine": {
+  "phonemes": [
+   "N",
+   "AY",
+   "N"
+  ],
+  "initial_phone": "N",
+  "initial_place": "alveolar",
+  "initial_manner": "nasal",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "no": {
+  "phonemes": [
+   "N",
+   "OW"
+  ],
+  "initial_phone": "N",
+  "initial_place": "alveolar",
+  "initial_manner": "nasal",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "now": {
+  "phonemes": [
+   "N",
+   "AW"
+  ],
+  "initial_phone": "N",
+  "initial_place": "alveolar",
+  "initial_manner": "nasal",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "nurse": {
+  "phonemes": [
+   "N",
+   "ER",
+   "S"
+  ],
+  "initial_phone": "N",
+  "initial_place": "alveolar",
+  "initial_manner": "nasal",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "okay": {
+  "phonemes": [
+   "OW",
+   "K",
+   "EY"
+  ],
+  "initial_phone": "OW",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 3,
+  "n_vowels": 2,
+  "vowel_ratio": 0.67,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "old": {
+  "phonemes": [
+   "OW",
+   "L",
+   "D"
+  ],
+  "initial_phone": "OW",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "one": {
+  "phonemes": [
+   "W",
+   "AH",
+   "N"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "open": {
+  "phonemes": [
+   "OW",
+   "P",
+   "AH",
+   "N"
+  ],
+  "initial_phone": "OW",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "outside": {
+  "phonemes": [
+   "AW",
+   "T",
+   "S",
+   "AY",
+   "D"
+  ],
+  "initial_phone": "AW",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "pain": {
+  "phonemes": [
+   "P",
+   "EY",
+   "N"
+  ],
+  "initial_phone": "P",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "phone": {
+  "phonemes": [
+   "F",
+   "OW",
+   "N"
+  ],
+  "initial_phone": "F",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "play": {
+  "phonemes": [
+   "P",
+   "L",
+   "EY"
+  ],
+  "initial_phone": "P",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "please": {
+  "phonemes": [
+   "P",
+   "L",
+   "IY",
+   "Z"
+  ],
+  "initial_phone": "P",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "power": {
+  "phonemes": [
+   "P",
+   "AW",
+   "ER"
+  ],
+  "initial_phone": "P",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 2,
+  "vowel_ratio": 0.67,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "print": {
+  "phonemes": [
+   "P",
+   "R",
+   "IH",
+   "N",
+   "T"
+  ],
+  "initial_phone": "P",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 1,
+  "vowel_ratio": 0.2,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "pull": {
+  "phonemes": [
+   "P",
+   "UH",
+   "L"
+  ],
+  "initial_phone": "P",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "push": {
+  "phonemes": [
+   "P",
+   "UH",
+   "SH"
+  ],
+  "initial_phone": "P",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "put": {
+  "phonemes": [
+   "P",
+   "UH",
+   "T"
+  ],
+  "initial_phone": "P",
+  "initial_place": "bilabial",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "quiet": {
+  "phonemes": [
+   "K",
+   "W",
+   "AY",
+   "AH",
+   "T"
+  ],
+  "initial_phone": "K",
+  "initial_place": "velar",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "read": {
+  "phonemes": [
+   "R",
+   "EH",
+   "D"
+  ],
+  "initial_phone": "R",
+  "initial_place": "alveolar",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "right": {
+  "phonemes": [
+   "R",
+   "AY",
+   "T"
+  ],
+  "initial_phone": "R",
+  "initial_place": "alveolar",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "room": {
+  "phonemes": [
+   "R",
+   "UW",
+   "M"
+  ],
+  "initial_phone": "R",
+  "initial_place": "alveolar",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "run": {
+  "phonemes": [
+   "R",
+   "AH",
+   "N"
+  ],
+  "initial_phone": "R",
+  "initial_place": "alveolar",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "sad": {
+  "phonemes": [
+   "S",
+   "AE",
+   "D"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "save": {
+  "phonemes": [
+   "S",
+   "EY",
+   "V"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "screen": {
+  "phonemes": [
+   "S",
+   "K",
+   "R",
+   "IY",
+   "N"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 1,
+  "vowel_ratio": 0.2,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "search": {
+  "phonemes": [
+   "S",
+   "ER",
+   "CH"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "send": {
+  "phonemes": [
+   "S",
+   "EH",
+   "N",
+   "D"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "seven": {
+  "phonemes": [
+   "S",
+   "EH",
+   "V",
+   "AH",
+   "N"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "show": {
+  "phonemes": [
+   "SH",
+   "OW"
+  ],
+  "initial_phone": "SH",
+  "initial_place": "postalveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "side": {
+  "phonemes": [
+   "S",
+   "AY",
+   "D"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "sister": {
+  "phonemes": [
+   "S",
+   "IH",
+   "S",
+   "T",
+   "ER"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "sit": {
+  "phonemes": [
+   "S",
+   "IH",
+   "T"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "six": {
+  "phonemes": [
+   "S",
+   "IH",
+   "K",
+   "S"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "sleep": {
+  "phonemes": [
+   "S",
+   "L",
+   "IY",
+   "P"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "slow": {
+  "phonemes": [
+   "S",
+   "L",
+   "OW"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "small": {
+  "phonemes": [
+   "S",
+   "M",
+   "AO",
+   "L"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "soon": {
+  "phonemes": [
+   "S",
+   "UW",
+   "N"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "sorry": {
+  "phonemes": [
+   "S",
+   "AA",
+   "R",
+   "IY"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "stand": {
+  "phonemes": [
+   "S",
+   "T",
+   "AE",
+   "N",
+   "D"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 1,
+  "vowel_ratio": 0.2,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "start": {
+  "phonemes": [
+   "S",
+   "T",
+   "AA",
+   "R",
+   "T"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 1,
+  "vowel_ratio": 0.2,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "stop": {
+  "phonemes": [
+   "S",
+   "T",
+   "AA",
+   "P"
+  ],
+  "initial_phone": "S",
+  "initial_place": "alveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "sure": {
+  "phonemes": [
+   "SH",
+   "UH",
+   "R"
+  ],
+  "initial_phone": "SH",
+  "initial_place": "postalveolar",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "table": {
+  "phonemes": [
+   "T",
+   "EY",
+   "B",
+   "AH",
+   "L"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "take": {
+  "phonemes": [
+   "T",
+   "EY",
+   "K"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "tell": {
+  "phonemes": [
+   "T",
+   "EH",
+   "L"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "ten": {
+  "phonemes": [
+   "T",
+   "EH",
+   "N"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "thanks": {
+  "phonemes": [
+   "TH",
+   "AE",
+   "NG",
+   "K",
+   "S"
+  ],
+  "initial_phone": "TH",
+  "initial_place": "dental",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 1,
+  "vowel_ratio": 0.2,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "that": {
+  "phonemes": [
+   "DH",
+   "AE",
+   "T"
+  ],
+  "initial_phone": "DH",
+  "initial_place": "dental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "there": {
+  "phonemes": [
+   "DH",
+   "EH",
+   "R"
+  ],
+  "initial_phone": "DH",
+  "initial_place": "dental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "thirsty": {
+  "phonemes": [
+   "TH",
+   "ER",
+   "S",
+   "T",
+   "IY"
+  ],
+  "initial_phone": "TH",
+  "initial_place": "dental",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "this": {
+  "phonemes": [
+   "DH",
+   "IH",
+   "S"
+  ],
+  "initial_phone": "DH",
+  "initial_place": "dental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "three": {
+  "phonemes": [
+   "TH",
+   "R",
+   "IY"
+  ],
+  "initial_phone": "TH",
+  "initial_place": "dental",
+  "initial_manner": "fricative",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "time": {
+  "phonemes": [
+   "T",
+   "AY",
+   "M"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "tired": {
+  "phonemes": [
+   "T",
+   "AY",
+   "ER",
+   "D"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "today": {
+  "phonemes": [
+   "T",
+   "AH",
+   "D",
+   "EY"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "tomorrow": {
+  "phonemes": [
+   "T",
+   "AH",
+   "M",
+   "AA",
+   "R",
+   "OW"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 6,
+  "n_vowels": 3,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "turn": {
+  "phonemes": [
+   "T",
+   "ER",
+   "N"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "twenty": {
+  "phonemes": [
+   "T",
+   "W",
+   "EH",
+   "N",
+   "T",
+   "IY"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 6,
+  "n_vowels": 2,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "two": {
+  "phonemes": [
+   "T",
+   "UW"
+  ],
+  "initial_phone": "T",
+  "initial_place": "alveolar",
+  "initial_manner": "stop",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "up": {
+  "phonemes": [
+   "AH",
+   "P"
+  ],
+  "initial_phone": "AH",
+  "initial_place": "vowel",
+  "initial_manner": "vowel",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "video": {
+  "phonemes": [
+   "V",
+   "IH",
+   "D",
+   "IY",
+   "OW"
+  ],
+  "initial_phone": "V",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 5,
+  "n_vowels": 3,
+  "vowel_ratio": 0.6,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "volume": {
+  "phonemes": [
+   "V",
+   "AA",
+   "L",
+   "Y",
+   "UW",
+   "M"
+  ],
+  "initial_phone": "V",
+  "initial_place": "labiodental",
+  "initial_manner": "fricative",
+  "n_phonemes": 6,
+  "n_vowels": 2,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "wait": {
+  "phonemes": [
+   "W",
+   "EY",
+   "T"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "walk": {
+  "phonemes": [
+   "W",
+   "AO",
+   "K"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "wall": {
+  "phonemes": [
+   "W",
+   "AO",
+   "L"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "watch": {
+  "phonemes": [
+   "W",
+   "AA",
+   "CH"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "water": {
+  "phonemes": [
+   "W",
+   "AO",
+   "T",
+   "ER"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 4,
+  "n_vowels": 2,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "week": {
+  "phonemes": [
+   "W",
+   "IY",
+   "K"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "welcome": {
+  "phonemes": [
+   "W",
+   "EH",
+   "L",
+   "K",
+   "AH",
+   "M"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 6,
+  "n_vowels": 2,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "what": {
+  "phonemes": [
+   "W",
+   "AH",
+   "T"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "when": {
+  "phonemes": [
+   "W",
+   "EH",
+   "N"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "where": {
+  "phonemes": [
+   "W",
+   "EH",
+   "R"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "which": {
+  "phonemes": [
+   "W",
+   "IH",
+   "CH"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "who": {
+  "phonemes": [
+   "HH",
+   "UW"
+  ],
+  "initial_phone": "HH",
+  "initial_place": "glottal",
+  "initial_manner": "fricative",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "why": {
+  "phonemes": [
+   "W",
+   "AY"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 2,
+  "n_vowels": 1,
+  "vowel_ratio": 0.5,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "window": {
+  "phonemes": [
+   "W",
+   "IH",
+   "N",
+   "D",
+   "OW"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 5,
+  "n_vowels": 2,
+  "vowel_ratio": 0.4,
+  "has_fricative": false,
+  "has_cluster": true
+ },
+ "with": {
+  "phonemes": [
+   "W",
+   "IH",
+   "DH"
+  ],
+  "initial_phone": "W",
+  "initial_place": "bilabial",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "write": {
+  "phonemes": [
+   "R",
+   "AY",
+   "T"
+  ],
+  "initial_phone": "R",
+  "initial_place": "alveolar",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": false,
+  "has_cluster": false
+ },
+ "yes": {
+  "phonemes": [
+   "Y",
+   "EH",
+   "S"
+  ],
+  "initial_phone": "Y",
+  "initial_place": "palatal",
+  "initial_manner": "approximant",
+  "n_phonemes": 3,
+  "n_vowels": 1,
+  "vowel_ratio": 0.33,
+  "has_fricative": true,
+  "has_cluster": false
+ },
+ "yesterday": {
+  "phonemes": [
+   "Y",
+   "EH",
+   "S",
+   "T",
+   "ER",
+   "D",
+   "EY"
+  ],
+  "initial_phone": "Y",
+  "initial_place": "palatal",
+  "initial_manner": "approximant",
+  "n_phonemes": 7,
+  "n_vowels": 3,
+  "vowel_ratio": 0.43,
+  "has_fricative": true,
+  "has_cluster": true
+ },
+ "yours": {
+  "phonemes": [
+   "Y",
+   "UH",
+   "R",
+   "Z"
+  ],
+  "initial_phone": "Y",
+  "initial_place": "palatal",
+  "initial_manner": "approximant",
+  "n_phonemes": 4,
+  "n_vowels": 1,
+  "vowel_ratio": 0.25,
+  "has_fricative": true,
+  "has_cluster": true
+ }
+}
