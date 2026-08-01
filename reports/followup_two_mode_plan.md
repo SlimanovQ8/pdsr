@@ -73,10 +73,41 @@ figures, masked outputs, artifact-derived numbers.
       why an explicit mode switch (or gate) is required rather than trusting
       users to notice. Per-clip gate signals were recorded alongside for
       Stage 3. Artifact: `reports/contribution2/followup_oov_simulation.json`.
-- [~] Stage 3 in progress. **Pre-registration (before any test contact):**
-      gate threshold 0.18, selected on dev by balanced accuracy (0.938; grid
-      0.10 to 0.24 in steps of 0.01; in-vocab routing 98.8 percent, OOV
-      routing 88.7 percent on dev). The test set will be evaluated once at
-      exactly this threshold.
-- [ ] Stage 4: deployment taxonomy + acoustics
-- [ ] Stage 5: reports and figures
+- [x] Stage 3: **complete.** Threshold 0.18 selected on dev by balanced
+      accuracy (0.938; grid 0.10 to 0.24) and pre-registered before test
+      contact. Single test evaluation: routing balanced accuracy 0.904
+      (in-vocab to Vocabulary Mode 64/68; OOV to Free Mode 59/68); end to
+      end, Auto Mode matches the best available mode in BOTH situations
+      (55/68 in-vocab, 55/68 on simulated OOV where pure Vocabulary Mode
+      scores 0/68). The nine misrouted OOV clips cost nothing: they are
+      exactly clips the fine-tuned model already misrecognizes. Honest
+      framing recorded in the Stage 3 reports: on this strong model Auto
+      equals Free in raw accuracy; the gate's value is safety, portability
+      to weaker models, and interpretability. Artifacts:
+      followup_gate_results.json, figF3, followup_s3_report_{en,ar}.docx.
+      Stage 1-2 reports also delivered per stage:
+      followup_s12_report_{en,ar}.docx, figures figF1 and figF2 (gate signal
+      corrected to exclude the OOV word, as deployment requires).
+- [x] Stage 4: **complete.** Deployment taxonomy over 148 dev+test clips
+      with the two modes as probes: both correct 126 (85.1 percent), both
+      wrong same output 17, both wrong different 5, and the rescue and cost
+      classes are BOTH EMPTY, extending Phase D to every individual clip.
+      Acoustic re-run: the zero-shot F1 signature (delta -0.404, significant)
+      fades to -0.157 (not significant) on the fine-tuned model's 22 residual
+      errors; no feature separates them. Both readings reported: adaptation
+      absorbed the centralized-vowel fragility, and n=22 limits power. The
+      fading itself is evidence the adaptation targeted the right acoustic
+      property. Artifacts: followup_stage4.json, figures figF4 and figF5,
+      reports followup_s4_report_{en,ar}.docx.
+- [x] Stage 5: **complete. Follow-up finished.** Summary write-up stitching
+      the five stages into one narrative for the appendix:
+      followup_writeup_en.docx and followup_writeup_ar.docx in
+      reports/contribution2/. Structure: the limitation demonstrated by
+      leave-word-out (0/68 vs 55/68, quiet failure, mean forced-pick
+      distance 0.392), the two modes plus the pre-registered gate (test
+      balanced accuracy 0.904, Auto matches the best mode on both input
+      types), the deployment re-run (empty rescue and cost classes; the F1
+      signature fades from -0.404 significant to -0.157 not significant,
+      diagnosis and treatment validating each other), the deployment
+      recommendation (Auto default with manual override), and boundaries
+      (simulated OOV, single seed 1337, pre-registration discipline).
