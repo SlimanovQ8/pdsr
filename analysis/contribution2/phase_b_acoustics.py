@@ -96,7 +96,7 @@ def extract_features(clips: list[dict]) -> list[dict]:
     for i, c in enumerate(clips):
         wav = ROOT / "data" / "processed" / c["split"] / "audio" / c["file"]
         snd = parselmouth.Sound(str(wav))
-        y, sr = librosa.load(str(wav), sr=16000)
+        y, _sr = librosa.load(str(wav), sr=16000)
 
         pitch = snd.to_pitch(time_step=0.01, pitch_floor=60.0, pitch_ceiling=400.0)
         f0_all = pitch.selected_array["frequency"]
@@ -169,7 +169,7 @@ def contrast(feats: list[dict]) -> dict:
         if len(a) < 5 or len(b) < 5:
             results.append({"feature": feat, "n_ww": len(a), "n_cc": len(b), "skipped": True})
             continue
-        stat, p = mannwhitneyu(a, b, alternative="two-sided")
+        _stat, p = mannwhitneyu(a, b, alternative="two-sided")
         results.append(
             {
                 "feature": feat, "n_ww": len(a), "n_cc": len(b),
