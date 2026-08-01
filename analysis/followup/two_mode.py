@@ -37,9 +37,12 @@ def vocab_mode(beams: list[dict]) -> dict:
     return rr.rerank(beams, GAMMA)
 
 
-def best_vocab_similarity(beams: list[dict]) -> float:
+def best_vocab_similarity(beams: list[dict], exclude: str | None = None) -> float:
     """Gate signal: max over beams and vocabulary of phonetic similarity,
-    weighted by beam probability mass (Stage 3 uses a dev-tuned threshold)."""
+    weighted by beam probability mass (Stage 3 uses a dev-tuned threshold).
+
+    For OOV simulation the clip's true word must be excluded, because a real
+    deployment never has the OOV word in its vocabulary."""
     hyps = [rr.norm(b["text"]) for b in beams]
     raw = [b["score"] for b in beams]
     mx = max(raw)
@@ -50,6 +53,8 @@ def best_vocab_similarity(beams: list[dict]) -> float:
         if not h:
             continue
         for v in rr.VOCAB:
+            if v == exclude:
+                continue
             s = p_ * rr._sim(h, v)
             if s > best:
                 best = s
@@ -107,7 +112,8 @@ def cmd_oov(beams_path: Path, out_path: Path) -> None:
                 "free_correct": free == r["ref"],
                 "vocab_mode_forced_pick": forced["word"],
                 "distance_truth_to_pick": round(d, 3),
-                "gate_signal": round(best_vocab_similarity(r["beams"]), 3),
+                "gate_signal_oov": round(best_vocab_similarity(r["beams"], exclude=r["ref"]), 3),
+                "gate_signal_invocab": round(best_vocab_similarity(r["beams"]), 3),
             }
         )
     summary = {

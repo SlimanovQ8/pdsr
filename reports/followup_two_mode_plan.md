@@ -61,8 +61,22 @@ figures, masked outputs, artifact-derived numbers.
 
 ## Status log
 
-- [ ] Stage 1: two-mode module + verification
-- [ ] Stage 2: OOV harm quantification
-- [ ] Stage 3: automatic gate (dev-tuned, pre-registered)
+- [x] Stage 1: **complete.** `analysis/followup/two_mode.py` (committed).
+      Verification passed: Free Mode reproduces the fine-tuned baseline
+      (55/68) and Vocabulary Mode reproduces the frozen Phase D re-ranker
+      result (55/68) exactly.
+- [x] Stage 2: **complete.** Leave-word-out simulation over the 68 test
+      clips: with the truth removed from its vocabulary, Vocabulary Mode is
+      wrong on all 68 by construction while Free Mode keeps 55/68. The
+      forced picks are phonetic near neighbours (mean distance to the truth
+      0.392): the failure is quiet and plausible-looking, which is exactly
+      why an explicit mode switch (or gate) is required rather than trusting
+      users to notice. Per-clip gate signals were recorded alongside for
+      Stage 3. Artifact: `reports/contribution2/followup_oov_simulation.json`.
+- [~] Stage 3 in progress. **Pre-registration (before any test contact):**
+      gate threshold 0.18, selected on dev by balanced accuracy (0.938; grid
+      0.10 to 0.24 in steps of 0.01; in-vocab routing 98.8 percent, OOV
+      routing 88.7 percent on dev). The test set will be evaluated once at
+      exactly this threshold.
 - [ ] Stage 4: deployment taxonomy + acoustics
 - [ ] Stage 5: reports and figures
