@@ -30,11 +30,11 @@ def load_split(processed_dir: Path, split: str) -> Dataset:
         split: Split directory name.
 
     Raises:
-        FileNotFoundError: If the manifest is missing — never fabricate data.
+        FileNotFoundError: If the manifest is missing - never fabricate data.
     """
     manifest = Path(processed_dir) / split / "manifest.jsonl"
     if not manifest.exists():
-        raise FileNotFoundError(f"{manifest} not found — run `python -m pdsr prepare` first")
+        raise FileNotFoundError(f"{manifest} not found - run `python -m pdsr prepare` first")
     rows = read_jsonl(manifest)
     for row in rows:
         row["audio_path"] = str((manifest.parent / row["audio_path"]).resolve())
@@ -93,7 +93,7 @@ class DataCollatorSpeechSeq2SeqWithPadding:
 
     Label padding is replaced with -100 so it is ignored by the loss. The
     leading ``<|startoftranscript|>`` is stripped from labels because the
-    model's ``shift_tokens_right`` re-prepends it — leaving it in would train
+    model's ``shift_tokens_right`` re-prepends it - leaving it in would train
     on a double-SOT prompt that never occurs at generation time. The strip
     must compare against ``decoder_start_token_id`` (50258), NOT
     ``bos_token_id`` (which for Whisper is ``<|endoftext|>``, 50257).

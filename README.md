@@ -1,4 +1,4 @@
-# pdsr — Personalized Dysarthric Speech Recognition Using Transfer Learning
+# pdsr - Personalized Dysarthric Speech Recognition Using Transfer Learning
 
 Fine-tunes pre-trained speech recognition models (OpenAI Whisper, Meta
 wav2vec 2.0) on a single speaker's dysarthric English speech using
@@ -6,7 +6,7 @@ parameter-efficient transfer learning (LoRA, AdaLoRA), so the resulting
 system transcribes that speaker significantly better than the off-the-shelf
 models. Built as the MSc project of Sulaiman Almaamari at Kuwait University
 (supervisor: Dr. Lulwah Alkulaib). The target speaker is the author: the
-recordings keep voiced disfluencies intact — only silent gaps are trimmed —
+recordings keep voiced disfluencies intact - only silent gaps are trimmed -
 because those disfluencies are part of the speech the model must learn.
 
 ## Install

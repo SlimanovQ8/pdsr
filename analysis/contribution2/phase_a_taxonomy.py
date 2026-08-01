@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-"""Contribution 2, Phase A — joint-behaviour taxonomy of the two zero-shot systems.
+"""Contribution 2, Phase A - joint-behaviour taxonomy of the two zero-shot systems.
 
 For every dev+test clip, records (true word, whisper hyp, wav2vec2 hyp) and
 classifies the pair:
@@ -20,7 +19,6 @@ from pathlib import Path
 ROOT = Path(r"c:\Users\sms_7\Desktop\pdsr")
 sys.path.insert(0, str(ROOT / "analysis" / "contribution1"))
 import cmudict
-
 import phoneme_distance as pd
 
 OUTDIR = ROOT / "reports" / "contribution2"

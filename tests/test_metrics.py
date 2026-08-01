@@ -1,4 +1,4 @@
-"""Tests for pdsr.metrics — hand-crafted pairs with known values (04_PIPELINE.md §8)."""
+"""Tests for pdsr.metrics - hand-crafted pairs with known values (04_PIPELINE.md §8)."""
 
 import numpy as np
 import pytest

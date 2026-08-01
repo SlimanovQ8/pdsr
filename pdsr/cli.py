@@ -1,4 +1,4 @@
-"""Typer CLI — the single entry point ``python -m pdsr`` (04_PIPELINE.md §2)."""
+"""Typer CLI - the single entry point ``python -m pdsr`` (04_PIPELINE.md §2)."""
 
 from pathlib import Path
 
@@ -98,7 +98,7 @@ def inspect(
 
     predictions = run / "predictions.jsonl"
     if not predictions.exists():
-        typer.echo(f"{predictions} not found — evaluate the run first", err=True)
+        typer.echo(f"{predictions} not found - evaluate the run first", err=True)
         raise typer.Exit(1)
     rows = read_jsonl(predictions)
     worst = sorted(rows, key=lambda r: -r["wer_per_sample"])[:n]

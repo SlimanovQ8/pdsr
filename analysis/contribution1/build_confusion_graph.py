@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Contribution 1, Phase A+B: build the speaker-specific confusion graph from
 train+dev zero-shot errors of both models. Test data is never read here."""
 
@@ -8,7 +7,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import cmudict
-
 import phoneme_distance as pd  # groundwork module (same directory)
 
 ROOT = Path(r"c:\Users\sms_7\Desktop\pdsr")

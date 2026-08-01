@@ -1,7 +1,7 @@
 """Optional training-time augmentation (01_DATA.md §9).
 
 Only active when a config sets ``data.augment: true``, and only ever applied
-to the train split — never during evaluation.
+to the train split - never during evaluation.
 """
 
 import numpy as np

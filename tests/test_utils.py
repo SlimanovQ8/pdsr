@@ -1,4 +1,4 @@
-"""Tests for pdsr.utils — seeding determinism and IO round-trips."""
+"""Tests for pdsr.utils - seeding determinism and IO round-trips."""
 
 import random
 from pathlib import Path

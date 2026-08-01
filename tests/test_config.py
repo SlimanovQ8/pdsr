@@ -1,4 +1,4 @@
-"""Tests for pdsr.config — written before the schema, per 04_PIPELINE.md §12.2."""
+"""Tests for pdsr.config - written before the schema, per 04_PIPELINE.md §12.2."""
 
 from pathlib import Path
 from typing import Any

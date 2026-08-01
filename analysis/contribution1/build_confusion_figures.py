@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-"""Contribution 1 figures — thesis-grade PNGs from the confusion graph.
+"""Contribution 1 figures - thesis-grade PNGs from the confusion graph.
 Palette: validated reference instance (dataviz skill). Light mode (print)."""
 
 import json
@@ -23,8 +22,8 @@ FDIR.mkdir(exist_ok=True)
 SURFACE = "#fcfcfb"
 INK = "#0b0b0b"
 INK2 = "#52514e"
-BLUE = "#2a78d6"  # categorical slot 1 — shared-by-both-models / primary
-ORANGE = "#eb6834"  # categorical slot 2 — single-model
+BLUE = "#2a78d6"  # categorical slot 1 - shared-by-both-models / primary
+ORANGE = "#eb6834"  # categorical slot 2 - single-model
 SEQ = LinearSegmentedColormap.from_list("seq_blue", ["#eaf1fb", "#2a78d6", "#123c6b"])
 
 plt.rcParams.update(
@@ -137,7 +136,7 @@ ax.legend(
     loc="upper center", bbox_to_anchor=(0.5, -0.005), ncols=2, frameon=False, fontsize=10
 )
 ax.set_title(
-    "Speaker-specific confusion graph — 30 strongest edges (true word → heard as)\n"
+    "Speaker-specific confusion graph - 30 strongest edges (true word → heard as)\n"
     "Edge width = confusion weight from 1,190 train/dev errors, two zero-shot ASR systems",
     fontsize=12, loc="left", color=INK,
 )
@@ -157,7 +156,7 @@ for t in rows:
         if v not in cols_set:
             cols_set.append(v)
         cell[(t, v)] = e["weight"]
-cols = cols_set  # keep every row's targets — no truncation, no empty rows
+cols = cols_set  # keep every row's targets - no truncation, no empty rows
 M = np.array([[cell.get((t, v), 0.0) for v in cols] for t in rows])
 keep = M.sum(axis=1) > 0
 rows = [r for r, k in zip(rows, keep) if k]
@@ -181,7 +180,7 @@ for i in range(len(rows)):
 cb = fig.colorbar(im, ax=ax, shrink=0.8, label="confusion weight")
 cb.outline.set_visible(False)
 ax.set_title(
-    "Where this speaker's words go when misheard — 12 most-confused words",
+    "Where this speaker's words go when misheard - 12 most-confused words",
     fontsize=12, loc="left",
 )
 fig.tight_layout()
@@ -204,7 +203,7 @@ ax.set_xlabel("phoneme distance between error and true word (0 = identical sound
 ax.set_ylabel("number of errors")
 ax.legend(frameon=False, loc="upper left")
 ax.set_title(
-    "Errors are phonetically systematic, not random — distance of each error to the truth",
+    "Errors are phonetically systematic, not random - distance of each error to the truth",
     fontsize=12, loc="left",
 )
 fig.tight_layout()

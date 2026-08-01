@@ -1,7 +1,7 @@
 """Semantic similarity between reference and hypothesis (03_EXPERIMENTS.md §3).
 
 Mean cosine similarity of sentence embeddings from
-``sentence-transformers/all-MiniLM-L6-v2`` — a close stand-in for the SAP
+``sentence-transformers/all-MiniLM-L6-v2`` - a close stand-in for the SAP
 Challenge SemScore (Phukon 2025).
 """
 
@@ -33,7 +33,7 @@ def semantic_score(references: list[str], hypotheses: list[str]) -> float:
 
     A hypothesis that is empty *after the shared WER normalization* (empty,
     whitespace, or punctuation-only like Whisper's degenerate ``"..."``)
-    contributes 0.0 — consistent with WER/CER, which already score such
+    contributes 0.0 - consistent with WER/CER, which already score such
     output as a full deletion.
     """
     if len(references) != len(hypotheses):

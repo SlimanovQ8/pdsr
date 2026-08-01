@@ -1,4 +1,4 @@
-"""Contribution 1, Phase C — export Whisper's top-5 beam candidates.
+"""Contribution 1, Phase C - export Whisper's top-5 beam candidates.
 
 Usage: python export_beams.py <run_dir_name> <split>
 e.g.:  python export_beams.py whisper_medium_lora_1337 dev
@@ -6,7 +6,7 @@ e.g.:  python export_beams.py whisper_medium_lora_1337 dev
 Loads the run's model exactly as `pdsr eval` does (adapter merged for PEFT
 runs), then for every clip in the split saves the 5 best beam-search
 transcriptions with their sequence scores to `<run>/beams_<split>.jsonl`.
-The pipeline itself is untouched — this is contribution-side tooling.
+The pipeline itself is untouched - this is contribution-side tooling.
 """
 
 import json

@@ -1,4 +1,4 @@
-"""Contribution 1, Phase C — the constrained noisy-channel re-ranker.
+"""Contribution 1, Phase C - the constrained noisy-channel re-ranker.
 
 Standalone module: takes Whisper beam candidates and returns the vocabulary
 word they most plausibly encode, using (a) phoneme similarity and (b) the
@@ -10,7 +10,7 @@ Score for each vocabulary word V given beams {(h_i, s_i)}:
 
 where p_i = softmax(s_i) over the beam scores, sim = 1 - phoneme_distance,
 and g(V, h) is the (max-normalized) confusion-graph edge weight from V to the
-vocabulary word nearest to h — "when this speaker says V, systems tend to
+vocabulary word nearest to h - "when this speaker says V, systems tend to
 hear things like h". gamma is the graph strength, tuned on DEV ONLY.
 
 CLI:
@@ -28,7 +28,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import cmudict
-
 import phoneme_distance as pd
 
 HERE = Path(__file__).parent
@@ -108,14 +107,14 @@ def _graph_boost(vocab_word: str, hyp: str) -> float:
     anchor = _nearest_vocab(hyp)
     if anchor is None:
         return 0.0
-    if anchor == vocab_word:  # hypothesis sits on V itself — full endorsement
+    if anchor == vocab_word:  # hypothesis sits on V itself - full endorsement
         return 1.0
     edge = GRAPH.get(vocab_word, {}).get(anchor)
     return (edge["weight"] / MAX_EDGE) if edge else 0.0
 
 
 def rerank(beams: list[dict], gamma: float) -> dict:
-    """Return {'word', 'trace'} — the vocabulary word best explaining the beams."""
+    """Return {'word', 'trace'} - the vocabulary word best explaining the beams."""
     hyps = [norm(b["text"]) for b in beams]
     raw = [b["score"] for b in beams]
     mx = max(raw)

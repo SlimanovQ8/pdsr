@@ -2,7 +2,7 @@
 
 Uses ``openai/whisper-tiny`` (real weights, 39 M params) for the seq2seq path
 and a tiny-random wav2vec2 for the CTC path. Transcription quality is
-irrelevant here — these tests prove the plumbing: PEFT adapters save/load,
+irrelevant here - these tests prove the plumbing: PEFT adapters save/load,
 the AdaLoRA callback fires, metrics/artifacts land where 04_PIPELINE.md §5
 says, and report aggregates them.
 """

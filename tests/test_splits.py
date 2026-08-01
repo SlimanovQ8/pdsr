@@ -1,4 +1,4 @@
-"""Tests for pdsr.data.splits — determinism and stratification."""
+"""Tests for pdsr.data.splits - determinism and stratification."""
 
 import random
 

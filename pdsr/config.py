@@ -39,7 +39,7 @@ class AdaptationSection(BaseModel):
         default_factory=lambda: ["q_proj", "k_proj", "v_proj", "out_proj"]
     )
     top_n: int | None = None  # top_n_ft only
-    # AdaLoRA budget schedule — defaults are the calibrated values from
+    # AdaLoRA budget schedule - defaults are the calibrated values from
     # 02_MODELS.md §4; total_step is always filled at runtime by the trainer.
     tinit: int = 200
     tfinal: int = 1000
@@ -151,7 +151,7 @@ def dump_resolved_config(cfg: RunConfig) -> dict:
     """Serialize a validated config for saving into a run directory.
 
     The saved file reflects CLI overrides (e.g. ``--seed``), not just the
-    input YAML — required by 04_PIPELINE.md §7. Paths are stored in POSIX
+    input YAML - required by 04_PIPELINE.md §7. Paths are stored in POSIX
     form so a run dir written on Windows still loads on Linux (Kaggle/Colab).
     """
     data = cfg.model_dump(mode="json")

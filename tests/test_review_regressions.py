@@ -77,7 +77,7 @@ class TestWhisperCollatorSot:
         features = [{"input_features": np.zeros((80, 3000), dtype=np.float32), "labels": label_ids}]
         batch = collator(features)
         assert batch["labels"][0, 0].item() != sot
-        # language token is now first — matching the forced generation prefix
+        # language token is now first - matching the forced generation prefix
         lang = processor.tokenizer.convert_tokens_to_ids("<|en|>")
         assert batch["labels"][0, 0].item() == lang
 

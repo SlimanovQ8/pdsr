@@ -1,4 +1,4 @@
-"""Project-wide logging. Use ``get_logger(__name__)`` — never ``print``."""
+"""Project-wide logging. Use ``get_logger(__name__)`` - never ``print``."""
 
 import logging
 import sys

@@ -1,6 +1,6 @@
 """Training entry point: config -> trained run directory (04_PIPELINE.md §4).
 
-Uses HF ``Seq2SeqTrainer`` for Whisper and ``Trainer`` for wav2vec 2.0 — no
+Uses HF ``Seq2SeqTrainer`` for Whisper and ``Trainer`` for wav2vec 2.0 - no
 hand-rolled loops. Best checkpoint is selected by dev WER, not loss.
 """
 
@@ -36,14 +36,14 @@ def make_run_dir(cfg: RunConfig, runs_root: Path, config_path: Path) -> Path:
     """Create ``runs/<run_id>_<seed>/`` with provenance files.
 
     Raises:
-        FileExistsError: If the run dir already holds results — a finished
+        FileExistsError: If the run dir already holds results - a finished
             run is never silently overwritten.
     """
     run_dir = runs_root / f"{cfg.run_id}_{cfg.seed}"
     sentinels = ("metrics.json", "adapter", "model", "train_summary.json")
     if any((run_dir / name).exists() for name in sentinels):
         raise FileExistsError(
-            f"{run_dir} already contains results — delete it or use a new run_id/seed"
+            f"{run_dir} already contains results - delete it or use a new run_id/seed"
         )
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "git_sha.txt").write_text(get_git_sha() + "\n", encoding="utf-8")
@@ -101,13 +101,13 @@ def _training_args_common(cfg: RunConfig, run_dir: Path, use_cuda: bool, total_s
 
     fp16 = cfg.train.fp16 and use_cuda
     if cfg.train.fp16 and not use_cuda:
-        logger.warning("fp16 requested but no CUDA device found — training in fp32")
+        logger.warning("fp16 requested but no CUDA device found - training in fp32")
     report_to = [cfg.logging.backend]
     if cfg.logging.backend == "wandb" and not os.environ.get("WANDB_API_KEY"):
-        logger.warning("logging.backend=wandb but WANDB_API_KEY unset — using tensorboard")
+        logger.warning("logging.backend=wandb but WANDB_API_KEY unset - using tensorboard")
         report_to = ["tensorboard"]
     # transformers 5.x deprecations: warmup_ratio and logging_dir are being
-    # removed — express warmup in steps and route TensorBoard via the env var.
+    # removed - express warmup in steps and route TensorBoard via the env var.
     os.environ["TENSORBOARD_LOGGING_DIR"] = str(run_dir / "tb")
     return {
         "output_dir": str(run_dir / "checkpoints"),
@@ -184,7 +184,7 @@ def train(cfg: RunConfig, config_path: Path, runs_root: Path = Path("runs")) -> 
 
     if cfg.adaptation.type == "none":
         logger.info(
-            "adaptation type is 'none' (zero-shot) — nothing to train; "
+            "adaptation type is 'none' (zero-shot) - nothing to train; "
             "run: python -m pdsr eval --run %s",
             run_dir,
         )
@@ -214,7 +214,7 @@ def train(cfg: RunConfig, config_path: Path, runs_root: Path = Path("runs")) -> 
     )
     if cfg.train.eval_every > total_steps:
         logger.warning(
-            "eval_every=%d exceeds total steps %d — dev will never be evaluated during "
+            "eval_every=%d exceeds total steps %d - dev will never be evaluated during "
             "training and early stopping cannot work",
             cfg.train.eval_every,
             total_steps,

@@ -48,7 +48,7 @@ def _load_model_for_eval(cfg: RunConfig, run_dir: Path):
 
             adapter_dir = run_dir / "adapter"
             if not adapter_dir.exists():
-                raise FileNotFoundError(f"{adapter_dir} not found — train this config first")
+                raise FileNotFoundError(f"{adapter_dir} not found - train this config first")
             model = PeftModel.from_pretrained(model, adapter_dir)
             model = model.merge_and_unload()  # merged inference: no adapter overhead in RTF
         elif cfg.adaptation.type != "none":
@@ -60,7 +60,7 @@ def _load_model_for_eval(cfg: RunConfig, run_dir: Path):
 
         model_dir = run_dir / "model"
         if not model_dir.exists():
-            raise FileNotFoundError(f"{model_dir} not found — train this config first")
+            raise FileNotFoundError(f"{model_dir} not found - train this config first")
         model = Wav2Vec2ForCTC.from_pretrained(model_dir)
         processor = Wav2Vec2Processor.from_pretrained(model_dir)
     elif cfg.adaptation.type == "none":
@@ -201,7 +201,7 @@ def evaluate(
 
         semantic = round(semantic_score(refs, hyps), 3)
     else:
-        logger.warning("compute_semantic_score=false — 'semantic' will be null in metrics.json")
+        logger.warning("compute_semantic_score=false - 'semantic' will be null in metrics.json")
 
     summary_path = run_dir / "train_summary.json"
     train_summary = read_json(summary_path) if summary_path.exists() else {}

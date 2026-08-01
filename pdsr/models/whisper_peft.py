@@ -14,7 +14,7 @@ def load_whisper(spec: ModelSpec, language: str, task: str) -> tuple[Any, Any]:
 
     Args:
         spec: Registry entry (family must be ``whisper``).
-        language: e.g. ``en`` — forced at generation time.
+        language: e.g. ``en`` - forced at generation time.
         task: e.g. ``transcribe``.
 
     Returns:
@@ -61,7 +61,7 @@ def apply_adalora(model: Any, adaptation: AdaptationSection, total_steps: int) -
     """Wrap a Whisper model with the AdaLoRA config from 02_MODELS.md §4.
 
     Args:
-        total_steps: Total optimizer steps for the run. Mandatory — leaving
+        total_steps: Total optimizer steps for the run. Mandatory - leaving
             AdaLoRA's ``total_step`` unset silently disables the budget
             schedule (02_MODELS.md §4).
     """
@@ -72,7 +72,7 @@ def apply_adalora(model: Any, adaptation: AdaptationSection, total_steps: int) -
         raise ValueError(
             f"AdaLoRA needs total_steps > tinit + tfinal "
             f"({adaptation.tinit} + {adaptation.tfinal} = "
-            f"{adaptation.tinit + adaptation.tfinal}), got {total_steps} — "
+            f"{adaptation.tinit + adaptation.tfinal}), got {total_steps} - "
             "increase epochs / training data or lower tinit/tfinal"
         )
     # task_type omitted for the same input_features reason as apply_lora.
@@ -92,7 +92,7 @@ def apply_adalora(model: Any, adaptation: AdaptationSection, total_steps: int) -
     peft_model = get_peft_model(model, cfg)
 
     # Without task_type, generic PeftModel.forward routes around AdaLoraModel
-    # .forward — the only place peft adds AdaLoRA's orthogonal regularization
+    # .forward - the only place peft adds AdaLoRA's orthogonal regularization
     # to the loss. Route training forwards through the tuner so the Zhang 2023
     # objective is actually optimized (verified: base_model loss includes the
     # orth-reg term, wrapper loss does not).

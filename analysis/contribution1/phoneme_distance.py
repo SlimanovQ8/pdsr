@@ -111,7 +111,7 @@ def main() -> None:
         near = list(matrix.get(demo, {}).items())[:5]
         print(f"  nearest to {demo!r}: {near}")
 
-    # Validation: the pilot LoRA errors — is the truth a close neighbor of
+    # Validation: the pilot LoRA errors - is the truth a close neighbor of
     # the (wrong) prediction? That is exactly what a re-ranker would exploit.
     rows = [
         json.loads(line)

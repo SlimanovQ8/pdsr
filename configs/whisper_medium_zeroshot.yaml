@@ -1,4 +1,4 @@
-# Row 1: reference point — off-the-shelf Whisper-medium, no adaptation.
+# Row 1: reference point - off-the-shelf Whisper-medium, no adaptation.
 run_id: whisper_medium_zeroshot
 seed: 1337
 

@@ -1,4 +1,4 @@
-"""Tests for pdsr.data.prepare — discovery, transcripts, audio processing, safety."""
+"""Tests for pdsr.data.prepare - discovery, transcripts, audio processing, safety."""
 
 from pathlib import Path
 

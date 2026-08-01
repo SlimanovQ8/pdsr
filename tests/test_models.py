@@ -1,4 +1,4 @@
-"""Tests for pdsr.models — registry and freeze/PEFT wiring on tiny checkpoints."""
+"""Tests for pdsr.models - registry and freeze/PEFT wiring on tiny checkpoints."""
 
 import pytest
 

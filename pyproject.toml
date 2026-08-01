@@ -32,6 +32,9 @@ ignore = ["SIM108"]
 [tool.ruff.lint.per-file-ignores]
 # typer's Option-in-default pattern is the documented CLI idiom
 "pdsr/cli.py" = ["B008"]
+# research/analysis scripts: sys.path bootstrap precedes imports; long f-string
+# report lines; zip over same-length artifact lists
+"analysis/**" = ["E402", "E501", "B905", "E741", "B007", "SIM401"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -39,3 +42,4 @@ addopts = "-q"
 markers = [
     "slow: tests that download models or take minutes (deselect with '-m \"not slow\"')",
 ]
+

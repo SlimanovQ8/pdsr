@@ -20,7 +20,7 @@ from pdsr.utils.logging import get_logger
 logger = get_logger(__name__)
 
 # Canonical semantic categories (01_DATA.md §3). A directory outside this
-# enum is a hard error — never silently invent categories.
+# enum is a hard error - never silently invent categories.
 CATEGORIES: tuple[str, ...] = (
     "actions_or_verbs",
     "basic_needs",
@@ -59,7 +59,7 @@ def stem_to_text(stem: str) -> str:
     and maps underscores to spaces (future multi-word utterances).
 
     Raises:
-        ValueError: If the result is not lowercase words — a malformed
+        ValueError: If the result is not lowercase words - a malformed
             filename must fail loudly, not train on a garbage transcript.
     """
     text = _TAKE_SUFFIX.sub("", stem.strip()).lower().replace("_", " ").strip()
@@ -81,7 +81,7 @@ def _resolve_raw_root(raw: Path) -> Path:
         logger.info("no session dirs directly under %s; using %s", raw, nested)
         return nested
     raise FileNotFoundError(
-        f"no session directories (named '1', '2', ...) found under {raw} — "
+        f"no session directories (named '1', '2', ...) found under {raw} - "
         "point --raw at the folder that contains them"
     )
 
@@ -102,7 +102,7 @@ def discover(raw: Path) -> list[RawRecording]:
             if category_dir.name not in CATEGORIES:
                 raise ValueError(
                     f"unknown category directory {category_dir.name!r} in session "
-                    f"{session} — canonical categories are listed in 01_DATA.md §3; "
+                    f"{session} - canonical categories are listed in 01_DATA.md §3; "
                     "rename the folder or update the enum after discussing it"
                 )
             # suffix.lower() instead of glob: glob is case-insensitive on
@@ -187,7 +187,7 @@ def process_audio(path: Path) -> ProcessedAudio:
     # never reports an empty voiced interval.
     peak = float(np.max(np.abs(mono))) if mono.size else 0.0
     if peak < 1e-4:  # ~-80 dBFS: effectively silent or corrupt
-        logger.warning("%s appears fully silent; keeping it untrimmed — check the recording", path)
+        logger.warning("%s appears fully silent; keeping it untrimmed - check the recording", path)
         trimmed = mono
     else:
         # frame/hop tightened for 16 kHz: default 2048/512 quantizes the
@@ -224,7 +224,7 @@ def prepare(raw: Path, out: Path, force: bool = False) -> dict:
 
     if out.exists() and any(out.iterdir()):
         if not force:
-            raise FileExistsError(f"{out} already exists — pass --force to overwrite")
+            raise FileExistsError(f"{out} already exists - pass --force to overwrite")
         logger.info("--force: removing existing %s", out)
         shutil.rmtree(out)
 
@@ -294,7 +294,7 @@ def prepare(raw: Path, out: Path, force: bool = False) -> dict:
     if resample_report:
         write_json(out / "resample_report.json", {"converted": resample_report})
         logger.warning(
-            "%d of %d files needed sample-rate/channel conversion — full list in %s",
+            "%d of %d files needed sample-rate/channel conversion - full list in %s",
             len(resample_report),
             len(recordings),
             out / "resample_report.json",

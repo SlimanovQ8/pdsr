@@ -1,4 +1,4 @@
-"""Tests for pdsr.report — aggregation and table formatting from fake run dirs.
+"""Tests for pdsr.report - aggregation and table formatting from fake run dirs.
 
 The metrics values here are synthetic test fixtures for formatting logic,
 never real experimental results.
@@ -26,7 +26,7 @@ def make_run(
     write_yaml(
         run_dir / "config.yaml",
         {
-            # run_id is the config-level id shared across seeds — the report
+            # run_id is the config-level id shared across seeds - the report
             # groups by it, so all seeds of one config land in one table row
             "run_id": run_id,
             "seed": seed,
@@ -101,7 +101,7 @@ def test_zero_shot_dev_wer_dash(tmp_path: Path) -> None:
     out = tmp_path / "results.md"
     generate_report(runs, out)
     row = next(line for line in out.read_text(encoding="utf-8").splitlines() if "zero-shot" in line)
-    assert "| — |" in row
+    assert "| - |" in row
 
 
 def test_missing_seeds_warns(tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
