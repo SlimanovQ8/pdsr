@@ -111,7 +111,7 @@ for r in results:
     sig = " *" if r["significant_at_0.05"] else ""
     if r["type"] == "binary":
         print(
-            f"  {r['feature']:32s} OR {str(r['odds_ratio']):>7}  "
+            f"  {r['feature']:32s} OR {r['odds_ratio']!s:>7}  "
             f"shared {r['shared_with']}/{r['shared_with'] + r['shared_without']}  "
             f"other {r['other_with']}/{r['other_with'] + r['other_without']}  "
             f"p_holm {r['p_holm']}{sig}"
