@@ -34,3 +34,7 @@ wandb/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Flutter app and design handoff (separate project, kept out of this repo)
+/nutq/
+/design_handoff_nutq/
