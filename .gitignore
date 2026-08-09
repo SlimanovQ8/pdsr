@@ -29,6 +29,7 @@ venv/
 # ML caches
 wandb/
 .cache/
+/analysis/oov/cache/
 
 # OS / editor
 .DS_Store

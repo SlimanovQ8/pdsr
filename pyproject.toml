@@ -35,6 +35,8 @@ ignore = ["SIM108"]
 # research/analysis scripts: sys.path bootstrap precedes imports; long f-string
 # report lines; zip over same-length artifact lists
 "analysis/**" = ["E402", "E501", "B905", "E741", "B007", "SIM401"]
+# same sys.path bootstrap: the OOV tests import the analysis modules
+"tests/test_oov.py" = ["E402"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
