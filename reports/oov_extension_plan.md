@@ -236,3 +236,18 @@ measured accuracy.
       Sulaiman's and Dr. Lulwah's go-ahead.
 - [x] 2026-08-09: figures figO1, figO2 and bilingual prototype reports
       `reports/oov/oov_prototype_report_{en,ar}.docx` built from the artifact.
+- [x] 2026-08-16: **single frozen-test evaluation, authorized by Sulaiman,
+      run once at the frozen configuration** (artifact
+      `reports/oov/oov_test_results.json`; the script refuses to overwrite
+      it). Sanity anchors reproduced exactly: Free raw 55/68 and Vocabulary
+      Mode 55/68 in-vocab (the Stage 1 verification values), Vocabulary Mode
+      0/68 under leave-word-out. **Headline (Auto extended, flag-only):
+      55/68 in-vocab, 55/68 simulated OOV**, matching the best available
+      mode in both conditions; the briefing's success criterion is met (OOV
+      not below Free Mode's measured 55/68, in-vocab intact at 55/68).
+      Path 1 flagged 0/68 on the fine-tuned test stream (no non-word
+      outputs). References measured from the same projections, reported but
+      never used for selection: project-all 0/68 on simulated OOV, the dev
+      structural finding confirmed on test. The extension is now
+      test-verified: it adds open-vocabulary correction and the validator
+      safety layer at zero cost to every previously reported number.

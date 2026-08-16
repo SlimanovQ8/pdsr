@@ -65,7 +65,13 @@ def choose_policy(run: dict) -> tuple[str, str]:
     return policy, f"dev OOV {best_oov}, in-vocab floor {base_in} respected"
 
 
-def fig_o1(run: dict, policy: str, n: int) -> Path:
+def fig_o1(
+    run: dict,
+    policy: str,
+    n: int,
+    out_name: str = "figO1_dev_modes.png",
+    title: str = "Dev set: the extended Free branch removes the OOV collapse",
+) -> Path:
     ex = run["exact"]
     systems = [
         ("Vocabulary Mode", "vocab"),
@@ -94,7 +100,7 @@ def fig_o1(run: dict, policy: str, n: int) -> Path:
             )
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, fontsize=8.5, color=INK)
-    ax.set_ylabel(f"exact matches / {n} dev clips", fontsize=9, color=INK)
+    ax.set_ylabel(f"exact matches / {n} clips", fontsize=9, color=INK)
     ax.set_ylim(0, n * 1.12)
     ax.yaxis.grid(True, color=GRID, linewidth=0.8, zorder=0)
     ax.set_axisbelow(True)
@@ -104,11 +110,9 @@ def fig_o1(run: dict, policy: str, n: int) -> Path:
         ax.spines[s].set_color(GRID)
     ax.tick_params(colors=MUTED, labelsize=8.5)
     ax.legend(frameon=False, fontsize=8.5, loc="upper center", ncol=2)
-    ax.set_title(
-        "Dev set: the extended Free branch removes the OOV collapse", fontsize=10.5, color=INK
-    )
+    ax.set_title(title, fontsize=10.5, color=INK)
     fig.tight_layout()
-    out = FDIR / "figO1_dev_modes.png"
+    out = FDIR / out_name
     fig.savefig(out)
     plt.close(fig)
     return out
@@ -222,7 +226,9 @@ def _table(doc, header: list[str], rows: list[list[str]], arabic: bool):
     return t
 
 
-def build_report(results: dict, policy: str, rationale: str, arabic: bool, out: Path) -> None:
+def build_report(
+    results: dict, test: dict, policy: str, rationale: str, arabic: bool, out: Path
+) -> None:
     run = results["runs"]["lora_dev"]
     zs = results["runs"]["zeroshot_dev"]
     n, nz = run["n"], zs["n"]
@@ -230,17 +236,20 @@ def build_report(results: dict, policy: str, rationale: str, arabic: bool, out: 
     p1 = run["path1"]
     eff = run["efficiency"]
     lexn = results["lexicon_entries"]
+    tex, tn, tp1 = test["exact"], test["n"], test["path1"]
 
     doc = _doc(arabic)
     if not arabic:
-        _heading(doc, "OOV Extension Prototype: Dev Results (Path 2 + Path 1)", 0, arabic)
+        _heading(doc, "OOV Extension: Dev Results and the Frozen-Test Pass (Path 2 + Path 1)", 0, arabic)
         _para(
             doc,
-            "PDSR project, OOV extension prototype. Development-set evaluation only "
-            f"(n={n} dev clips, fine-tuned Whisper LoRA seed 1337 beams; the frozen test "
-            "set is untouched). Design and calibration rules were pre-registered in "
-            "reports/oov_extension_plan.md before any measurement. All numbers below are "
-            "computed from reports/oov/oov_dev_results.json at build time.",
+            "PDSR project, OOV extension. Development-set evaluation "
+            f"(n={n} dev clips, fine-tuned Whisper LoRA seed 1337 beams) followed by the "
+            f"single authorized frozen-test pass (n={tn}, section 6), run once at the "
+            "configuration frozen in the plan's status log. Design and calibration rules "
+            "were pre-registered in reports/oov_extension_plan.md before any measurement. "
+            "All numbers below are computed from reports/oov/oov_dev_results.json and "
+            "oov_test_results.json at build time.",
             arabic,
         )
         _heading(doc, "1. What was built", 1, arabic)
@@ -311,15 +320,53 @@ def build_report(results: dict, policy: str, rationale: str, arabic: bool, out: 
             "store is required at these latencies.",
             arabic,
         )
-        _heading(doc, "6. Figures", 1, arabic)
-    else:
-        _heading(doc, "نموذج توسعة OOV: نتائج مجموعة التطوير (Path 2 + Path 1)", 0, arabic)
+        _heading(doc, "6. The single frozen-test evaluation", 1, arabic)
         _para(
             doc,
-            f"مشروع PDSR، النموذج الأولي لتوسعة OOV. التقييم على مجموعة التطوير فقط (n={n} مقطعاً، "
-            "حزم beams من نموذج Whisper LoRA seed 1337 المضبوط). مجموعة الاختبار المجمدة لم تُلمس. "
+            f"Run once (n={tn}), authorized by Sulaiman, at the frozen configuration "
+            "(Auto Mode: gate 0.18, Vocabulary Mode branch, extended Free branch with "
+            "the flag-only policy). Sanity anchors reproduced the frozen values "
+            f"exactly: Free raw {tex['invocab']['free_raw']}/{tn} and Vocabulary Mode "
+            f"{tex['invocab']['vocab']}/{tn} in-vocab, Vocabulary Mode "
+            f"{tex['oov']['vocab']}/{tn} under leave-word-out.",
+            arabic,
+        )
+        _table(
+            doc,
+            ["System", f"in-vocab / {tn}", f"simulated OOV / {tn}"],
+            [
+                ["Free Mode (raw)", tex["invocab"]["free_raw"], tex["oov"]["free_raw"]],
+                ["Vocabulary Mode", tex["invocab"]["vocab"], tex["oov"]["vocab"]],
+                ["Auto (current)", tex["invocab"]["auto_current"], tex["oov"]["auto_current"]],
+                ["Auto extended, flag-only (FROZEN)", tex["invocab"]["auto_ext_flag-only"], tex["oov"]["auto_ext_flag-only"]],
+                ["Auto extended, project-all (reference)", tex["invocab"]["auto_ext_project-all"], tex["oov"]["auto_ext_project-all"]],
+            ],
+            arabic,
+        )
+        _para(
+            doc,
+            f"Headline: the frozen configuration scores {tex['invocab']['auto_ext_flag-only']}/{tn} "
+            f"in-vocab and {tex['oov']['auto_ext_flag-only']}/{tn} on simulated OOV, matching the "
+            "best available mode in both conditions. The briefing's success criterion is met: OOV "
+            "accuracy does not fall below Free Mode's measured value and in-vocab accuracy is "
+            f"intact. Path 1 flagged {tp1['n_flagged']}/{tn} outputs on the fine-tuned test stream "
+            "(no non-words). The project-all reference collapses to "
+            f"{tex['oov']['auto_ext_project-all']}/{tn} on OOV, confirming the dev structural "
+            "finding on test: the extension adds the open-vocabulary correction and the validator "
+            "safety layer at zero cost to every previously reported number.",
+            arabic,
+        )
+        _heading(doc, "7. Figures", 1, arabic)
+    else:
+        _heading(doc, "توسعة OOV: نتائج التطوير والتقييم الوحيد على الاختبار المجمد (Path 2 + Path 1)", 0, arabic)
+        _para(
+            doc,
+            f"مشروع PDSR، توسعة OOV. تقييم مجموعة التطوير (n={n} مقطعاً، حزم beams من نموذج "
+            f"Whisper LoRA seed 1337 المضبوط) يليه التقييم الوحيد المصرح به على الاختبار المجمد "
+            f"(n={tn}، القسم 6)، نُفذ مرة واحدة بالإعدادات المجمدة في سجل حالة الخطة. "
             "قواعد التصميم والمعايرة سُجلت مسبقاً في reports/oov_extension_plan.md قبل أي قياس. "
-            "جميع الأرقام أدناه محسوبة من reports/oov/oov_dev_results.json وقت البناء.",
+            "جميع الأرقام أدناه محسوبة من reports/oov/oov_dev_results.json و "
+            "oov_test_results.json وقت البناء.",
             arabic,
         )
         _heading(doc, "1. ما الذي بُني", 1, arabic)
@@ -384,7 +431,42 @@ def build_report(results: dict, policy: str, rationale: str, arabic: bool, out: 
             "التقييم فوري؛ لا حاجة لمخزن حواف مسبق الحساب عند هذه الكمونات.",
             arabic,
         )
-        _heading(doc, "6. الأشكال", 1, arabic)
+        _heading(doc, "6. التقييم الوحيد على مجموعة الاختبار المجمدة", 1, arabic)
+        _para(
+            doc,
+            f"نُفذ مرة واحدة (n={tn})، بتصريح من سليمان، بالإعدادات المجمدة "
+            "(Auto Mode: gate بعتبة 0.18، فرع Vocabulary Mode، وفرع Free الموسع بسياسة "
+            "flag-only). نقاط التثبيت أعادت إنتاج القيم المجمدة تماماً: Free الخام "
+            f"{tex['invocab']['free_raw']}/{tn} و Vocabulary Mode {tex['invocab']['vocab']}/{tn} "
+            f"داخل المفردات، و Vocabulary Mode {tex['oov']['vocab']}/{tn} في محاكاة "
+            "leave-word-out.",
+            arabic,
+        )
+        _table(
+            doc,
+            ["النظام", f"داخل المفردات / {tn}", f"OOV محاكى / {tn}"],
+            [
+                ["Free Mode (الخام)", tex["invocab"]["free_raw"], tex["oov"]["free_raw"]],
+                ["Vocabulary Mode", tex["invocab"]["vocab"], tex["oov"]["vocab"]],
+                ["Auto (الحالي)", tex["invocab"]["auto_current"], tex["oov"]["auto_current"]],
+                ["Auto الموسع، flag-only (المجمد)", tex["invocab"]["auto_ext_flag-only"], tex["oov"]["auto_ext_flag-only"]],
+                ["Auto الموسع، project-all (مرجع)", tex["invocab"]["auto_ext_project-all"], tex["oov"]["auto_ext_project-all"]],
+            ],
+            arabic,
+        )
+        _para(
+            doc,
+            f"النتيجة الرئيسية: الإعدادات المجمدة تسجل {tex['invocab']['auto_ext_flag-only']}/{tn} "
+            f"داخل المفردات و {tex['oov']['auto_ext_flag-only']}/{tn} على OOV المحاكى، مطابقةً "
+            "أفضل وضع متاح في الحالتين. معيار النجاح في الوثيقة التوجيهية تحقق: دقة OOV لم تنزل "
+            "تحت قيمة Free Mode المقاسة ودقة داخل المفردات سليمة. Path 1 علّم "
+            f"{tp1['n_flagged']}/{tn} مخرجاً على تدفق الاختبار للنموذج المضبوط (لا كلمات زائفة). "
+            f"مرجع project-all ينهار إلى {tex['oov']['auto_ext_project-all']}/{tn} على OOV، "
+            "مؤكداً على الاختبار الاكتشاف البنيوي الذي ظهر على التطوير: التوسعة تضيف التصحيح "
+            "مفتوح المفردات وطبقة أمان المدقق بدون أي كلفة على أي رقم سبق تقريره.",
+            arabic,
+        )
+        _heading(doc, "7. الأشكال", 1, arabic)
 
     for fig, cap_en, cap_ar in [
         (
@@ -405,30 +487,40 @@ def build_report(results: dict, policy: str, rationale: str, arabic: bool, out: 
             "الشكل O2 - ما تفعله كل سياسة لفرع Free على مقاطع OOV المحاكاة: بقي صحيحاً، أُنقذ "
             "(الخام خاطئ والإسقاط صحيح)، كُسر (الخام صحيح والإسقاط خاطئ)، بقي خاطئاً.",
         ),
+        (
+            FDIR / "figO3_test_modes.png",
+            "Figure O3 - The single frozen-test pass at the frozen configuration. The "
+            "extended Auto matches the best available mode in both conditions while "
+            "Vocabulary Mode alone collapses on simulated OOV.",
+            "الشكل O3 - التقييم الوحيد على الاختبار المجمد بالإعدادات المجمدة. Auto الموسع يطابق "
+            "أفضل وضع متاح في الحالتين بينما ينهار Vocabulary Mode وحده على OOV المحاكى.",
+        ),
     ]:
         if fig.exists():
             doc.add_picture(str(fig), width=Inches(6.3))
             _para(doc, cap_ar if arabic else cap_en, arabic)
 
     if not arabic:
-        _heading(doc, "7. Boundaries and next step", 1, arabic)
+        _heading(doc, "8. Boundaries and next step", 1, arabic)
         _para(
             doc,
-            "Dev-only prototype; single seed 1337; simulated OOV (leave-word-out), not "
-            "new recordings; homophone ties resolve alphabetically because no frequency "
-            "prior is allowed. The configuration is now frozen in the plan's status "
-            "log; the single frozen-test evaluation is the next step after Dr. Lulwah's "
-            "go-ahead.",
+            "Single seed 1337; simulated OOV (leave-word-out), not new recordings; "
+            "homophone ties resolve alphabetically because no frequency prior is "
+            "allowed. The frozen test set was evaluated exactly once, at the "
+            "configuration frozen beforehand in the plan's status log, and the result "
+            "matches the dev findings. The remaining step is the thesis chapter "
+            "write-up (Chapter 5, OOV extension) and Dr. Lulwah's review.",
             arabic,
         )
     else:
-        _heading(doc, "7. الحدود والخطوة التالية", 1, arabic)
+        _heading(doc, "8. الحدود والخطوة التالية", 1, arabic)
         _para(
             doc,
-            "نموذج أولي على التطوير فقط؛ seed واحد 1337؛ OOV محاكى (leave-word-out) وليس تسجيلات "
-            "جديدة؛ تعادلات الكلمات المتجانسة لفظياً تُحسم أبجدياً لأن أي prior ترددي غير مسموح. "
-            "الإعدادات مجمدة الآن في سجل حالة الخطة؛ التقييم الوحيد على مجموعة الاختبار المجمدة هو "
-            "الخطوة التالية بعد موافقة الدكتورة لولوة.",
+            "seed واحد 1337؛ OOV محاكى (leave-word-out) وليس تسجيلات جديدة؛ تعادلات الكلمات "
+            "المتجانسة لفظياً تُحسم أبجدياً لأن أي prior ترددي غير مسموح. مجموعة الاختبار المجمدة "
+            "قُيّمت مرة واحدة بالضبط، بالإعدادات المجمدة مسبقاً في سجل حالة الخطة، والنتيجة تطابق "
+            "ما ظهر على التطوير. الخطوة المتبقية هي كتابة فصل الرسالة (الفصل الخامس، توسعة OOV) "
+            "ومراجعة الدكتورة لولوة.",
             arabic,
         )
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -438,19 +530,29 @@ def build_report(results: dict, policy: str, rationale: str, arabic: bool, out: 
 
 def main() -> None:
     results = json.loads(RESULTS.read_text(encoding="utf-8"))
+    test = json.loads(
+        (ROOT / "reports" / "oov" / "oov_test_results.json").read_text(encoding="utf-8")
+    )
     run = results["runs"]["lora_dev"]
     policy, rationale = choose_policy(run)
     print(f"pre-registered rule selects policy: {policy} ({rationale})")
     FDIR.mkdir(parents=True, exist_ok=True)
     fig_o1(run, policy, run["n"])
     fig_o2(run, run["n"])
+    fig_o1(
+        test,
+        policy,
+        test["n"],
+        out_name="figO3_test_modes.png",
+        title="Frozen test set: the single pass at the frozen configuration",
+    )
     print(f"figures written to {FDIR}")
     build_report(
-        results, policy, rationale, arabic=False,
+        results, test, policy, rationale, arabic=False,
         out=ROOT / "reports" / "oov" / "oov_prototype_report_en.docx",
     )
     build_report(
-        results, policy, rationale, arabic=True,
+        results, test, policy, rationale, arabic=True,
         out=ROOT / "reports" / "oov" / "oov_prototype_report_ar.docx",
     )
 
