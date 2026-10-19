@@ -1,0 +1,333 @@
+{
+ "note": "Live sentence test for Nutq. Test in this order; one take each (one retake only if the take was cut off by a tap error, and log it). Every word is in the 185-word vocabulary.",
+ "seed": 20261019,
+ "sentences": [
+  {
+   "id": "S01",
+   "text": "send email today",
+   "words": 3
+  },
+  {
+   "id": "S02",
+   "text": "yes please",
+   "words": 2
+  },
+  {
+   "id": "S03",
+   "text": "bring water and food please",
+   "words": 5
+  },
+  {
+   "id": "S04",
+   "text": "charge battery",
+   "words": 2
+  },
+  {
+   "id": "S05",
+   "text": "turn volume down",
+   "words": 3
+  },
+  {
+   "id": "S06",
+   "text": "close window",
+   "words": 2
+  },
+  {
+   "id": "S07",
+   "text": "call doctor",
+   "words": 2
+  },
+  {
+   "id": "S08",
+   "text": "tired sleep bed now",
+   "words": 4
+  },
+  {
+   "id": "S09",
+   "text": "kitchen floor dirty",
+   "words": 3
+  },
+  {
+   "id": "S10",
+   "text": "good night",
+   "words": 2
+  },
+  {
+   "id": "S11",
+   "text": "call doctor now pain bad",
+   "words": 5
+  },
+  {
+   "id": "S12",
+   "text": "kitchen door right side",
+   "words": 4
+  },
+  {
+   "id": "S13",
+   "text": "watch video later",
+   "words": 3
+  },
+  {
+   "id": "S14",
+   "text": "love family always",
+   "words": 3
+  },
+  {
+   "id": "S15",
+   "text": "nurse bring medicine please",
+   "words": 4
+  },
+  {
+   "id": "S16",
+   "text": "call father tomorrow",
+   "words": 3
+  },
+  {
+   "id": "S17",
+   "text": "which button start video",
+   "words": 4
+  },
+  {
+   "id": "S18",
+   "text": "hungry eat food now",
+   "words": 4
+  },
+  {
+   "id": "S19",
+   "text": "wait five minute",
+   "words": 3
+  },
+  {
+   "id": "S20",
+   "text": "come here",
+   "words": 2
+  },
+  {
+   "id": "S21",
+   "text": "move chair back please",
+   "words": 4
+  },
+  {
+   "id": "S22",
+   "text": "drink cold water",
+   "words": 3
+  },
+  {
+   "id": "S23",
+   "text": "music loud turn down",
+   "words": 4
+  },
+  {
+   "id": "S24",
+   "text": "two more please",
+   "words": 3
+  },
+  {
+   "id": "S25",
+   "text": "call nurse now",
+   "words": 3
+  },
+  {
+   "id": "S26",
+   "text": "turn volume up please",
+   "words": 4
+  },
+  {
+   "id": "S27",
+   "text": "open window please room hot",
+   "words": 5
+  },
+  {
+   "id": "S28",
+   "text": "hello sister",
+   "words": 2
+  },
+  {
+   "id": "S29",
+   "text": "go home now",
+   "words": 3
+  },
+  {
+   "id": "S30",
+   "text": "where bathroom please",
+   "words": 3
+  },
+  {
+   "id": "S31",
+   "text": "bathroom please",
+   "words": 2
+  },
+  {
+   "id": "S32",
+   "text": "thanks mother",
+   "words": 2
+  },
+  {
+   "id": "S33",
+   "text": "send email mother and father",
+   "words": 5
+  },
+  {
+   "id": "S34",
+   "text": "put phone near bed",
+   "words": 4
+  },
+  {
+   "id": "S35",
+   "text": "wait here",
+   "words": 2
+  },
+  {
+   "id": "S36",
+   "text": "play music",
+   "words": 2
+  },
+  {
+   "id": "S37",
+   "text": "open window please",
+   "words": 3
+  },
+  {
+   "id": "S38",
+   "text": "open door",
+   "words": 2
+  },
+  {
+   "id": "S39",
+   "text": "sit down",
+   "words": 2
+  },
+  {
+   "id": "S40",
+   "text": "go back home today please",
+   "words": 5
+  },
+  {
+   "id": "S41",
+   "text": "delete this message",
+   "words": 3
+  },
+  {
+   "id": "S42",
+   "text": "call back one hour",
+   "words": 4
+  },
+  {
+   "id": "S43",
+   "text": "call doctor now please",
+   "words": 4
+  },
+  {
+   "id": "S44",
+   "text": "what time now",
+   "words": 3
+  },
+  {
+   "id": "S45",
+   "text": "why stop music now",
+   "words": 4
+  },
+  {
+   "id": "S46",
+   "text": "print this file please",
+   "words": 4
+  },
+  {
+   "id": "S47",
+   "text": "water please",
+   "words": 2
+  },
+  {
+   "id": "S48",
+   "text": "good morning",
+   "words": 2
+  },
+  {
+   "id": "S49",
+   "text": "bad pain again",
+   "words": 3
+  },
+  {
+   "id": "S50",
+   "text": "help please",
+   "words": 2
+  },
+  {
+   "id": "S51",
+   "text": "send message mother today",
+   "words": 4
+  },
+  {
+   "id": "S52",
+   "text": "read message",
+   "words": 2
+  },
+  {
+   "id": "S53",
+   "text": "sleep now",
+   "words": 2
+  },
+  {
+   "id": "S54",
+   "text": "search internet please",
+   "words": 3
+  },
+  {
+   "id": "S55",
+   "text": "when doctor come",
+   "words": 3
+  },
+  {
+   "id": "S56",
+   "text": "stop now",
+   "words": 2
+  },
+  {
+   "id": "S57",
+   "text": "turn left",
+   "words": 2
+  },
+  {
+   "id": "S58",
+   "text": "hello friend good morning",
+   "words": 4
+  },
+  {
+   "id": "S59",
+   "text": "bring water please",
+   "words": 3
+  },
+  {
+   "id": "S60",
+   "text": "walk outside today",
+   "words": 3
+  }
+ ],
+ "practice": [
+  {
+   "id": "P1",
+   "text": "hello brother",
+   "words": 2
+  },
+  {
+   "id": "P2",
+   "text": "open door please",
+   "words": 3
+  },
+  {
+   "id": "P3",
+   "text": "call sister later",
+   "words": 3
+  },
+  {
+   "id": "P4",
+   "text": "drink water now",
+   "words": 3
+  },
+  {
+   "id": "P5",
+   "text": "turn right here",
+   "words": 3
+  }
+ ]
+}
