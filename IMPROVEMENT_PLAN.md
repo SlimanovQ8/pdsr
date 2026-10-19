@@ -11,9 +11,9 @@ Legend: **Done**, **In progress**, **Next**, **Waiting** (blocked on someone), *
 | Phase | What | Status | Owner | Next step |
 |---|---|---|---|---|
 | 0 | Housekeeping: commit the L7 to L10 scripts, commit IDs in the appendix | **Done** (19 Oct) | this session | none |
-| 1 | This plan, committed before any new experiment touches data | **Next** | Sulaiman | approve and commit this file |
-| 2 | Full-vocabulary scoring: code and unit tests | **Next** | this session | write `vocab_scoring.py` and its tests |
-| 3 | Full-vocabulary scoring: development evaluation, then freeze | **Later** | this session | after Phase 2 |
+| 1 | This plan, committed before any new experiment touches data | **Done** (`b329b5c`, 19 Oct) | Sulaiman | none |
+| 2 | Full-vocabulary scoring: code and unit tests | **Done** (19 Oct) | this session | none (greedy check runs in Phase 3) |
+| 3 | Full-vocabulary scoring: development evaluation, then freeze | **In progress** | this session | development runs, then Sulaiman approves the freeze |
 | 4 | Full-vocabulary scoring: one frozen pass on the test partition (P15) | **Later** | this session | after Phase 3 freeze is committed |
 | 5 | Report update for the new results | **Later** | this session | after Phase 4 |
 | 6 | Nutq connected to the real recogniser (PC server) | **In progress**: connected, live demo 19 Oct | other session (`pdsr-c3`) | cleanup and formal checks |
@@ -67,8 +67,8 @@ The report is nearly complete, but these things can still make it stronger while
 
 ## Phase 1: This plan
 
-- [ ] Sulaiman reads and approves this plan
-- [ ] Commit this file (its commit date is the pre-registration date of Phases 2 to 4)
+- [x] Sulaiman reads and approves this plan
+- [x] Commit this file (its commit date is the pre-registration date of Phases 2 to 4): `b329b5c`, 19 October 2026 22:10
 
 ## Phases 2 to 5: Full-vocabulary scoring
 
@@ -124,11 +124,11 @@ run the model again.
 
 Unit tests:
 
-- [ ] The label sequence used for each word equals the training label ids from `pdsr/data/dataset.py`
-- [ ] Batched scores equal one-word-at-a-time scores (checks padding and masking)
-- [ ] Scores equal a manual teacher-forced forward pass on a small fixture
-- [ ] Same input twice gives identical scores (determinism)
-- [ ] Leave-word-out helper returns the argmax over the remaining words
+- [x] The label sequence used for each word equals the training label ids from `pdsr/data/dataset.py`
+- [x] Batched scores equal one-word-at-a-time scores (checks padding and masking)
+- [x] Scores equal a manual teacher-forced forward pass on a small fixture
+- [x] Same input twice gives identical scores (determinism)
+- [x] Leave-word-out helper returns the argmax over the remaining words
 - [ ] On development clips where greedy decoding outputs a vocabulary word, that word's score matches the greedy
       sequence log-probability within fp16 tolerance (sanity check, run in Phase 3)
 
