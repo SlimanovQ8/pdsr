@@ -1,0 +1,39 @@
+{
+  "frozen_on": "2026-10-20",
+  "approved_by": "Sulaiman, 20 October 2026, after the development report (reports/contribution1/vocab_scoring_dev.docx)",
+  "variant": "V1",
+  "variant_definition": "sum of the decoder log-probabilities of the word's training label tokens after the forced prompt (word tokens plus <|endoftext|>)",
+  "selection_on_development": "pre-declared rule: higher exact-word accuracy for LoRA seed 1337 on development, tie to V2; V1 72/80, V2 71/80",
+  "vocabulary": "reranker.VOCAB, the 185 words of analysis/contribution1/vocab_phonemes.json",
+  "label_sequence": "processor.tokenizer(word).input_ids as in pdsr/data/dataset.py; prompt <|startoftranscript|> <|en|> <|transcribe|> <|notimestamps|>; only the tokens after the prompt are scored",
+  "computation": {
+    "model_loading": "pdsr.evaluate._load_model_for_eval (adapter merged), float16 on CUDA",
+    "batch": "all 185 label sequences of a recording in one right-padded decoder batch, encoder run once",
+    "log_softmax": "float32",
+    "code": "analysis/contribution1/vocab_scoring.py"
+  },
+  "systems": {
+    "primary": "whisper_medium_lora_1337",
+    "secondary": ["whisper_medium_zeroshot_1337", "whisper_medium_lora_2024", "whisper_medium_lora_42"]
+  },
+  "baselines": {
+    "beam1_lora_1337_and_unadapted": "first beam of runs/<run>/beams_test.jsonl after reranker.norm (the lists of test-set log P12)",
+    "beam1_lora_2024_and_42": "the reported test outputs, runs/<run>/predictions.jsonl, after reranker.norm (no beam lists exist; none are generated, to add no test contact)",
+    "reranker": "reranker.rerank at gamma 1.0 on beams_test.jsonl (LoRA 1337 and unadapted)"
+  },
+  "outputs": {
+    "primary": "exact-word accuracy of LoRA seed 1337 on the 68 test recordings with V1, against its beam 1; paired difference with a word-resampled 95% percentile bootstrap interval; counts fixed and broken",
+    "secondary": [
+      "unadapted Whisper with V1 against its re-ranker (and its beam 1)",
+      "LoRA seeds 2024 and 42 with V1 against their beam 1",
+      "WER for all",
+      "Chapter 8 Auto mode with V1 in place of the re-ranker, gate unchanged at 0.18, in vocabulary and under leave-word-out (LoRA 1337 and unadapted, the systems with beam lists)"
+    ]
+  },
+  "bootstrap": {"unit": "word (all recordings of a drawn word)", "resamples": 10000, "seed": 20261020},
+  "single_pass": "vocab_scoring_test.py refuses to score a run whose vocab_scores_test.jsonl already exists",
+  "not_part_of_the_test_freeze": {
+    "nutq_strong_unsure_margin_threshold": 0.0,
+    "note": "development result for Nutq only (every result strong); not a test output"
+  }
+}

@@ -13,8 +13,8 @@ Legend: **Done**, **In progress**, **Next**, **Waiting** (blocked on someone), *
 | 0 | Housekeeping: commit the L7 to L10 scripts, commit IDs in the appendix | **Done** (19 Oct) | this session | none |
 | 1 | This plan, committed before any new experiment touches data | **Done** (`b329b5c`, 19 Oct) | Sulaiman | none |
 | 2 | Full-vocabulary scoring: code and unit tests | **Done** (19 Oct) | this session | none (greedy check runs in Phase 3) |
-| 3 | Full-vocabulary scoring: development evaluation, then freeze | **In progress** | this session | development runs, then Sulaiman approves the freeze |
-| 4 | Full-vocabulary scoring: one frozen pass on the test partition (P15) | **Later** | this session | after Phase 3 freeze is committed |
+| 3 | Full-vocabulary scoring: development evaluation, then freeze | **Done**: V1 frozen (20 Oct, approved by Sulaiman) | this session | none |
+| 4 | Full-vocabulary scoring: one frozen pass on the test partition (P15) | **In progress** (20 Oct) | this session | run the single test pass |
 | 5 | Report update for the new results | **Later** | this session | after Phase 4 |
 | 6 | Nutq connected to the real recogniser (PC server) | **In progress**: connected, live demo 19 Oct | other session (`pdsr-c3`) | cleanup and formal checks |
 | 7 | New recording session of the 185 words (time-separated test) | **Decide** | Sulaiman | can run as a live session in the app, like Phase 10 |
@@ -129,8 +129,8 @@ Unit tests:
 - [x] Scores equal a manual teacher-forced forward pass on a small fixture
 - [x] Same input twice gives identical scores (determinism)
 - [x] Leave-word-out helper returns the argmax over the remaining words
-- [ ] On development clips where greedy decoding outputs a vocabulary word, that word's score matches the greedy
-      sequence log-probability within fp16 tolerance (sanity check, run in Phase 3)
+- [x] On development clips where greedy decoding outputs a vocabulary word, that word's score matches the greedy
+      sequence log-probability within fp16 tolerance (sanity check, run in Phase 3: largest difference 0.009)
 
 ### Phase 3: Development evaluation, then freeze
 
@@ -147,14 +147,14 @@ tie, V2 (it matches how the system already scores its beams).
 
 Steps:
 
-- [ ] Run both variants on the development partition for all four systems; save all scores
-- [ ] Report on development: exact-word accuracy, WER, fixed and broken against beam 1 and against the re-ranker,
+- [x] Run both variants on the development partition for all four systems; save all scores
+- [x] Report on development: exact-word accuracy, WER, fixed and broken against beam 1 and against the re-ranker,
       time per recording
-- [ ] Leave-word-out on development (from the saved scores)
-- [ ] Margin threshold for the strong / unsure outcomes, chosen on development only (for Nutq; reported as a
+- [x] Leave-word-out on development (from the saved scores)
+- [x] Margin threshold for the strong / unsure outcomes, chosen on development only (for Nutq; reported as a
       development result)
-- [ ] Word report: `reports/contribution1/vocab_scoring_dev.docx`
-- [ ] Write the chosen variant into `vocab_scoring_config.json` and **commit it** (the freeze)
+- [x] Word report: `reports/contribution1/vocab_scoring_dev.docx` (and `_ar`)
+- [x] Write the chosen variant into `vocab_scoring_config.json` and **commit it** (the freeze): V1, approved by Sulaiman on 20 October
 
 ### Phase 4: One frozen test pass (test-set log P15)
 
