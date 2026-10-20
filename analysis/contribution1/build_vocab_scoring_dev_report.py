@@ -247,7 +247,17 @@ def facts(res: dict) -> dict:
         repeat = max(
             abs(x["v1"][k] - y["v1"][k]) for x, y in zip(a, b, strict=True) for k in x["v1"]
         )
+    freeze = None
+    config = ROOT / "analysis" / "contribution1" / "vocab_scoring_config.json"
+    if config.exists() and commit(str(config.relative_to(ROOT))) != "uncommitted":
+        cfg = json.loads(config.read_text(encoding="utf-8"))
+        freeze = {
+            "variant": cfg["variant"],
+            "date": cfg["frozen_on"],
+            "commit": commit(str(config.relative_to(ROOT))),
+        }
     return {
+        "freeze": freeze,
         "repeat_max_diff": repeat,
         "scorer": commit("analysis/contribution1/vocab_scoring.py"),
         "dev_script": commit("analysis/contribution1/vocab_scoring_dev.py"),
@@ -744,6 +754,12 @@ def closing_en(w: Writer, res: dict, fx: dict) -> None:
             "a change of method.",
         ]
     )
+    if fx.get("freeze"):
+        w.p(
+            f"Decision: Sulaiman approved freezing {fx['freeze']['variant']} on {fx['freeze']['date']}; the "
+            f"configuration was committed in {fx['freeze']['commit']} before the test pass. Its result is in "
+            "reports/contribution1/vocab_scoring_test.docx."
+        )
     w.h("14. Limitations")
     w.bullets(
         [
@@ -812,6 +828,12 @@ def closing_ar(w: Writer, res: dict, fx: dict) -> None:
             "الطريقة.",
         ]
     )
+    if fx.get("freeze"):
+        w.p(
+            f"القرار: وافق سليمان على تجميد {fx['freeze']['variant']} في {fx['freeze']['date']}، وثُبِّت الإعداد "
+            f"في الـ commit {fx['freeze']['commit']} قبل جولة الاختبار. نتيجتها في "
+            "reports/contribution1/vocab_scoring_test.docx."
+        )
     w.h("14. حدود هذا التقييم")
     w.bullets(
         [

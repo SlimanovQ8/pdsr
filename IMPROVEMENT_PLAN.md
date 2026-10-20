@@ -14,8 +14,8 @@ Legend: **Done**, **In progress**, **Next**, **Waiting** (blocked on someone), *
 | 1 | This plan, committed before any new experiment touches data | **Done** (`b329b5c`, 19 Oct) | Sulaiman | none |
 | 2 | Full-vocabulary scoring: code and unit tests | **Done** (19 Oct) | this session | none (greedy check runs in Phase 3) |
 | 3 | Full-vocabulary scoring: development evaluation, then freeze | **Done**: V1 frozen (20 Oct, approved by Sulaiman) | this session | none |
-| 4 | Full-vocabulary scoring: one frozen pass on the test partition (P15) | **In progress** (20 Oct) | this session | run the single test pass |
-| 5 | Report update for the new results | **Later** | this session | after Phase 4 |
+| 4 | Full-vocabulary scoring: one frozen pass on the test partition (P15) | **Done** (20 Oct): LoRA 1337 55 to 57 of 68; kept out of the report for now | Sulaiman | check with Dr. Lulwah whether it goes into the report |
+| 5 | Report update for the new results | **Waiting** (on hold) | Sulaiman | his talk with Dr. Lulwah decides whether full-vocabulary scoring is reported |
 | 6 | Nutq connected to the real recogniser (PC server) | **In progress**: connected, live demo 19 Oct | other session (`pdsr-c3`) | cleanup and formal checks |
 | 7 | New recording session of the 185 words (time-separated test) | **Decide** | Sulaiman | can run as a live session in the app, like Phase 10 |
 | 8 | Explainer videos in the plain-words style | **Waiting** | both | Ch3 can start; the rest wait for Phases 5, 10 and 11 |
@@ -169,10 +169,12 @@ Pre-declared outputs, all from one run of `vocab_scoring_test.py` at the frozen 
 
 Steps:
 
-- [ ] Run once; save the scores and the summary
-- [ ] Add row P15 to `_builders/latex_text.py` (date, time, description, commit, result)
-- [ ] Commit the results with the script
-- [ ] Word report: `reports/contribution1/vocab_scoring_test.docx`
+- [x] Run once; save the scores and the summary (20 October, 02:34 to 03:05; `reports/contribution1/vocab_scoring_test_results.json`)
+- [ ] Add row P15 to `_builders/latex_text.py` (date, time, description, commit, result): **held** by Sulaiman's decision
+      (20 Oct) until he checks with Dr. Lulwah; the row text is ready in `vocab_scoring_test.docx`, section 8
+- [x] Commit the results with the script: the script was committed with the freeze (`0eba951`) before the run; the
+      result files stay local (`reports/` and `runs/` are not in git)
+- [x] Word report: `reports/contribution1/vocab_scoring_test.docx` (and `_ar`)
 
 ### Phase 5: Report update
 
@@ -350,3 +352,4 @@ recognised in full. The test sentences are therefore short telegraphic phrases, 
 | 2026-10-19 | Plan written; Phase 0 done; Phase 6 status taken from the files of the other session |
 | 2026-10-19 | Her email 42 and the Teams messages added: Phase 6 connected with a live demo; sentences approved (new Phase 10, decision changed from no to do); her structural requests (new Phase 11); Phase 9 updated; the two-additions email was not sent |
 | 2026-10-19 | His decisions: two-additions email dropped; her email 42 is dated 19 Oct; sentences tested live in Nutq with no audio saved, as a section of Chapter 9; the 60 sentences written and checked (`analysis/sentences/`) |
+| 2026-10-20 | Phase 3 frozen: V1, approved by Sulaiman (`0eba951`). Phase 4 single test pass run (test contact P15, 02:34 to 03:05): LoRA seed 1337 55 to 57 of 68, none broken. By his decision the result is kept out of the report (no P15 row in the appendix, no chapter text, no facts files) until he checks with Dr. Lulwah; it is recorded only here and in `reports/contribution1/vocab_scoring_test.docx` |
