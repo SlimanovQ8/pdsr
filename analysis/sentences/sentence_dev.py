@@ -20,6 +20,7 @@ Outputs:
 Usage: python analysis/sentences/sentence_dev.py [build|decode|summarise|all]
 """
 
+import contextlib
 import json
 import random
 import sys
@@ -158,12 +159,30 @@ def live_input(path: Path) -> np.ndarray:
 def decode() -> None:
     import torch
 
+    print(f"power throttling off: {sd.prefer_speed()}", flush=True)
     built = json.loads(BUILD.read_text(encoding="utf-8"))["sentences"]
     model, processor = load_model()
     words = list(rr.VOCAB)
     out = OUT / "results.jsonl"
-    with out.open("w", encoding="utf-8") as f:
+    # Resume: keep complete lines of an interrupted run (decoding is deterministic per sentence).
+    done = {}
+    if out.exists():
+        for line in out.read_text(encoding="utf-8").splitlines():
+            # a line cut off by the interruption is skipped
+            with contextlib.suppress(json.JSONDecodeError, KeyError):
+                done[json.loads(line)["id"]] = line
+    out.write_text(
+        "".join(done[b["id"]] + "\n" for b in built if b["id"] in done), encoding="utf-8"
+    )
+    if done:
+        print(f"resuming after {len(done)} decoded sentences", flush=True)
+    with out.open("a", encoding="utf-8") as f:
         for n, b in enumerate(built, start=1):
+            if b["id"] in done:
+                continue
+            # The caching allocator otherwise grows until Windows spills GPU memory into shared
+            # system memory, which slowed the first run about tenfold.
+            torch.cuda.empty_cache()
             y = live_input(OUT / "audio" / f"{b['id']}.wav")
             feats = sd.features(processor, y)
             torch.cuda.synchronize()
@@ -197,12 +216,14 @@ def decode() -> None:
             }
             f.write(json.dumps(row) + "\n")
             f.flush()
-            if n % 20 == 0 or n == 1:
+            if n % 10 == 0 or n == 1:
+                gb = torch.cuda.max_memory_reserved() / 2**30
                 print(
                     f"{n}/{len(built)} {b['id']}: ref={b['text']!r} free={free!r} d2={' '.join(d2)!r} "
-                    f"times {row['seconds']}",
+                    f"times {row['seconds']} peak reserved {gb:.1f} GB",
                     flush=True,
                 )
+                torch.cuda.reset_peak_memory_stats()
 
 
 def exact(ref: str, hyp: str) -> bool:

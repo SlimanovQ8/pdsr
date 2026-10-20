@@ -1,0 +1,50 @@
+{
+ "frozen_on": "2026-10-20",
+ "design": "D2",
+ "d1_bonus": 4,
+ "d1": {
+  "beam": 4,
+  "max_words": 6,
+  "bonus_grid": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12,
+   15,
+   20
+  ]
+ },
+ "d2": {
+  "pause_threshold_db": 20,
+  "frame": 512,
+  "hop": 128,
+  "min_gap_s": 0.15,
+  "min_part_s": 0.15,
+  "pad_s": 0.2,
+  "word_scorer": "frozen V1 (analysis/contribution1/vocab_scoring_config.json)"
+ },
+ "free_baseline": {
+  "beams": 5,
+  "max_new_tokens": 64
+ },
+ "run": "whisper_medium_lora_1337",
+ "selection_on_development": {
+  "sentences": 200,
+  "free_wer": 86.83,
+  "d1_wer": 34.31,
+  "d2_wer": 31.22,
+  "rule": "D1 bonus with the lowest WER (tie: smaller); then the lower WER (tie: D1)"
+ },
+ "design_commits": {
+  "declared": "b5ce6b8",
+  "amendment_and_code": "00854c4"
+ },
+ "live_outputs": "IMPROVEMENT_PLAN.md, Phase 10, Live outputs",
+ "code": "analysis/sentences/sentence_decoder.py"
+}

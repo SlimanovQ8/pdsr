@@ -364,7 +364,15 @@ normal use.
 - [x] Commit the list with this plan, before any decoder code (`b329b5c`)
 - [x] Phase 2 scorer (done by the Phase 2 session; V1 frozen)
 - [x] Decoder design pre-declared above and committed before any sentence audio was decoded
-- [ ] Sentence decoders D1 and D2 with unit tests (`analysis/sentences/sentence_decoder.py`)
+- [x] Sentence decoders D1 and D2 with unit tests (`analysis/sentences/sentence_decoder.py`,
+      `tests/test_sentence_decoder.py`; committed in 00854c4 before decoding)
+- [x] Speed fixes during the development check, all giving identical outputs (checked on the first 10
+      development sentences against the first run, every bonus value and D2): one cross-attention call for a
+      whole batch instead of one per sequence, the output layer only where a token is scored, one batch per
+      D1 step, and an opt-out of Windows power throttling for the decoding process
+- [x] Nutq server sentence mode (`/sentence`, text-only log, reference looked up from the fixed list) and the
+      app's Sentence test screen (Settings, then Sentence test); the server answers with the frozen design
+      first and logs free decoding and the other design after the reply
 - [ ] Development check on the joined development sentences; lambda for D1; D1 against D2 by the selection rule;
       Word report; freeze (`sentence_config.json`) and commit
 - [ ] Server: sentence mode and the text-only log; app: test mode that shows the target sentence (with the session
@@ -412,3 +420,4 @@ normal use.
 | 2026-10-20 | Phase 3 frozen: V1, approved by Sulaiman (`0eba951`). Phase 4 single test pass run (test contact P15, 02:34 to 03:05): LoRA seed 1337 55 to 57 of 68, none broken. By his decision the result is kept out of the report (no P15 row in the appendix, no chapter text, no facts files) until he checks with Dr. Lulwah; it is recorded only here and in `reports/contribution1/vocab_scoring_test.docx` |
 | 2026-10-20 | Phase 10 decoder design pre-declared (D1 constrained beam search with a tuned word bonus; D2 split at pauses with the frozen V1 scorer; joined development sentences; selection rule; live outputs) |
 | 2026-10-20 | Phase 10 amendment before decoding: pause threshold 20 dB (chosen on training clips by a fixed rule) instead of the 40 dB trimming rule, for D2 and for building the development sentences |
+| 2026-10-20 | Phase 10: decoders, server sentence mode and app test screen built; speed fixes with identical outputs |

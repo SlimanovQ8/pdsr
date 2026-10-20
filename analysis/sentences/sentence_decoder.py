@@ -13,10 +13,11 @@ D2  Split at pauses, then recognise each part with the frozen V1 single-word sco
 
 The free-decoding baseline is the adapted model's own beam search (width 5), as in the Nutq server.
 
-Scoring many sequences against one recording would recompute the cross-attention keys and values of the
-whole 30-second encoder output for every sequence. ``SentenceScorer`` computes them once per recording and
-shares them across the batch as broadcast views, which gives the same numbers (see the unit tests) at a
-fraction of the cost.
+Scoring many sequences against one recording with the library decoder would project, and then copy, the
+cross-attention keys and values of the whole 30-second encoder output once per sequence. ``SentenceScorer``
+computes them once per recording, and ``decoder_hidden`` lets every sequence of a batch attend to them in a
+single call. The numbers equal the library path up to rounding (see the unit tests); the cost is a small
+fraction.
 """
 
 import sys
@@ -46,6 +47,52 @@ MIN_PART_S = 0.15
 PAD_S = 0.2
 FREE_BEAMS = 5
 FREE_MAX_TOKENS = 64
+# Sequences per decoder batch: one D1 search step (4 prefixes x 185 words) in one batch. The decoder pass below
+# folds the batch into one query row for cross-attention, and the output layer runs in blocks of ROWS scored
+# positions, so this needs little memory. (Running the library decoder on a batch let attention copy the
+# 30-second keys and values once per sequence: about 9 GB of traffic per batch, and over the 8 GB card Windows
+# pages GPU memory to system memory.) Fewer, larger batches also mean fewer GPU launches, which dominate
+# the time on a busy CPU.
+CHUNK = BEAM * 185
+ROWS = 2048
+
+
+def prefer_speed() -> bool:
+    """On Windows, opt this process out of power throttling and raise it to above-normal priority.
+
+    Windows slows processes it treats as background (started from a hidden console, as the analysis runs
+    and the Nutq server can be): every GPU launch then waits on a throttled CPU thread. Measured on this
+    PC: about 1.7 times faster with the opt-out. Elsewhere it does nothing. Returns True when it applied.
+    """
+    if sys.platform != "win32":
+        return False
+    import ctypes
+    from ctypes import wintypes
+
+    class PowerThrottlingState(ctypes.Structure):
+        _fields_ = [
+            ("Version", wintypes.ULONG),
+            ("ControlMask", wintypes.ULONG),
+            ("StateMask", wintypes.ULONG),
+        ]
+
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.GetCurrentProcess.restype = wintypes.HANDLE
+    k32.SetProcessInformation.argtypes = [
+        wintypes.HANDLE,
+        ctypes.c_int,
+        ctypes.c_void_p,
+        wintypes.DWORD,
+    ]
+    k32.SetProcessInformation.restype = wintypes.BOOL
+    k32.SetPriorityClass.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    k32.SetPriorityClass.restype = wintypes.BOOL
+    # ProcessPowerThrottling (4): execution speed (0x1) and timer resolution (0x4) throttling off
+    state = PowerThrottlingState(1, 0x1 | 0x4, 0)
+    me = k32.GetCurrentProcess()
+    throttling_off = k32.SetProcessInformation(me, 4, ctypes.byref(state), ctypes.sizeof(state))
+    above_normal = k32.SetPriorityClass(me, 0x8000)  # ABOVE_NORMAL_PRIORITY_CLASS
+    return bool(throttling_off and above_normal)
 
 
 # ---------------------------------------------------------------- D1 scoring
@@ -58,7 +105,7 @@ class SentenceScorer:
     prompt without <|endoftext|> (a prefix that may continue) and with it (a finished sentence).
     """
 
-    def __init__(self, model, processor, input_features, words, chunk: int = 185):
+    def __init__(self, model, processor, input_features, words, chunk: int = CHUNK):
         self.model = model
         self.chunk = chunk
         tok = processor.tokenizer
@@ -89,7 +136,6 @@ class SentenceScorer:
 
     def _score(self, sequences) -> tuple[np.ndarray, np.ndarray]:
         import torch
-        from transformers.modeling_outputs import BaseModelOutput
 
         model, n_prompt = self.model, len(self.prompt)
         n = len(sequences)
@@ -104,21 +150,69 @@ class SentenceScorer:
         targets[:, : n_prompt - 1] = -100
         device = self.encoder_hidden.device
         inputs, targets, last = inputs.to(device), targets.to(device), last.to(device)
-        enc = BaseModelOutput(last_hidden_state=self.encoder_hidden.expand(n, -1, -1))
         with torch.no_grad():
-            logits = model(
-                encoder_outputs=enc,
-                decoder_input_ids=inputs,
-                past_key_values=shared_cross_cache(self.kv, n),
-                use_cache=True,
-            ).logits
-            logp = torch.log_softmax(logits.float(), dim=-1)
+            hidden = decoder_hidden(model, inputs, self.kv)
             real = targets.ne(-100)
-            tok = logp.gather(-1, targets.clamp(min=0).unsqueeze(-1)).squeeze(-1)
-            full = torch.where(real, tok, torch.zeros_like(tok)).sum(dim=-1)
+            # the output layer and log_softmax only where a token is scored, in blocks of rows
+            rows, want = hidden[real], targets[real]
+            picked = []
+            for i in range(0, rows.shape[0], ROWS):
+                logits = model.get_output_embeddings()(rows[i : i + ROWS])
+                logp = torch.log_softmax(logits.float(), dim=-1)
+                picked.append(logp.gather(-1, want[i : i + ROWS].unsqueeze(-1)).squeeze(-1))
+            tok = torch.zeros(targets.shape, dtype=torch.float32, device=device)
+            tok[real] = torch.cat(picked)
+            full = tok.sum(dim=-1)
             eos = tok.gather(-1, last.unsqueeze(-1)).squeeze(-1)
         full = full.cpu().numpy().astype(np.float64)
         return full - eos.cpu().numpy().astype(np.float64), full
+
+
+def decoder_hidden(model, input_ids, kv):
+    """The Whisper decoder's last hidden states for a right-padded batch, all against one recording.
+
+    Layer for layer the same computation as the library's WhisperDecoderLayer (pre-norm self-attention,
+    cross-attention, feed-forward; query pre-scaled, attention scale 1; final layer norm), with one change:
+    cross-attention has no mask and every sequence attends to the same keys and values, so the batch is
+    folded into a single query row and attends once, instead of once per sequence. The unit tests check that
+    the scores equal the library path. Right padding needs no mask beyond the causal one: a real position
+    never attends to a later one.
+    """
+    import torch.nn.functional as F
+
+    dec = model.get_decoder()
+    n, width = input_ids.shape
+    h = dec.embed_tokens(input_ids) + dec.embed_positions.weight[:width].to(
+        dec.embed_tokens.weight.dtype
+    )
+    for layer, (k_cross, v_cross) in zip(dec.layers, kv, strict=True):
+        sa, ca = layer.self_attn, layer.encoder_attn
+        heads, hd = sa.num_heads, sa.head_dim
+
+        def split(x, heads=heads, hd=hd):
+            return x.view(n, width, heads, hd).transpose(1, 2)
+
+        residual = h
+        x = layer.self_attn_layer_norm(h)
+        q = split(sa.q_proj(x) * sa.scaling)
+        att = F.scaled_dot_product_attention(
+            q, split(sa.k_proj(x)), split(sa.v_proj(x)), is_causal=True, scale=1.0
+        )
+        h = residual + sa.out_proj(att.transpose(1, 2).reshape(n, width, heads * hd))
+
+        residual = h
+        x = layer.encoder_attn_layer_norm(h)
+        q = (ca.q_proj(x) * ca.scaling).view(n * width, heads, hd).transpose(0, 1).unsqueeze(0)
+        att = F.scaled_dot_product_attention(
+            q, k_cross, v_cross, scale=1.0
+        )  # (1, heads, n*width, hd)
+        att = att.squeeze(0).transpose(0, 1).reshape(n, width, heads * hd)
+        h = residual + ca.out_proj(att)
+
+        residual = h
+        x = layer.final_layer_norm(h)
+        h = residual + layer.fc2(layer.activation_fn(layer.fc1(x)))
+    return dec.layer_norm(h)
 
 
 def cross_attention_kv(model, encoder_hidden):
@@ -134,25 +228,6 @@ def cross_attention_kv(model, encoder_hidden):
             v = attn.v_proj(encoder_hidden).view(shape).transpose(1, 2).contiguous()
             out.append((k, v))
     return out
-
-
-def shared_cross_cache(kv, n: int):
-    """A decoder cache whose cross-attention entries are batch-1 tensors broadcast to ``n`` rows.
-
-    The cache marks every layer's cross-attention as already computed, so the decoder reuses these keys and
-    values instead of projecting the encoder output again for each of the ``n`` sequences.
-    """
-    from transformers.cache_utils import DynamicCache, EncoderDecoderCache
-
-    cross = DynamicCache()
-    for i, (k, v) in enumerate(kv):
-        cross.update(k, v, i)
-    for layer in cross.layers:
-        layer.keys = layer.keys.expand(n, -1, -1, -1)
-        layer.values = layer.values.expand(n, -1, -1, -1)
-    cache = EncoderDecoderCache(DynamicCache(), cross)
-    assert all(cache.is_updated.values()) and len(cache.is_updated) == len(kv)
-    return cache
 
 
 # ---------------------------------------------------------------- D1 search
@@ -228,13 +303,14 @@ def split_at_pauses(y: np.ndarray, sr: int = SR) -> list[np.ndarray]:
 
 def d2_decode(model, processor, y: np.ndarray, words) -> tuple[str, ...]:
     """D2 output words: one frozen-V1 word per part."""
+    words = list(words)
     out = []
     for part in split_at_pauses(y):
-        feats = processor.feature_extractor(
-            [part], sampling_rate=SR, return_tensors="pt"
-        ).input_features
-        sums, _ = vs.score_vocab(model, processor, feats, list(words))
-        out.append(vs.predict(vs.variant_scores(sums, None, "V1"), list(words)))
+        # The frozen V1 score of every word: a one-word hypothesis's finished score is exactly the V1
+        # label score (unit test), computed with the shared cross-attention cache to save memory.
+        scorer = SentenceScorer(model, processor, features(processor, part), words)
+        _, v1 = scorer([(w,) for w in words])
+        out.append(vs.predict(v1, words))
     return tuple(out)
 
 
