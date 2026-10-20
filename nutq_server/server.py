@@ -415,13 +415,15 @@ def make_handler(engine, log_dir: Path = LIVE_LOG_DIR):
             answer["ms"] = round((time.perf_counter() - start) * 1000)
             answer["reference"] = items.get(item) if item else None
             self._json(200, answer)  # the phone shows this now; the rest is for the log
-            try:
-                extra = rest()
-            except Exception:
-                logger.exception("free decoding or the other design failed after the reply")
-                extra = {"free": None, "outputs": None, "ms_parts": None, "error": "after reply"}
-            record = {**answer, **extra}
+            record = dict(answer)
+            # Free decoding and the other design are only for a logged test session; in plain
+            # sentence mode they would only keep the GPU busy before the next sentence.
             if session:
+                try:
+                    record.update(rest())
+                except Exception:
+                    logger.exception("free decoding or the other design failed after the reply")
+                    record.update(free=None, outputs=None, ms_parts=None, error="after reply")
                 append_live_log(
                     log_dir,
                     session,

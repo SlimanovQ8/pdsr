@@ -20,7 +20,7 @@ Legend: **Done**, **In progress**, **Next**, **Waiting** (blocked on someone), *
 | 7 | New recording session of the 185 words (time-separated test) | **Decide** | Sulaiman | can run as a live session in the app, like Phase 10 |
 | 8 | Explainer videos in the plain-words style | **Waiting** | both | Ch3 can start; the rest wait for Phases 5, 10 and 11 |
 | 9 | Supervisor | **Next** | Sulaiman | send the email that Chapters 7 and 8 are ready (asks: limitations per chapter or one section in the Conclusion; Ch9 and Ch10 after the sentence feature); mention full-vocabulary scoring |
-| 10 | Sentences, tested live in Nutq (section of Chapter 9) | **Next**: 60 sentences ready, Phase 2 scorer done | both | sentence decoder and its development check, then server sentence mode and app test mode, then the live session |
+| 10 | Sentences in Nutq (section of Chapter 9) | **Done** (21 Oct): sentence mode in the app, D2 frozen; no logged session (his decision) | Sulaiman | use it; a logged test stays possible later |
 | 11 | Report finishing from her email 42 | **Waiting**: Ch7, Ch8 and summary removal done | this session | her answer on limitations; Ch9 and Ch10 after Phase 10 (his email); abstracts last |
 
 Suggested order: 1, 2, 3, 4 (full-vocabulary scoring is also the building block for sentences), then 10, with 6
@@ -358,6 +358,15 @@ normal use.
 - No setting changes during the session. If something must change, stop, log it, start a new session, and report every
   session.
 
+**Change of plan (21 October 2026, his decision).** He does not want the fixed 60-sentence session with a
+log: he wants to say any sentence in the app and see whether it is recognised. The app's Sentence test screen was
+replaced by a plain **Sentences** screen (Settings, then Sentences): tap, say a sentence, tap, and the frozen D2
+result is shown with Speak it and Hear my recording; nothing is logged, and the server skips the logging-only
+decoders. Consequence for the report: Chapter 9 can describe the sentence mode and report the development check
+(200 joined sentences), but there is no measured live accuracy for sentences; any live use is informal. The
+server still supports a logged session (`/sentence` with a session header, `live_results.py`) and the fixed list
+stays in `analysis/sentences/live_sentences.json`, so a formal test can still be run later.
+
 ### Steps
 
 - [x] 60 sentences and 5 practice sentences written and checked (19 Oct)
@@ -373,11 +382,13 @@ normal use.
 - [x] Nutq server sentence mode (`/sentence`, text-only log, reference looked up from the fixed list) and the
       app's Sentence test screen (Settings, then Sentence test); the server answers with the frozen design
       first and logs free decoding and the other design after the reply
-- [ ] Development check on the joined development sentences; lambda for D1; D1 against D2 by the selection rule;
-      Word report; freeze (`sentence_config.json`) and commit
-- [ ] Server: sentence mode and the text-only log; app: test mode that shows the target sentence (with the session
-      that owns `nutq/` and `nutq_server/`, or after it finishes)
-- [ ] Live session; keep the log; Word report
+- [x] Development check on the 200 joined development sentences (20 Oct): free decoding WER 86.8% (4 of 200
+      fully right; one word written for 173), D1 with bonus 4 (chosen from the grid) 34.3% (76 fully right),
+      D2 31.2% (74 fully right). By the rule (lower WER), **D2 is frozen** in `sentence_config.json`
+      (commit 057b072). Word reports: `reports/sentences/sentence_decoder_dev.docx` and `_ar.docx`
+- [x] Server: sentence mode and the text-only log (commit de7ac44); app: Sentence test screen (Settings, then
+      Sentence test), 22 app tests pass, analyzer clean
+- [~] Live session with a log: dropped on 21 Oct (his decision); sentence mode is used informally instead
 - [ ] Report: Chapter 9 section (protocol, results, limits); Introduction (scope); Conclusion; abstracts
 
 ## Phase 11: Report finishing, from her email 42
@@ -421,3 +432,5 @@ normal use.
 | 2026-10-20 | Phase 10 decoder design pre-declared (D1 constrained beam search with a tuned word bonus; D2 split at pauses with the frozen V1 scorer; joined development sentences; selection rule; live outputs) |
 | 2026-10-20 | Phase 10 amendment before decoding: pause threshold 20 dB (chosen on training clips by a fixed rule) instead of the 40 dB trimming rule, for D2 and for building the development sentences |
 | 2026-10-20 | Phase 10: decoders, server sentence mode and app test screen built; speed fixes with identical outputs |
+| 2026-10-20 | Phase 10 development check done; D2 frozen (057b072); server committed (de7ac44); app built for the live session |
+| 2026-10-21 | Phase 10 changed by his decision: plain sentence mode in the app instead of the logged 60-sentence session; back button to cancel a take on the dictation screen |

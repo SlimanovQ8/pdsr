@@ -89,6 +89,7 @@ class FakeEngine:
 
     def __init__(self):
         self.received = []
+        self.rest_calls = 0
 
     def sentence_answer(self, wav: bytes):
         self.received.append(wav)
@@ -99,11 +100,16 @@ class FakeEngine:
             "words": ["water", "please"],
             "level_dbfs": -12.0,
         }
-        return answer, lambda: {
-            "free": "water",
-            "outputs": {"D1": "water please", "D2": "water"},
-            "ms_parts": {"free": 300, "D1": 900, "D2": 400},
-        }
+
+        def rest():
+            self.rest_calls += 1
+            return {
+                "free": "water",
+                "outputs": {"D1": "water please", "D2": "water"},
+                "ms_parts": {"free": 300, "D1": 900, "D2": 400},
+            }
+
+        return answer, rest
 
     def transcribe_wav(self, wav: bytes) -> dict:
         self.received.append(wav)
@@ -167,6 +173,8 @@ def test_sentence_without_session_is_not_logged(served):
     out = post_sentence(base, {})
     assert out["reference"] is None
     assert not engine.log_dir.exists()
+    # plain sentence mode: the logging-only decoders do not run
+    assert engine.rest_calls == 0
 
 
 @pytest.mark.parametrize(
