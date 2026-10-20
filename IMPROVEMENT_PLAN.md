@@ -318,6 +318,16 @@ Two designs are compared on development data; the better one is frozen and used 
 - **Free decoding**, the adapted model's own text (the Nutq server's beam search, width 5), is the baseline and is
   logged for every live take.
 
+**Amendment before any decoding (20 October 2026).** Building the development sentences showed that the corpus
+trimming rule (40 dB below the clip's peak) hears the background of most clips as sound: it finds background at both
+edges of only 168 of the 592 training clips (which is also why trimming shortened only 202 of the 740 corpus files).
+With it, D2 could not find pauses and the sentence builder could not find the words' edges. The threshold is
+therefore chosen from the training clips by a rule written before the count (`analysis/sentences/pause_threshold.py`):
+the value, among 40, 35, 30, 25 and 20 dB, with the most clips that give exactly one part with at least 0.1 s of
+background before and after it. 20 dB won (493 of 592; 30 dB 489, 25 dB 492, 40 dB 137). It replaces 40 dB in D2 and
+is used to find the words' edges when building the development sentences. Nothing else changed, and no sentence had
+been decoded.
+
 **Development sentences.** No sentence recordings exist, so 200 development sentences are built from the 80
 development recordings (71 words): 67 of two words, 67 of three, 50 of four and 16 of five (the proportions of the
 live list), with distinct words within a sentence, drawn with seed 20261020. The recordings are joined end to end,
@@ -401,3 +411,4 @@ normal use.
 | 2026-10-19 | Chapters 7 and 8 adjusted to her email 42; chapter summaries removed from the report (kept for the videos) |
 | 2026-10-20 | Phase 3 frozen: V1, approved by Sulaiman (`0eba951`). Phase 4 single test pass run (test contact P15, 02:34 to 03:05): LoRA seed 1337 55 to 57 of 68, none broken. By his decision the result is kept out of the report (no P15 row in the appendix, no chapter text, no facts files) until he checks with Dr. Lulwah; it is recorded only here and in `reports/contribution1/vocab_scoring_test.docx` |
 | 2026-10-20 | Phase 10 decoder design pre-declared (D1 constrained beam search with a tuned word bonus; D2 split at pauses with the frozen V1 scorer; joined development sentences; selection rule; live outputs) |
+| 2026-10-20 | Phase 10 amendment before decoding: pause threshold 20 dB (chosen on training clips by a fixed rule) instead of the 40 dB trimming rule, for D2 and for building the development sentences |

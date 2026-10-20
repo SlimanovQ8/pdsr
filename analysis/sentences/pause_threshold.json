@@ -1,0 +1,43 @@
+{
+ "candidates_db": [
+  40,
+  35,
+  30,
+  25,
+  20
+ ],
+ "rule": "A pause detector must (a) hear the background at both ends of a single-word clip as silence and (b) keep the word itself in one part. For each candidate threshold (dB below the clip's peak) this counts the training clips (592, isolated words) where the merge and drop rules of D2 give exactly one part with at least 0.1 s of background before and after it. The threshold with the highest count is used; a tie goes to the larger value (closer to the corpus trimming rule of 40 dB). No sentence is decoded and no development or test clip is read.",
+ "counts": {
+  "40": {
+   "one_part": 471,
+   "background_both_edges": 168,
+   "both": 137,
+   "n": 592
+  },
+  "35": {
+   "one_part": 471,
+   "background_both_edges": 465,
+   "both": 393,
+   "n": 592
+  },
+  "30": {
+   "one_part": 497,
+   "background_both_edges": 568,
+   "both": 489,
+   "n": 592
+  },
+  "25": {
+   "one_part": 495,
+   "background_both_edges": 584,
+   "both": 492,
+   "n": 592
+  },
+  "20": {
+   "one_part": 496,
+   "background_both_edges": 582,
+   "both": 493,
+   "n": 592
+  }
+ },
+ "chosen_db": 20
+}
