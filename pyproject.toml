@@ -37,6 +37,9 @@ ignore = ["SIM108"]
 "analysis/**" = ["E402", "E501", "B905", "E741", "B007", "SIM401"]
 # same sys.path bootstrap: the OOV tests import the analysis modules
 "tests/test_oov.py" = ["E402"]
+# the Nutq server bootstraps sys.path to reuse the analysis modules
+"nutq_server/**" = ["E402"]
+"tests/test_nutq_server.py" = ["E402"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
