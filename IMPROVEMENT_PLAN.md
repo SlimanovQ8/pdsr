@@ -19,9 +19,9 @@ Legend: **Done**, **In progress**, **Next**, **Waiting** (blocked on someone), *
 | 6 | Nutq connected to the real recogniser (PC server) | **In progress**: connected, live demo 19 Oct | other session (`pdsr-c3`) | cleanup and formal checks |
 | 7 | New recording session of the 185 words (time-separated test) | **Decide** | Sulaiman | can run as a live session in the app, like Phase 10 |
 | 8 | Explainer videos in the plain-words style | **Waiting** | both | Ch3 can start; the rest wait for Phases 5, 10 and 11 |
-| 9 | Supervisor | **Done** for now | Sulaiman | she replied (email 42, 19 Oct) and approved sentences (Teams T2); mention full-vocabulary scoring in the next update |
-| 10 | Sentences, tested live in Nutq (section of Chapter 9) | **In progress**: 60 sentences ready | both | sentence decoder after Phase 2, then the live session |
-| 11 | Report finishing from her email 42 | **Later** | this session | after Phases 5, 6 and 10 settle the chapters |
+| 9 | Supervisor | **Next** | Sulaiman | send the email that Chapters 7 and 8 are ready (asks: limitations per chapter or one section in the Conclusion; Ch9 and Ch10 after the sentence feature); mention full-vocabulary scoring |
+| 10 | Sentences, tested live in Nutq (section of Chapter 9) | **Next**: 60 sentences ready, Phase 2 scorer done | both | sentence decoder and its development check, then server sentence mode and app test mode, then the live session |
+| 11 | Report finishing from her email 42 | **Waiting**: Ch7, Ch8 and summary removal done | this session | her answer on limitations; Ch9 and Ch10 after Phase 10 (his email); abstracts last |
 
 Suggested order: 1, 2, 3, 4 (full-vocabulary scoring is also the building block for sentences), then 10, with 6
 finishing in parallel; 5 and 11 together once the results are in; videos last.
@@ -235,6 +235,10 @@ If chosen, before recording:
 - [ ] Chapters 5 to 8: after Phase 5 and her comments (the videos quote the report word for word)
 - [ ] Chapters 9 and 10: after Phases 6, 10 and 11
 - [ ] Background video scene 24 says 283 words; the report says 291
+- [ ] Chapter 8 video: scenes 2, 6, 10, 17, 18 and 19 quote wording changed on 19 Oct (scope edits); the rewrite
+      in the new style must quote the new text
+- Chapter summaries are no longer in the report (19 Oct) but the videos keep their summary scenes; the quotes are
+  checked against `video/summaries/` (written by `build_report.py`)
 
 ## Phase 9: Supervisor
 
@@ -294,6 +298,45 @@ recognised in full. The test sentences are therefore short telegraphic phrases, 
   results cannot be recomputed later with another decoder, and training on sentences (which would need saved
   recordings) stays future work. The report states both.
 
+### Decoder design (pre-declared on 20 October 2026, before any sentence audio was decoded)
+
+Two designs are compared on development data; the better one is frozen and used live.
+
+- **D1, constrained beam search (the design named above).** A hypothesis is a sequence of vocabulary words. It is
+  scored as the decoder log-probability of `processor.tokenizer(" ".join(words)).input_ids` after the forced prompt,
+  the multi-word form of the frozen V1 label score (the first word without a leading space, as in training; later
+  words with one, as the tokenizer writes them). At each step every kept prefix is extended by each of the 185 words;
+  the 4 best prefixes (beam width 4, fixed) are kept, scored without the end token, and every extension is also a
+  finished hypothesis, scored with the end token. At most 6 words (fixed). The output maximises the finished score
+  plus lambda times the number of words. The adapted model only ever saw one word per clip, so its end token is
+  likely to win after the first word; lambda, a word insertion bonus, is the only tuned setting, chosen on
+  development data from {0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20}; ties go to the smaller value.
+- **D2, split at pauses, then score each part.** The take is cut into parts at pauses with the corpus trimming
+  criterion (librosa `effects.split`, 40 dB below the take's peak, frame 512, hop 128). Parts less than 0.15 s apart
+  are merged, parts shorter than 0.15 s are dropped, each part gets up to 0.2 s of the take's own audio on each side
+  (as the training clips), and each part is recognised with the frozen V1 single-word scorer. Nothing in D2 is tuned.
+- **Free decoding**, the adapted model's own text (the Nutq server's beam search, width 5), is the baseline and is
+  logged for every live take.
+
+**Development sentences.** No sentence recordings exist, so 200 development sentences are built from the 80
+development recordings (71 words): 67 of two words, 67 of three, 50 of four and 16 of five (the proportions of the
+live list), with distinct words within a sentence, drawn with seed 20261020. The recordings are joined end to end,
+and the gap between two words is drawn uniformly from 0.1 to 0.4 s and filled with the recordings' own background
+sound (each clip keeps 0.2 s of its padding at each end, so 0.4 s is the most available). Joined isolated words are
+not connected speech: the live session is the real test, and the report says so. No training or test recordings are
+used.
+
+**Selection rule.** Lower WER over the 200 development sentences (lambda chosen for D1 first); a tie goes to D1.
+Reported on development: WER, sentences fully right, results by sentence length, time per sentence, and the
+free-decoding baseline. Word report: `reports/sentences/sentence_decoder_dev.docx`. The chosen design and its
+settings are written to `analysis/sentences/sentence_config.json` and committed before the live session.
+
+**Live outputs** (from the session's text log, `runs/live_sentences/<session>.jsonl`). Primary: WER and sentences
+fully right for the frozen decoder against free decoding on the same takes, with a paired, sentence-resampled 95%
+bootstrap interval (10,000 resamples, seed 20261021). Secondary: the other design (also logged on every take,
+exploratory), results by sentence length, latency. The app shows the frozen decoder's result after each take, as in
+normal use.
+
 ### Protocol (fixed and committed before the session)
 
 - AirPods, as in the word corpus.
@@ -308,10 +351,12 @@ recognised in full. The test sentences are therefore short telegraphic phrases, 
 ### Steps
 
 - [x] 60 sentences and 5 practice sentences written and checked (19 Oct)
-- [ ] Commit the list with this plan, before any decoder code
-- [ ] Phase 2 scorer, then the sentence decoder with unit tests
-- [ ] Development check on joined development recordings; settings (beam width, maximum number of words, end handling)
-      chosen there; Word report; freeze and commit
+- [x] Commit the list with this plan, before any decoder code (`b329b5c`)
+- [x] Phase 2 scorer (done by the Phase 2 session; V1 frozen)
+- [x] Decoder design pre-declared above and committed before any sentence audio was decoded
+- [ ] Sentence decoders D1 and D2 with unit tests (`analysis/sentences/sentence_decoder.py`)
+- [ ] Development check on the joined development sentences; lambda for D1; D1 against D2 by the selection rule;
+      Word report; freeze (`sentence_config.json`) and commit
 - [ ] Server: sentence mode and the text-only log; app: test mode that shows the target sentence (with the session
       that owns `nutq/` and `nutq_server/`, or after it finishes)
 - [ ] Live session; keep the log; Word report
@@ -322,13 +367,14 @@ recognised in full. The test sentences are therefore short telegraphic phrases, 
 - [ ] Contents and Chapter 9: clearly separate the **tested** Nutq app (what ran live, how it was checked) from the
       **intended** system (on-device recognition, calibrated outcomes, daily use). Chapter 9 changes anyway, because
       the app is now connected (Phase 6).
-- [ ] Chapter 8: everywhere (title, contents, Introduction, Conclusion, abstracts) it is a dictionary-expanded extension
-      tested with simulated OOV words, not newly recorded unseen words. The title and the Introduction already say
-      so; check the rest.
+- [x] Chapter 8: it is a dictionary-expanded extension tested with simulated OOV words, not newly recorded unseen
+      words. Title, Introduction and Chapter 8 say so (her wording added 19 Oct); the Conclusion and abstracts are
+      checked again when they are revised
 - [ ] Conclusion: keep the existing Limitations section short; add a clear final discussion of the contributions
       (the Conclusion now has Findings, Limitations, Future Work and Closing Remarks)
-- [ ] Chapters 7 to 10: claims scoped to this speaker and the evaluated setup; established results separate from
-      interpretations and future work
+- [x] Chapters 7 and 8: claims scoped to this speaker and the evaluated setup; established results separate from
+      interpretations and future work; Chapter 7 gained a Limitations section (19 Oct, see `CHANGES.md`)
+- [ ] Chapters 9 and 10: the same, when they are revised
 - [ ] Chapter numbering and cross-references match the final structure
 - [ ] Abstracts (English and Arabic) rewritten last, once the report is settled
 - [ ] Email her that Chapters 7 to 10 are ready for review
@@ -352,4 +398,6 @@ recognised in full. The test sentences are therefore short telegraphic phrases, 
 | 2026-10-19 | Plan written; Phase 0 done; Phase 6 status taken from the files of the other session |
 | 2026-10-19 | Her email 42 and the Teams messages added: Phase 6 connected with a live demo; sentences approved (new Phase 10, decision changed from no to do); her structural requests (new Phase 11); Phase 9 updated; the two-additions email was not sent |
 | 2026-10-19 | His decisions: two-additions email dropped; her email 42 is dated 19 Oct; sentences tested live in Nutq with no audio saved, as a section of Chapter 9; the 60 sentences written and checked (`analysis/sentences/`) |
+| 2026-10-19 | Chapters 7 and 8 adjusted to her email 42; chapter summaries removed from the report (kept for the videos) |
 | 2026-10-20 | Phase 3 frozen: V1, approved by Sulaiman (`0eba951`). Phase 4 single test pass run (test contact P15, 02:34 to 03:05): LoRA seed 1337 55 to 57 of 68, none broken. By his decision the result is kept out of the report (no P15 row in the appendix, no chapter text, no facts files) until he checks with Dr. Lulwah; it is recorded only here and in `reports/contribution1/vocab_scoring_test.docx` |
+| 2026-10-20 | Phase 10 decoder design pre-declared (D1 constrained beam search with a tuned word bonus; D2 split at pauses with the frozen V1 scorer; joined development sentences; selection rule; live outputs) |
