@@ -22,6 +22,7 @@ Legend: **Done**, **In progress**, **Next**, **Waiting** (blocked on someone), *
 | 9 | Supervisor | **Next** | Sulaiman | send the email that Chapters 7 and 8 are ready (asks: limitations per chapter or one section in the Conclusion; Ch9 and Ch10 after the sentence feature); mention full-vocabulary scoring |
 | 10 | Sentences in Nutq (section of Chapter 9) | **Done** (21 Oct): sentence mode in the app, D2 frozen; no logged session (his decision) | Sulaiman | use it; a logged test stays possible later |
 | 11 | Report finishing from her email 42 | **Waiting**: Ch7, Ch8 and summary removal done | this session | her answer on limitations; Ch9 and Ch10 after Phase 10 (his email); abstracts last |
+| 12 to 18 | Next round: seed gap, app word scoring, augmentation, two-stage training, sentences | see `EXTENSION_PLAN.md` | both | its own status board |
 
 Suggested order: 1, 2, 3, 4 (full-vocabulary scoring is also the building block for sentences), then 10, with 6
 finishing in parallel; 5 and 11 together once the results are in; videos last.
