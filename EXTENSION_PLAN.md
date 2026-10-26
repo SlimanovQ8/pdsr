@@ -3,26 +3,35 @@
 What we add after the improvement round of `IMPROVEMENT_PLAN.md` (Phases 0 to 11): closing the seed gap that
 reviewers may ask about, three ways to make the recogniser better, and recording sentences. Phases continue the
 numbering of `IMPROVEMENT_PLAN.md`, and all of its rules still apply.
-Written 25 October 2026. Update the status board whenever a step changes state, and keep the decision log at the end.
+Written 25 October 2026; approved by Dr. Lulwah in the meeting of 25 October, which also fixed the order below.
+Update the status board whenever a step changes state, and keep the decision log at the end.
 
 ## Status board
 
 Legend: **Done**, **In progress**, **Next**, **Waiting** (blocked on someone), **Later**, **Decide** (needs a decision
 from Sulaiman).
 
-| Phase | What | Status | Owner | Next step |
-|---|---|---|---|---|
-| 12 | Close gap B: seeds 2024 and 42 through Chapters 5, 7 and 8; the gate on the unadapted model | **Next** | this session | approve and commit this plan, then export the candidate lists of the two seeds |
-| 13 | App: switch the recogniser to full-vocabulary scoring | **Next** | this session | after Phase 12 (no test data needed) |
-| 14 | Data augmentation: LoRA trained with the existing augmentation pipeline | **Next** | this session | three training runs (about 5 hours) |
-| 15 | Two-stage training: public dysarthric data first, then the speaker | **Waiting** | Sulaiman | request access to UA-Speech (and TORGO) today; the wait is the slow part |
-| 16 | Sentences: record, train, test (option A or B) | **Decide** | Sulaiman | choose A or B; then the list and the protocol are committed before recording |
-| 17 | Report and supervisor | **Later** | both | ask Dr. Lulwah what goes into the report (see Phase 17) |
-| 18 | Explainer videos for the changed chapters | **Later** | both | after Phase 17 |
+| Order | Phase | What | Status | Owner | Next step |
+|---|---|---|---|---|---|
+| 1 | 12 | Close gap B ("the remaining tests"): seeds 2024 and 42 through Chapters 5, 7 and 8; the gate on the unadapted model | **In progress** | this session | script and development check done, seed 1337 reproduced; commit, then export the two test lists and run the single test pass (P16) |
+| 2 | 16 + 16b | Sentences, option A (60 sentences, 4 sessions, as for the words), with Contributions 1 and 2 applied to the sentences | **Next** | Sulaiman, then this session | Sulaiman reviews the 60 proposed recording sentences (`analysis/sentences/recording_sentences.txt`); split S1 (decided); then list, protocol and split committed and the four recording sessions |
+| 3 | 14 | Data augmentation: LoRA trained with the existing augmentation pipeline | **Next** | this session | configuration committed; the three runs start after the Phase 12 test pass, while the sentences are recorded |
+| 4 | 15 | Two-stage training: public dysarthric data first, then the speaker | **Waiting** | Sulaiman | request access to UA-Speech and download TORGO now, so the data is ready when step 4 starts |
+| 5 | 13 | App: full-vocabulary scoring, the best model, and a phrase board for the 60 sentences | **Later** | this session | last |
+| - | 17 | Report and supervisor | **Later** | both | as each step finishes |
+| - | 18 | Explainer videos for the changed chapters | **Later** | both | after Phase 17 |
 
-Suggested order: request the external data on day 1 (Phase 15 waits on it); then 12, 13 and 14 (computer time only);
-Phase 16 recording sessions run in parallel on different days; then 15 when the data arrives; 17 and 18 last. If time
-runs short, the priority is 12, 13, 14, 16, 15.
+Order agreed with Dr. Lulwah on 25 October: (1) the remaining tests, (2) sentences with Contributions 1 and 2 applied
+to them, (3) and (4) augmentation and the downloaded dysarthric speech, in an order Sulaiman chooses, (5) the app.
+For (3) and (4) the recommendation is augmentation first: it needs no data, the code is ready and it takes about
+5 hours, while the external data needs an access request that can take days or weeks. The request is sent at the
+start, so the waiting overlaps steps 1 to 3. Recording sessions (step 2) are Sulaiman's time, not the computer's, so
+they can run in parallel with step 1.
+
+Sulaiman chose augmentation first (26 October). Because its runs use only computer time and the sentence model
+cannot be trained before the four sessions are recorded, the augmentation runs are done while the sentences are
+being recorded. This does not change the agreed order of the results: the sentence model is still step 2, and how
+augmentation enters it is fixed in advance (Phase 14, "Augmentation and the sentence model").
 
 ## Rules (in addition to those of IMPROVEMENT_PLAN.md)
 
@@ -60,7 +69,8 @@ results stay valid unchanged:
 
 What sentences do change: the Corpus chapter (a second, separate set of recordings), Chapter 4 or a new chapter (the
 model trained with sentences), Chapter 9 (the app's sentence mode), the Introduction (scope) and the Conclusion.
-Applying the confusion graph or the acoustic analysis to sentences would be an optional extension, not a redo.
+Applying the confusion graph and the acoustic analysis to sentences is an extension (Phase 16b, approved on
+25 October as part of step 2), not a redo.
 
 ---
 
@@ -85,11 +95,17 @@ Nothing is tuned; every setting is the frozen one from the original analysis.
 
 Steps:
 
-- [ ] Export the 5-best candidate lists of LoRA seeds 2024 and 42 on development, with the settings of
-      `analysis/contribution1/export_beams.py` (the same decoding as P12)
-- [ ] Development check: the three analyses on development only, to confirm the code runs unchanged for these seeds
+- [x] Export the 5-best candidate lists of LoRA seeds 2024 and 42 on development, with the settings of
+      `analysis/contribution1/export_beams.py` (the same decoding as P12): already done on 19 October for the P15
+      development step
+- [x] Script `analysis/followup/seed_gap.py`: imports or copies the frozen analysis code; only the run is a
+      parameter. Its `anchor` command reproduces every reported seed-1337 number (P12, L5, P13, P14, L6, L8, L10)
+      from the saved lists, and it stops if one differs
+- [x] Development check (26 October): the three analyses on development only run unchanged for seeds 2024 and 42
+      (`reports/followup/seed_gap_dev.json`)
 - [ ] Commit the scripts and the frozen settings; then export the test candidate lists and run the three analyses
-      once (one new P row: "seeds 2024 and 42 through Chapters 5, 7 and 8")
+      once (one new P row, P16: "seeds 2024 and 42 through Chapters 5, 7 and 8"; `seed_gap.py test` refuses to run
+      twice)
 - [ ] Word report (English and Arabic)
 - [ ] Report: per-seed results in Chapters 5, 7 and 8; the sentences "only seed 1337 was used" become "all three
       seeds"; appendix row
@@ -122,6 +138,9 @@ cost; this was not tested" must be corrected when P15 enters the appendix.
 
 ## Phase 13: App: switch to full-vocabulary scoring
 
+Step 5 of the agreed order (the last). Coming last, it can also give the app the best model from Phases 14 to 16
+and a phrase board: closed-phrase scoring over the 60 sentences of Phase 16.
+
 ### In plain words
 
 The app now picks the word with the re-ranker (55 of 68 test words). Full-vocabulary scoring, which asks the model
@@ -146,6 +165,8 @@ Steps:
       development scores (72 of 80 right)
 - [ ] Time per word on the PC
 - [ ] Rebuild the app only if the reply format changes (it should not)
+- [ ] Optional: phrase-board mode in the app (the closed-phrase scoring of Phase 16) and the best model of Phases 14
+      to 16, with Chapter 9 saying which model the app uses
 
 Cost: half a day. No test-partition contact.
 
@@ -171,7 +192,9 @@ advance. Each time a training recording is used, it may get:
 | Pitch shift | 0.2 | -2 to +2 semitones |
 | Room simulation | 0.2 | audiomentations defaults |
 
-Development and test recordings are never augmented.
+Development and test recordings are never augmented. The runs train on the 592 word recordings only, exactly as
+Chapter 4, so the comparison with Chapter 4's LoRA is clean even though the sentence recordings exist by then. Adding
+augmentation to the sentence model is optional and decided after these runs.
 
 - Configuration: `configs/whisper_medium_lora_aug.yaml`, identical to the LoRA configuration of Chapter 4 except
   `augment: true` (same rank, schedule, early stopping on development WER every 40 steps).
@@ -181,12 +204,21 @@ Development and test recordings are never augmented.
 
 Steps:
 
-- [ ] Check that `audiomentations` is installed; write and commit the configuration before the first run
-- [ ] Three training runs (each scores the test partition at the end: three P rows)
+- [x] `audiomentations` 0.43.1 is installed and the pipeline runs on a training recording
+- [ ] Commit the configuration (`configs/whisper_medium_lora_aug.yaml`) before the first run
+- [ ] Three training runs, one at a time (each scores the test partition at the end: P17, P18, P19)
 - [ ] Analysis and Word report (English and Arabic)
 - [ ] Report: a subsection in Chapter 4
 
 Cost: about 1 to 1.75 hours per run, so about 5 hours. Risk: low; "no gain" is a valid result.
+
+### Augmentation and the sentence model
+
+Augmentation does not have to be redone for sentences. Phase 14 answers its own question once, on words, against
+Chapter 4. The sentence model of Phase 16 is trained anyway (three new runs), and whether those runs use
+augmentation is one setting, fixed now by a development rule: **the sentence model uses augmentation if the mean
+best development WER of the three augmented runs is lower than that of the three LoRA runs of Chapter 4 (12.5, 11.25
+and 10.0, mean 11.25); otherwise it does not.** The test results of P17 to P19 play no part in that choice.
 
 ---
 
@@ -213,7 +245,8 @@ meeting a new one.
   mono, same trimming). A held-out set of external utterances is used to stop training. Nothing from Sulaiman's
   corpus is used in stage 1.
 - **Stage 2:** the stage-1 adapter is merged into the model, and a new LoRA adapter is trained on the 592 training
-  recordings with exactly Chapter 4's recipe (seeds 1337, 2024, 42), selected on development as before.
+  recordings with exactly Chapter 4's recipe (seeds 1337, 2024, 42), selected on development as before; word
+  recordings only, as in Phase 14.
 - Pre-declared comparison: against Chapter 4's LoRA with the same seed (exact words, WER, paired bootstrap).
   Optional: stage 1 alone, scored on development only, to show what stage 1 contributes.
 - Settings of stage 1 (which speakers, how many steps, stopping rule) are written into a configuration and committed
@@ -236,7 +269,10 @@ either way.
 
 ## Phase 16: Sentences
 
-### The decision: option A or B
+### The decision: option A (25 October)
+
+Dr. Lulwah chose **option A** in the meeting of 25 October: the 60 sentences, each recorded in four sessions, the same
+as the word corpus. The comparison below is kept as the record of why.
 
 In both options every word is one of the 185, every test recording is new audio, and the model is trained on the
 training part of the sentence recordings. The difference is whether the exact sentence was practised in training.
@@ -277,26 +313,49 @@ training part of the sentence recordings. The difference is whether the exact se
 - Harder, so the numbers will be lower.
 - A new split design to justify.
 
-Recommendation: **A**, for consistency with the corpus and the app's phrase board, unless the aim is a claim about
-free speech, which needs B.
+Recommendation before the meeting: **A**. Chosen: **A** (Dr. Lulwah, 25 October).
 
-### Steps (either option)
+### Split rule (decided 26 October: S1)
 
-- [ ] Sulaiman chooses A or B (and, for A, reviews the 60 sentences)
-- [ ] The sentence list, the protocol (AirPods as in the corpus, sessions on different days, file names, retake rule)
+"The same as the word model" fixes the recording design (each sentence said once in each of four sessions on
+different days). The word corpus was split with `pdsr/data/splits.py`: within each (session, category) group,
+80/10/10 by a stable SHA-1 order (592 / 80 / 68). Two ways to split the 240 sentence recordings:
+
+| | **S1. The word corpus splitter** | **S2. By session** |
+|---|---|---|
+| Rule | `pdsr/data/splits.py` unchanged, with the sentence length (2 to 5 words) as the category | Sessions 1 and 2 train, session 3 development, session 4 test |
+| Sizes | about 192 / 24 / 24 | 120 / 60 / 60 |
+| Pros | Literally the same design as the words, so Chapter 3's argument carries over; more training data | Larger test and development sets; the test is a whole new day |
+| Cons | Small test (about 24 sentences, about 80 words) | A different split from the words, to be justified |
+
+Chosen: **S1** (Sulaiman, 26 October), because it is what "the same as the word model" means for the split and keeps
+one design in the report; the small test is reported with its bootstrap interval, as for the 68 words.
+
+### Steps (option A)
+
+- [x] A better recording list (26 October): `analysis/sentences/recording_sentences.json` (and `.txt`), built and
+      checked by `build_recording_sentences.py`. The live list of Phase 10 used only 100 of the 185 words and
+      "please" 17 times. The new list uses 154 words, none more than 4 times, with lengths 15 x 2, 20 x 3, 15 x 4 and
+      10 x 5 words, and it contains every one of the 25 most fragile words (Chapter 6), every word the adapted model
+      got wrong (Chapter 7) and both words of the 12 most frequent in-vocabulary confusion pairs (Chapter 5), so
+      Phase 16b has the words it needs. The live list stays unchanged as the Phase 10 record
+- [ ] Sulaiman reviews the 60 recording sentences (any change before anything is recorded)
+- [x] Split rule chosen: S1
+- [ ] The sentence list, the protocol (AirPods as in the corpus, the order within a session, file names, retake rule)
       and the split rule are committed before the first recording
-- [ ] Recording sessions; preparation with the corpus pipeline (16 kHz mono, same trimming)
+- [ ] Four recording sessions on different days (60 sentences each, 240 recordings, about 20 minutes each);
+      preparation with the corpus pipeline (16 kHz mono, same trimming)
 - [ ] Training: LoRA on the 592 word recordings plus the training sentences (three seeds), development selection as
       before
-- [ ] Evaluation, once, at frozen settings: the sentence test (WER, sentences fully right, by length; for A also
-      closed-phrase scoring) and the 68-word test, to see whether single words got better or worse
+- [ ] Evaluation, once, at frozen settings: the sentence test (WER, sentences fully right, by length; the sentence
+      decoder D2 and closed-phrase scoring over the 60 phrases) and the 68-word test, to see whether single words got
+      better or worse
 - [ ] The app's sentence mode uses the new model
 - [ ] Word report; report changes (Corpus, Chapter 4 or a new chapter, Chapter 9, Introduction, Conclusion)
 
-Cost: Sulaiman's recording time (A: four sessions of about 20 minutes; B: two sessions of about 50 minutes), then one
-or two days of computer time.
+Cost: Sulaiman's recording time (four sessions of about 20 minutes), then one or two days of computer time.
 
-### 16b. Optional: extend Contributions 1 and 2 to sentences (add, not redo)
+### 16b. Extend Contributions 1 and 2 to sentences (add, not redo; approved 25 October)
 
 In plain words: check whether the two findings of the word chapters still hold when the words are said in
 sentences. Chapters 5 and 6 stay as they are; a short new section asks "does this carry over to connected speech?".
@@ -315,7 +374,8 @@ to real use.
 
 Limits: the numbers are small (option A has 240 sentence recordings, 60 in the test session), so these analyses are
 exploratory and reported as such; the word boundaries are estimates; and they run after the results are known.
-Do them only after the core sentence results of Phase 16, as one short section, if time allows.
+Dr. Lulwah asked for this as part of step 2. It runs after the core sentence results of Phase 16, as one short
+section, and its analyses are written down and committed before they are run.
 
 - [ ] Contribution 1 extension: error-type counts and overlap with the single-word confusion graph
 - [ ] Contribution 2 extension: F1 of words alone against inside sentences, and its relation to sentence errors
@@ -325,8 +385,10 @@ Do them only after the core sentence results of Phase 16, as one short section, 
 
 ## Phase 17: Report and supervisor
 
-- [ ] Ask Dr. Lulwah: report full-vocabulary scoring (P15)? include augmentation, two-stage training and sentences?
-      as sections of Chapter 4 or a new chapter? (one short email with the results that exist by then)
+- [x] Dr. Lulwah approved the plan and its order (meeting, 25 October)
+- [ ] Still open (not answered in the meeting; Dr. Lulwah may answer by email): report full-vocabulary scoring (P15) in Chapter 5 or as future
+      work? sentences as a section of Chapter 9 or their own chapter? limitations per chapter or one section in the
+      Conclusion (asked in email 43)?
 - [ ] P15 in the test-set log in any case (Rule 1)
 - [ ] Chapter 8 corrected with the measured gate result on the unadapted model (12b)
 - [ ] Chapters 5, 7, 8 updated with seeds 2024 and 42 (12a)
@@ -346,3 +408,5 @@ Do them only after the core sentence results of Phase 16, as one short section, 
 | Date | Decision |
 |---|---|
 | 2026-10-25 | Plan written. Contributions 1 and 2 are not redone for sentences. Chapters 5, 7 and 8 stay analyses of the Chapter 4 LoRA system; new models are reported as extensions. P15 must enter the test-set log. Found while planning: P15 already measured the gate on the unadapted model (Auto 6 of 68, against 10 for the re-ranker alone), which contradicts the untested suggestion in Chapter 8 |
+| 2026-10-25 | Meeting with Dr. Lulwah: plan approved. Sentences are option A (60 sentences, four sessions, the same as the word corpus). Order: (1) the remaining tests (Phase 12), (2) sentences with Contributions 1 and 2 applied to them (16 and 16b), (3) and (4) augmentation and the downloaded dysarthric speech in Sulaiman's chosen order (14, 15), (5) the app (13). 16b is now part of step 2, not optional |
+| 2026-10-26 | Sulaiman: augmentation first (step 3), its runs done while the sentences are recorded; split rule S1; option B list of 150 sentences kept in the repository but not used; the other questions of the brief may be answered by Dr. Lulwah by email. A new 60-sentence recording list proposed (154 of 185 words), waiting for his review. Augmentation is not redone for sentences: the sentence model uses it only if it lowers the mean development WER (rule in Phase 14) |

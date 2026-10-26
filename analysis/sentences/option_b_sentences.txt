@@ -1,0 +1,163 @@
+Phase 16, option B: sentence list (EXTENSION_PLAN.md)
+150 sentences; every word is one of the 185 vocabulary words; none is one of the 60 live sentences.
+Record each sentence once in session 1 and once in session 2, on different days.
+
+2 words (30)
+B001  thirsty now
+B002  hungry again
+B003  goodbye friend
+B004  welcome home
+B005  sorry brother
+B006  hello mother
+B007  thanks nurse
+B008  loud music
+B009  stand up
+B010  push button
+B011  pull door
+B012  save file
+B013  clean table
+B014  finish later
+B015  listen please
+B016  write name
+B017  show screen
+B018  take medicine
+B019  quiet please
+B020  run fast
+B021  walk slow
+B022  eat early
+B023  stop camera
+B024  done here
+B025  sleep early
+B026  drink more
+B027  fine thanks
+B028  yes sure
+B029  no thanks
+B030  go outside
+
+3 words (45)
+B031  where phone now
+B032  who call yesterday
+B033  how far home
+B034  what name please
+B035  room hot now
+B036  turn light up
+B037  close door please
+B038  screen dark again
+B039  volume high now
+B040  charge phone now
+B041  phone battery low
+B042  right button please
+B043  bathroom floor dirty
+B044  print file now
+B045  save this file
+B046  send video brother
+B047  read email again
+B048  write message sister
+B049  search doctor name
+B050  play music again
+B051  stop music please
+B052  sit near window
+B053  small chair please
+B054  move chair near
+B055  bed down please
+B056  back pain again
+B057  sad today again
+B058  water empty now
+B059  nurse come soon
+B060  mother come tomorrow
+B061  brother call later
+B062  five more minute
+B063  wait ten minute
+B064  nine minute more
+B065  new phone please
+B066  old phone slow
+B067  six more please
+B068  internet slow today
+B069  close bathroom door
+B070  give medicine now
+B071  which one yours
+B072  that one mine
+B073  delete old message
+B074  where power button
+B075  sit there please
+
+4 words (45)
+B076  call mother back tomorrow
+B077  nurse help bathroom please
+B078  doctor come back tomorrow
+B079  open email from doctor
+B080  send video sister today
+B081  write email doctor today
+B082  print two file please
+B083  delete video from phone
+B084  play music low volume
+B085  watch video with brother
+B086  listen music with friend
+B087  walk outside with father
+B088  move bed near wall
+B089  put chair corner please
+B090  bring medicine and water
+B091  give mother water please
+B092  tell doctor about pain
+B093  pain left side again
+B094  thirsty water cold please
+B095  close window room cold
+B096  good morning nurse thanks
+B097  good night love always
+B098  hello doctor good morning
+B099  goodbye friend come again
+B100  welcome back home brother
+B101  sorry late again today
+B102  okay wait one minute
+B103  okay no thanks full
+B104  when mother come home
+B105  who send this message
+B106  why computer slow today
+B107  which button save file
+B108  start computer open email
+B109  find mouse near keyboard
+B110  clean screen and keyboard
+B111  sleep one more hour
+B112  wait twenty minute more
+B113  doctor come this month
+B114  first email this morning
+B115  big screen easy read
+B116  pull chair near table
+B117  tired but sleep hard
+B118  one hundred email today
+B119  eight morning walk outside
+B120  seven hour sleep yesterday
+
+5 words (30)
+B121  room dark please more light
+B122  write email doctor and send
+B123  start computer and play music
+B124  move chair near window please
+B125  call father back later please
+B126  tell nurse about pain please
+B127  happy family come home today
+B128  walk outside with mother today
+B129  good morning doctor thanks again
+B130  hello friend welcome come inside
+B131  goodbye brother call tomorrow please
+B132  thanks nurse great help today
+B133  sorry mother home late again
+B134  what time take medicine please
+B135  which video play first please
+B136  why internet slow this morning
+B137  how far bathroom from room
+B138  find mouse and keyboard please
+B139  search internet find new music
+B140  read three message from sister
+B141  clean kitchen table and floor
+B142  sleep hard because pain bad
+B143  put water near bed please
+B144  hungry but food cold again
+B145  that chair mine this yours
+B146  close front door cold outside
+B147  never delete video from camera
+B148  four new message from father
+B149  phone battery fifty charge now
+B150  call sister last week again
+
+Vocabulary words used: 185 of 185.

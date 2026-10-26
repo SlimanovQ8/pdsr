@@ -1,0 +1,71 @@
+Phase 16 recording sentences (option A): 60 sentences, each recorded in four sessions
+
+2 words (15)
+R01  thirsty now
+R02  no thanks
+R03  sit chair
+R04  good night
+R05  hello sister
+R06  sorry brother
+R07  stand up
+R08  push button
+R09  move back
+R10  yes sure
+R11  stop music
+R12  love family
+R13  fine thanks
+R14  welcome home
+R15  goodbye friend
+
+3 words (20)
+R16  close kitchen light
+R17  where mother today
+R18  what time tomorrow
+R19  watch video later
+R20  write name first
+R21  open window please
+R22  read message again
+R23  send email today
+R24  pull table corner
+R25  big screen please
+R26  take medicine early
+R27  wait twenty minute
+R28  who call yesterday
+R29  which one yours
+R30  that one mine
+R31  delete old message
+R32  bathroom floor dirty
+R33  room hot inside
+R34  drink cold water
+R35  battery full soon
+
+4 words (15)
+R36  bring medicine and water
+R37  tell doctor about pain
+R38  put phone near bed
+R39  phone battery low charge
+R40  tired and sad today
+R41  play music low volume
+R42  when mother come home
+R43  how far from here
+R44  eight hour sleep yesterday
+R45  okay wait one minute
+R46  front door left side
+R47  find power button there
+R48  listen music with friend
+R49  thanks nurse great help
+R50  give father more water
+
+5 words (10)
+R51  call doctor now pain bad
+R52  walk outside with mother today
+R53  search internet find new music
+R54  why computer slow this morning
+R55  print three file and save
+R56  start video turn volume up
+R57  hungry but eat food later
+R58  sister call last week again
+R59  clean keyboard and mouse please
+R60  volume high turn down please
+
+Distinct vocabulary words: 154 of 185. Not used: always, because, camera, dark, done, easy, empty, fast, fifty, finish, five, four, go, happy, hard, hundred, late, loud, month, never, nine, quiet, right, run, seven, show, six, small, ten, two, wall

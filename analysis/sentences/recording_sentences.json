@@ -1,0 +1,339 @@
+{
+ "note": "Phase 16 recording list (EXTENSION_PLAN.md, option A). Each sentence is recorded once in each of four sessions on different days. Every word is in the 185-word vocabulary.",
+ "sentences": [
+  {
+   "id": "R01",
+   "text": "thirsty now",
+   "words": 2
+  },
+  {
+   "id": "R02",
+   "text": "no thanks",
+   "words": 2
+  },
+  {
+   "id": "R03",
+   "text": "sit chair",
+   "words": 2
+  },
+  {
+   "id": "R04",
+   "text": "good night",
+   "words": 2
+  },
+  {
+   "id": "R05",
+   "text": "hello sister",
+   "words": 2
+  },
+  {
+   "id": "R06",
+   "text": "sorry brother",
+   "words": 2
+  },
+  {
+   "id": "R07",
+   "text": "stand up",
+   "words": 2
+  },
+  {
+   "id": "R08",
+   "text": "push button",
+   "words": 2
+  },
+  {
+   "id": "R09",
+   "text": "move back",
+   "words": 2
+  },
+  {
+   "id": "R10",
+   "text": "yes sure",
+   "words": 2
+  },
+  {
+   "id": "R11",
+   "text": "stop music",
+   "words": 2
+  },
+  {
+   "id": "R12",
+   "text": "love family",
+   "words": 2
+  },
+  {
+   "id": "R13",
+   "text": "fine thanks",
+   "words": 2
+  },
+  {
+   "id": "R14",
+   "text": "welcome home",
+   "words": 2
+  },
+  {
+   "id": "R15",
+   "text": "goodbye friend",
+   "words": 2
+  },
+  {
+   "id": "R16",
+   "text": "close kitchen light",
+   "words": 3
+  },
+  {
+   "id": "R17",
+   "text": "where mother today",
+   "words": 3
+  },
+  {
+   "id": "R18",
+   "text": "what time tomorrow",
+   "words": 3
+  },
+  {
+   "id": "R19",
+   "text": "watch video later",
+   "words": 3
+  },
+  {
+   "id": "R20",
+   "text": "write name first",
+   "words": 3
+  },
+  {
+   "id": "R21",
+   "text": "open window please",
+   "words": 3
+  },
+  {
+   "id": "R22",
+   "text": "read message again",
+   "words": 3
+  },
+  {
+   "id": "R23",
+   "text": "send email today",
+   "words": 3
+  },
+  {
+   "id": "R24",
+   "text": "pull table corner",
+   "words": 3
+  },
+  {
+   "id": "R25",
+   "text": "big screen please",
+   "words": 3
+  },
+  {
+   "id": "R26",
+   "text": "take medicine early",
+   "words": 3
+  },
+  {
+   "id": "R27",
+   "text": "wait twenty minute",
+   "words": 3
+  },
+  {
+   "id": "R28",
+   "text": "who call yesterday",
+   "words": 3
+  },
+  {
+   "id": "R29",
+   "text": "which one yours",
+   "words": 3
+  },
+  {
+   "id": "R30",
+   "text": "that one mine",
+   "words": 3
+  },
+  {
+   "id": "R31",
+   "text": "delete old message",
+   "words": 3
+  },
+  {
+   "id": "R32",
+   "text": "bathroom floor dirty",
+   "words": 3
+  },
+  {
+   "id": "R33",
+   "text": "room hot inside",
+   "words": 3
+  },
+  {
+   "id": "R34",
+   "text": "drink cold water",
+   "words": 3
+  },
+  {
+   "id": "R35",
+   "text": "battery full soon",
+   "words": 3
+  },
+  {
+   "id": "R36",
+   "text": "bring medicine and water",
+   "words": 4
+  },
+  {
+   "id": "R37",
+   "text": "tell doctor about pain",
+   "words": 4
+  },
+  {
+   "id": "R38",
+   "text": "put phone near bed",
+   "words": 4
+  },
+  {
+   "id": "R39",
+   "text": "phone battery low charge",
+   "words": 4
+  },
+  {
+   "id": "R40",
+   "text": "tired and sad today",
+   "words": 4
+  },
+  {
+   "id": "R41",
+   "text": "play music low volume",
+   "words": 4
+  },
+  {
+   "id": "R42",
+   "text": "when mother come home",
+   "words": 4
+  },
+  {
+   "id": "R43",
+   "text": "how far from here",
+   "words": 4
+  },
+  {
+   "id": "R44",
+   "text": "eight hour sleep yesterday",
+   "words": 4
+  },
+  {
+   "id": "R45",
+   "text": "okay wait one minute",
+   "words": 4
+  },
+  {
+   "id": "R46",
+   "text": "front door left side",
+   "words": 4
+  },
+  {
+   "id": "R47",
+   "text": "find power button there",
+   "words": 4
+  },
+  {
+   "id": "R48",
+   "text": "listen music with friend",
+   "words": 4
+  },
+  {
+   "id": "R49",
+   "text": "thanks nurse great help",
+   "words": 4
+  },
+  {
+   "id": "R50",
+   "text": "give father more water",
+   "words": 4
+  },
+  {
+   "id": "R51",
+   "text": "call doctor now pain bad",
+   "words": 5
+  },
+  {
+   "id": "R52",
+   "text": "walk outside with mother today",
+   "words": 5
+  },
+  {
+   "id": "R53",
+   "text": "search internet find new music",
+   "words": 5
+  },
+  {
+   "id": "R54",
+   "text": "why computer slow this morning",
+   "words": 5
+  },
+  {
+   "id": "R55",
+   "text": "print three file and save",
+   "words": 5
+  },
+  {
+   "id": "R56",
+   "text": "start video turn volume up",
+   "words": 5
+  },
+  {
+   "id": "R57",
+   "text": "hungry but eat food later",
+   "words": 5
+  },
+  {
+   "id": "R58",
+   "text": "sister call last week again",
+   "words": 5
+  },
+  {
+   "id": "R59",
+   "text": "clean keyboard and mouse please",
+   "words": 5
+  },
+  {
+   "id": "R60",
+   "text": "volume high turn down please",
+   "words": 5
+  }
+ ],
+ "distinct_words": 154,
+ "unused_words": [
+  "always",
+  "because",
+  "camera",
+  "dark",
+  "done",
+  "easy",
+  "empty",
+  "fast",
+  "fifty",
+  "finish",
+  "five",
+  "four",
+  "go",
+  "happy",
+  "hard",
+  "hundred",
+  "late",
+  "loud",
+  "month",
+  "never",
+  "nine",
+  "quiet",
+  "right",
+  "run",
+  "seven",
+  "show",
+  "six",
+  "small",
+  "ten",
+  "two",
+  "wall"
+ ]
+}
