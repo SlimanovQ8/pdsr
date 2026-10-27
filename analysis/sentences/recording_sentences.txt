@@ -11,7 +11,7 @@ R07  stand up
 R08  push button
 R09  move back
 R10  yes sure
-R11  stop music
+R11  loud music
 R12  love family
 R13  fine thanks
 R14  welcome home
@@ -52,7 +52,7 @@ R44  eight hour sleep yesterday
 R45  okay wait one minute
 R46  front door left side
 R47  find power button there
-R48  listen music with friend
+R48  please stop music now
 R49  thanks nurse great help
 R50  give father more water
 
@@ -68,4 +68,4 @@ R58  sister call last week again
 R59  clean keyboard and mouse please
 R60  volume high turn down please
 
-Distinct vocabulary words: 154 of 185. Not used: always, because, camera, dark, done, easy, empty, fast, fifty, finish, five, four, go, happy, hard, hundred, late, loud, month, never, nine, quiet, right, run, seven, show, six, small, ten, two, wall
+Distinct vocabulary words: 154 of 185. Not used: always, because, camera, dark, done, easy, empty, fast, fifty, finish, five, four, go, happy, hard, hundred, late, listen, month, never, nine, quiet, right, run, seven, show, six, small, ten, two, wall

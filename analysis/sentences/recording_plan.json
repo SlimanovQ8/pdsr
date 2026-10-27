@@ -1,0 +1,2202 @@
+{
+ "order_seed": 20261027,
+ "category_rule": "sentence length",
+ "split": {
+  "algorithm": "group-quota largest-remainder 80/10/10 over sha1(session|category|filename)",
+  "n_total": 240,
+  "n_train": 192,
+  "n_dev": 28,
+  "n_test": 20,
+  "assignment_sha1": "124c66cc05b8194cc0aeff0173f5f39d3984408f",
+  "words": {
+   "train": 640,
+   "dev": 92,
+   "test": 68
+  },
+  "by_length": {
+   "train": {
+    "five_words": 32,
+    "four_words": 48,
+    "three_words": 64,
+    "two_words": 48
+   },
+   "dev": {
+    "five_words": 4,
+    "four_words": 8,
+    "three_words": 8,
+    "two_words": 8
+   },
+   "test": {
+    "five_words": 4,
+    "four_words": 4,
+    "three_words": 8,
+    "two_words": 4
+   }
+  },
+  "test_sentences_never_in_training": [
+   "R10"
+  ]
+ },
+ "recordings": [
+  {
+   "session": 1,
+   "position": 1,
+   "id": "R43",
+   "text": "how far from here",
+   "category": "four_words",
+   "path": "1/four_words/how_far_from_here_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 2,
+   "id": "R06",
+   "text": "sorry brother",
+   "category": "two_words",
+   "path": "1/two_words/sorry_brother_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 3,
+   "id": "R31",
+   "text": "delete old message",
+   "category": "three_words",
+   "path": "1/three_words/delete_old_message_01.wav",
+   "split": "test"
+  },
+  {
+   "session": 1,
+   "position": 4,
+   "id": "R25",
+   "text": "big screen please",
+   "category": "three_words",
+   "path": "1/three_words/big_screen_please_01.wav",
+   "split": "dev"
+  },
+  {
+   "session": 1,
+   "position": 5,
+   "id": "R48",
+   "text": "please stop music now",
+   "category": "four_words",
+   "path": "1/four_words/please_stop_music_now_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 6,
+   "id": "R09",
+   "text": "move back",
+   "category": "two_words",
+   "path": "1/two_words/move_back_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 7,
+   "id": "R21",
+   "text": "open window please",
+   "category": "three_words",
+   "path": "1/three_words/open_window_please_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 8,
+   "id": "R11",
+   "text": "loud music",
+   "category": "two_words",
+   "path": "1/two_words/loud_music_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 9,
+   "id": "R08",
+   "text": "push button",
+   "category": "two_words",
+   "path": "1/two_words/push_button_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 10,
+   "id": "R04",
+   "text": "good night",
+   "category": "two_words",
+   "path": "1/two_words/good_night_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 11,
+   "id": "R24",
+   "text": "pull table corner",
+   "category": "three_words",
+   "path": "1/three_words/pull_table_corner_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 12,
+   "id": "R50",
+   "text": "give father more water",
+   "category": "four_words",
+   "path": "1/four_words/give_father_more_water_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 13,
+   "id": "R34",
+   "text": "drink cold water",
+   "category": "three_words",
+   "path": "1/three_words/drink_cold_water_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 14,
+   "id": "R19",
+   "text": "watch video later",
+   "category": "three_words",
+   "path": "1/three_words/watch_video_later_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 15,
+   "id": "R13",
+   "text": "fine thanks",
+   "category": "two_words",
+   "path": "1/two_words/fine_thanks_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 16,
+   "id": "R57",
+   "text": "hungry but eat food later",
+   "category": "five_words",
+   "path": "1/five_words/hungry_but_eat_food_later_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 17,
+   "id": "R29",
+   "text": "which one yours",
+   "category": "three_words",
+   "path": "1/three_words/which_one_yours_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 18,
+   "id": "R05",
+   "text": "hello sister",
+   "category": "two_words",
+   "path": "1/two_words/hello_sister_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 19,
+   "id": "R12",
+   "text": "love family",
+   "category": "two_words",
+   "path": "1/two_words/love_family_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 20,
+   "id": "R18",
+   "text": "what time tomorrow",
+   "category": "three_words",
+   "path": "1/three_words/what_time_tomorrow_01.wav",
+   "split": "test"
+  },
+  {
+   "session": 1,
+   "position": 21,
+   "id": "R26",
+   "text": "take medicine early",
+   "category": "three_words",
+   "path": "1/three_words/take_medicine_early_01.wav",
+   "split": "dev"
+  },
+  {
+   "session": 1,
+   "position": 22,
+   "id": "R16",
+   "text": "close kitchen light",
+   "category": "three_words",
+   "path": "1/three_words/close_kitchen_light_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 23,
+   "id": "R28",
+   "text": "who call yesterday",
+   "category": "three_words",
+   "path": "1/three_words/who_call_yesterday_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 24,
+   "id": "R59",
+   "text": "clean keyboard and mouse please",
+   "category": "five_words",
+   "path": "1/five_words/clean_keyboard_and_mouse_please_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 25,
+   "id": "R22",
+   "text": "read message again",
+   "category": "three_words",
+   "path": "1/three_words/read_message_again_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 26,
+   "id": "R02",
+   "text": "no thanks",
+   "category": "two_words",
+   "path": "1/two_words/no_thanks_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 27,
+   "id": "R07",
+   "text": "stand up",
+   "category": "two_words",
+   "path": "1/two_words/stand_up_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 28,
+   "id": "R49",
+   "text": "thanks nurse great help",
+   "category": "four_words",
+   "path": "1/four_words/thanks_nurse_great_help_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 29,
+   "id": "R20",
+   "text": "write name first",
+   "category": "three_words",
+   "path": "1/three_words/write_name_first_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 30,
+   "id": "R60",
+   "text": "volume high turn down please",
+   "category": "five_words",
+   "path": "1/five_words/volume_high_turn_down_please_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 31,
+   "id": "R53",
+   "text": "search internet find new music",
+   "category": "five_words",
+   "path": "1/five_words/search_internet_find_new_music_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 32,
+   "id": "R33",
+   "text": "room hot inside",
+   "category": "three_words",
+   "path": "1/three_words/room_hot_inside_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 33,
+   "id": "R37",
+   "text": "tell doctor about pain",
+   "category": "four_words",
+   "path": "1/four_words/tell_doctor_about_pain_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 34,
+   "id": "R23",
+   "text": "send email today",
+   "category": "three_words",
+   "path": "1/three_words/send_email_today_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 35,
+   "id": "R27",
+   "text": "wait twenty minute",
+   "category": "three_words",
+   "path": "1/three_words/wait_twenty_minute_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 36,
+   "id": "R58",
+   "text": "sister call last week again",
+   "category": "five_words",
+   "path": "1/five_words/sister_call_last_week_again_01.wav",
+   "split": "test"
+  },
+  {
+   "session": 1,
+   "position": 37,
+   "id": "R42",
+   "text": "when mother come home",
+   "category": "four_words",
+   "path": "1/four_words/when_mother_come_home_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 38,
+   "id": "R46",
+   "text": "front door left side",
+   "category": "four_words",
+   "path": "1/four_words/front_door_left_side_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 39,
+   "id": "R41",
+   "text": "play music low volume",
+   "category": "four_words",
+   "path": "1/four_words/play_music_low_volume_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 40,
+   "id": "R51",
+   "text": "call doctor now pain bad",
+   "category": "five_words",
+   "path": "1/five_words/call_doctor_now_pain_bad_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 41,
+   "id": "R54",
+   "text": "why computer slow this morning",
+   "category": "five_words",
+   "path": "1/five_words/why_computer_slow_this_morning_01.wav",
+   "split": "dev"
+  },
+  {
+   "session": 1,
+   "position": 42,
+   "id": "R52",
+   "text": "walk outside with mother today",
+   "category": "five_words",
+   "path": "1/five_words/walk_outside_with_mother_today_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 43,
+   "id": "R39",
+   "text": "phone battery low charge",
+   "category": "four_words",
+   "path": "1/four_words/phone_battery_low_charge_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 44,
+   "id": "R15",
+   "text": "goodbye friend",
+   "category": "two_words",
+   "path": "1/two_words/goodbye_friend_01.wav",
+   "split": "dev"
+  },
+  {
+   "session": 1,
+   "position": 45,
+   "id": "R30",
+   "text": "that one mine",
+   "category": "three_words",
+   "path": "1/three_words/that_one_mine_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 46,
+   "id": "R01",
+   "text": "thirsty now",
+   "category": "two_words",
+   "path": "1/two_words/thirsty_now_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 47,
+   "id": "R17",
+   "text": "where mother today",
+   "category": "three_words",
+   "path": "1/three_words/where_mother_today_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 48,
+   "id": "R10",
+   "text": "yes sure",
+   "category": "two_words",
+   "path": "1/two_words/yes_sure_01.wav",
+   "split": "test"
+  },
+  {
+   "session": 1,
+   "position": 49,
+   "id": "R35",
+   "text": "battery full soon",
+   "category": "three_words",
+   "path": "1/three_words/battery_full_soon_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 50,
+   "id": "R32",
+   "text": "bathroom floor dirty",
+   "category": "three_words",
+   "path": "1/three_words/bathroom_floor_dirty_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 51,
+   "id": "R55",
+   "text": "print three file and save",
+   "category": "five_words",
+   "path": "1/five_words/print_three_file_and_save_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 52,
+   "id": "R14",
+   "text": "welcome home",
+   "category": "two_words",
+   "path": "1/two_words/welcome_home_01.wav",
+   "split": "dev"
+  },
+  {
+   "session": 1,
+   "position": 53,
+   "id": "R44",
+   "text": "eight hour sleep yesterday",
+   "category": "four_words",
+   "path": "1/four_words/eight_hour_sleep_yesterday_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 54,
+   "id": "R56",
+   "text": "start video turn volume up",
+   "category": "five_words",
+   "path": "1/five_words/start_video_turn_volume_up_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 55,
+   "id": "R03",
+   "text": "sit chair",
+   "category": "two_words",
+   "path": "1/two_words/sit_chair_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 56,
+   "id": "R38",
+   "text": "put phone near bed",
+   "category": "four_words",
+   "path": "1/four_words/put_phone_near_bed_01.wav",
+   "split": "dev"
+  },
+  {
+   "session": 1,
+   "position": 57,
+   "id": "R47",
+   "text": "find power button there",
+   "category": "four_words",
+   "path": "1/four_words/find_power_button_there_01.wav",
+   "split": "test"
+  },
+  {
+   "session": 1,
+   "position": 58,
+   "id": "R45",
+   "text": "okay wait one minute",
+   "category": "four_words",
+   "path": "1/four_words/okay_wait_one_minute_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 59,
+   "id": "R36",
+   "text": "bring medicine and water",
+   "category": "four_words",
+   "path": "1/four_words/bring_medicine_and_water_01.wav",
+   "split": "train"
+  },
+  {
+   "session": 1,
+   "position": 60,
+   "id": "R40",
+   "text": "tired and sad today",
+   "category": "four_words",
+   "path": "1/four_words/tired_and_sad_today_01.wav",
+   "split": "dev"
+  },
+  {
+   "session": 2,
+   "position": 1,
+   "id": "R05",
+   "text": "hello sister",
+   "category": "two_words",
+   "path": "2/two_words/hello_sister_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 2,
+   "id": "R02",
+   "text": "no thanks",
+   "category": "two_words",
+   "path": "2/two_words/no_thanks_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 3,
+   "id": "R32",
+   "text": "bathroom floor dirty",
+   "category": "three_words",
+   "path": "2/three_words/bathroom_floor_dirty_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 4,
+   "id": "R22",
+   "text": "read message again",
+   "category": "three_words",
+   "path": "2/three_words/read_message_again_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 5,
+   "id": "R59",
+   "text": "clean keyboard and mouse please",
+   "category": "five_words",
+   "path": "2/five_words/clean_keyboard_and_mouse_please_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 6,
+   "id": "R01",
+   "text": "thirsty now",
+   "category": "two_words",
+   "path": "2/two_words/thirsty_now_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 7,
+   "id": "R20",
+   "text": "write name first",
+   "category": "three_words",
+   "path": "2/three_words/write_name_first_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 8,
+   "id": "R53",
+   "text": "search internet find new music",
+   "category": "five_words",
+   "path": "2/five_words/search_internet_find_new_music_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 9,
+   "id": "R11",
+   "text": "loud music",
+   "category": "two_words",
+   "path": "2/two_words/loud_music_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 10,
+   "id": "R08",
+   "text": "push button",
+   "category": "two_words",
+   "path": "2/two_words/push_button_02.wav",
+   "split": "test"
+  },
+  {
+   "session": 2,
+   "position": 11,
+   "id": "R25",
+   "text": "big screen please",
+   "category": "three_words",
+   "path": "2/three_words/big_screen_please_02.wav",
+   "split": "test"
+  },
+  {
+   "session": 2,
+   "position": 12,
+   "id": "R54",
+   "text": "why computer slow this morning",
+   "category": "five_words",
+   "path": "2/five_words/why_computer_slow_this_morning_02.wav",
+   "split": "dev"
+  },
+  {
+   "session": 2,
+   "position": 13,
+   "id": "R39",
+   "text": "phone battery low charge",
+   "category": "four_words",
+   "path": "2/four_words/phone_battery_low_charge_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 14,
+   "id": "R50",
+   "text": "give father more water",
+   "category": "four_words",
+   "path": "2/four_words/give_father_more_water_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 15,
+   "id": "R03",
+   "text": "sit chair",
+   "category": "two_words",
+   "path": "2/two_words/sit_chair_02.wav",
+   "split": "dev"
+  },
+  {
+   "session": 2,
+   "position": 16,
+   "id": "R14",
+   "text": "welcome home",
+   "category": "two_words",
+   "path": "2/two_words/welcome_home_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 17,
+   "id": "R40",
+   "text": "tired and sad today",
+   "category": "four_words",
+   "path": "2/four_words/tired_and_sad_today_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 18,
+   "id": "R60",
+   "text": "volume high turn down please",
+   "category": "five_words",
+   "path": "2/five_words/volume_high_turn_down_please_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 19,
+   "id": "R27",
+   "text": "wait twenty minute",
+   "category": "three_words",
+   "path": "2/three_words/wait_twenty_minute_02.wav",
+   "split": "dev"
+  },
+  {
+   "session": 2,
+   "position": 20,
+   "id": "R56",
+   "text": "start video turn volume up",
+   "category": "five_words",
+   "path": "2/five_words/start_video_turn_volume_up_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 21,
+   "id": "R43",
+   "text": "how far from here",
+   "category": "four_words",
+   "path": "2/four_words/how_far_from_here_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 22,
+   "id": "R34",
+   "text": "drink cold water",
+   "category": "three_words",
+   "path": "2/three_words/drink_cold_water_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 23,
+   "id": "R37",
+   "text": "tell doctor about pain",
+   "category": "four_words",
+   "path": "2/four_words/tell_doctor_about_pain_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 24,
+   "id": "R04",
+   "text": "good night",
+   "category": "two_words",
+   "path": "2/two_words/good_night_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 25,
+   "id": "R26",
+   "text": "take medicine early",
+   "category": "three_words",
+   "path": "2/three_words/take_medicine_early_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 26,
+   "id": "R38",
+   "text": "put phone near bed",
+   "category": "four_words",
+   "path": "2/four_words/put_phone_near_bed_02.wav",
+   "split": "dev"
+  },
+  {
+   "session": 2,
+   "position": 27,
+   "id": "R42",
+   "text": "when mother come home",
+   "category": "four_words",
+   "path": "2/four_words/when_mother_come_home_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 28,
+   "id": "R31",
+   "text": "delete old message",
+   "category": "three_words",
+   "path": "2/three_words/delete_old_message_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 29,
+   "id": "R13",
+   "text": "fine thanks",
+   "category": "two_words",
+   "path": "2/two_words/fine_thanks_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 30,
+   "id": "R57",
+   "text": "hungry but eat food later",
+   "category": "five_words",
+   "path": "2/five_words/hungry_but_eat_food_later_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 31,
+   "id": "R36",
+   "text": "bring medicine and water",
+   "category": "four_words",
+   "path": "2/four_words/bring_medicine_and_water_02.wav",
+   "split": "dev"
+  },
+  {
+   "session": 2,
+   "position": 32,
+   "id": "R46",
+   "text": "front door left side",
+   "category": "four_words",
+   "path": "2/four_words/front_door_left_side_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 33,
+   "id": "R21",
+   "text": "open window please",
+   "category": "three_words",
+   "path": "2/three_words/open_window_please_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 34,
+   "id": "R52",
+   "text": "walk outside with mother today",
+   "category": "five_words",
+   "path": "2/five_words/walk_outside_with_mother_today_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 35,
+   "id": "R16",
+   "text": "close kitchen light",
+   "category": "three_words",
+   "path": "2/three_words/close_kitchen_light_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 36,
+   "id": "R07",
+   "text": "stand up",
+   "category": "two_words",
+   "path": "2/two_words/stand_up_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 37,
+   "id": "R24",
+   "text": "pull table corner",
+   "category": "three_words",
+   "path": "2/three_words/pull_table_corner_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 38,
+   "id": "R51",
+   "text": "call doctor now pain bad",
+   "category": "five_words",
+   "path": "2/five_words/call_doctor_now_pain_bad_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 39,
+   "id": "R09",
+   "text": "move back",
+   "category": "two_words",
+   "path": "2/two_words/move_back_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 40,
+   "id": "R33",
+   "text": "room hot inside",
+   "category": "three_words",
+   "path": "2/three_words/room_hot_inside_02.wav",
+   "split": "test"
+  },
+  {
+   "session": 2,
+   "position": 41,
+   "id": "R58",
+   "text": "sister call last week again",
+   "category": "five_words",
+   "path": "2/five_words/sister_call_last_week_again_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 42,
+   "id": "R48",
+   "text": "please stop music now",
+   "category": "four_words",
+   "path": "2/four_words/please_stop_music_now_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 43,
+   "id": "R10",
+   "text": "yes sure",
+   "category": "two_words",
+   "path": "2/two_words/yes_sure_02.wav",
+   "split": "dev"
+  },
+  {
+   "session": 2,
+   "position": 44,
+   "id": "R17",
+   "text": "where mother today",
+   "category": "three_words",
+   "path": "2/three_words/where_mother_today_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 45,
+   "id": "R49",
+   "text": "thanks nurse great help",
+   "category": "four_words",
+   "path": "2/four_words/thanks_nurse_great_help_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 46,
+   "id": "R18",
+   "text": "what time tomorrow",
+   "category": "three_words",
+   "path": "2/three_words/what_time_tomorrow_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 47,
+   "id": "R06",
+   "text": "sorry brother",
+   "category": "two_words",
+   "path": "2/two_words/sorry_brother_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 48,
+   "id": "R28",
+   "text": "who call yesterday",
+   "category": "three_words",
+   "path": "2/three_words/who_call_yesterday_02.wav",
+   "split": "dev"
+  },
+  {
+   "session": 2,
+   "position": 49,
+   "id": "R45",
+   "text": "okay wait one minute",
+   "category": "four_words",
+   "path": "2/four_words/okay_wait_one_minute_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 50,
+   "id": "R55",
+   "text": "print three file and save",
+   "category": "five_words",
+   "path": "2/five_words/print_three_file_and_save_02.wav",
+   "split": "test"
+  },
+  {
+   "session": 2,
+   "position": 51,
+   "id": "R44",
+   "text": "eight hour sleep yesterday",
+   "category": "four_words",
+   "path": "2/four_words/eight_hour_sleep_yesterday_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 52,
+   "id": "R47",
+   "text": "find power button there",
+   "category": "four_words",
+   "path": "2/four_words/find_power_button_there_02.wav",
+   "split": "test"
+  },
+  {
+   "session": 2,
+   "position": 53,
+   "id": "R12",
+   "text": "love family",
+   "category": "two_words",
+   "path": "2/two_words/love_family_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 54,
+   "id": "R19",
+   "text": "watch video later",
+   "category": "three_words",
+   "path": "2/three_words/watch_video_later_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 55,
+   "id": "R30",
+   "text": "that one mine",
+   "category": "three_words",
+   "path": "2/three_words/that_one_mine_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 56,
+   "id": "R23",
+   "text": "send email today",
+   "category": "three_words",
+   "path": "2/three_words/send_email_today_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 57,
+   "id": "R41",
+   "text": "play music low volume",
+   "category": "four_words",
+   "path": "2/four_words/play_music_low_volume_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 58,
+   "id": "R15",
+   "text": "goodbye friend",
+   "category": "two_words",
+   "path": "2/two_words/goodbye_friend_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 59,
+   "id": "R29",
+   "text": "which one yours",
+   "category": "three_words",
+   "path": "2/three_words/which_one_yours_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 2,
+   "position": 60,
+   "id": "R35",
+   "text": "battery full soon",
+   "category": "three_words",
+   "path": "2/three_words/battery_full_soon_02.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 1,
+   "id": "R32",
+   "text": "bathroom floor dirty",
+   "category": "three_words",
+   "path": "3/three_words/bathroom_floor_dirty_03.wav",
+   "split": "dev"
+  },
+  {
+   "session": 3,
+   "position": 2,
+   "id": "R09",
+   "text": "move back",
+   "category": "two_words",
+   "path": "3/two_words/move_back_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 3,
+   "id": "R14",
+   "text": "welcome home",
+   "category": "two_words",
+   "path": "3/two_words/welcome_home_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 4,
+   "id": "R07",
+   "text": "stand up",
+   "category": "two_words",
+   "path": "3/two_words/stand_up_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 5,
+   "id": "R26",
+   "text": "take medicine early",
+   "category": "three_words",
+   "path": "3/three_words/take_medicine_early_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 6,
+   "id": "R49",
+   "text": "thanks nurse great help",
+   "category": "four_words",
+   "path": "3/four_words/thanks_nurse_great_help_03.wav",
+   "split": "dev"
+  },
+  {
+   "session": 3,
+   "position": 7,
+   "id": "R28",
+   "text": "who call yesterday",
+   "category": "three_words",
+   "path": "3/three_words/who_call_yesterday_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 8,
+   "id": "R60",
+   "text": "volume high turn down please",
+   "category": "five_words",
+   "path": "3/five_words/volume_high_turn_down_please_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 9,
+   "id": "R04",
+   "text": "good night",
+   "category": "two_words",
+   "path": "3/two_words/good_night_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 10,
+   "id": "R59",
+   "text": "clean keyboard and mouse please",
+   "category": "five_words",
+   "path": "3/five_words/clean_keyboard_and_mouse_please_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 11,
+   "id": "R37",
+   "text": "tell doctor about pain",
+   "category": "four_words",
+   "path": "3/four_words/tell_doctor_about_pain_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 12,
+   "id": "R12",
+   "text": "love family",
+   "category": "two_words",
+   "path": "3/two_words/love_family_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 13,
+   "id": "R31",
+   "text": "delete old message",
+   "category": "three_words",
+   "path": "3/three_words/delete_old_message_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 14,
+   "id": "R30",
+   "text": "that one mine",
+   "category": "three_words",
+   "path": "3/three_words/that_one_mine_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 15,
+   "id": "R45",
+   "text": "okay wait one minute",
+   "category": "four_words",
+   "path": "3/four_words/okay_wait_one_minute_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 16,
+   "id": "R01",
+   "text": "thirsty now",
+   "category": "two_words",
+   "path": "3/two_words/thirsty_now_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 17,
+   "id": "R24",
+   "text": "pull table corner",
+   "category": "three_words",
+   "path": "3/three_words/pull_table_corner_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 18,
+   "id": "R05",
+   "text": "hello sister",
+   "category": "two_words",
+   "path": "3/two_words/hello_sister_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 19,
+   "id": "R53",
+   "text": "search internet find new music",
+   "category": "five_words",
+   "path": "3/five_words/search_internet_find_new_music_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 20,
+   "id": "R33",
+   "text": "room hot inside",
+   "category": "three_words",
+   "path": "3/three_words/room_hot_inside_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 21,
+   "id": "R58",
+   "text": "sister call last week again",
+   "category": "five_words",
+   "path": "3/five_words/sister_call_last_week_again_03.wav",
+   "split": "test"
+  },
+  {
+   "session": 3,
+   "position": 22,
+   "id": "R46",
+   "text": "front door left side",
+   "category": "four_words",
+   "path": "3/four_words/front_door_left_side_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 23,
+   "id": "R20",
+   "text": "write name first",
+   "category": "three_words",
+   "path": "3/three_words/write_name_first_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 24,
+   "id": "R39",
+   "text": "phone battery low charge",
+   "category": "four_words",
+   "path": "3/four_words/phone_battery_low_charge_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 25,
+   "id": "R52",
+   "text": "walk outside with mother today",
+   "category": "five_words",
+   "path": "3/five_words/walk_outside_with_mother_today_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 26,
+   "id": "R25",
+   "text": "big screen please",
+   "category": "three_words",
+   "path": "3/three_words/big_screen_please_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 27,
+   "id": "R13",
+   "text": "fine thanks",
+   "category": "two_words",
+   "path": "3/two_words/fine_thanks_03.wav",
+   "split": "test"
+  },
+  {
+   "session": 3,
+   "position": 28,
+   "id": "R40",
+   "text": "tired and sad today",
+   "category": "four_words",
+   "path": "3/four_words/tired_and_sad_today_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 29,
+   "id": "R16",
+   "text": "close kitchen light",
+   "category": "three_words",
+   "path": "3/three_words/close_kitchen_light_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 30,
+   "id": "R50",
+   "text": "give father more water",
+   "category": "four_words",
+   "path": "3/four_words/give_father_more_water_03.wav",
+   "split": "dev"
+  },
+  {
+   "session": 3,
+   "position": 31,
+   "id": "R54",
+   "text": "why computer slow this morning",
+   "category": "five_words",
+   "path": "3/five_words/why_computer_slow_this_morning_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 32,
+   "id": "R21",
+   "text": "open window please",
+   "category": "three_words",
+   "path": "3/three_words/open_window_please_03.wav",
+   "split": "test"
+  },
+  {
+   "session": 3,
+   "position": 33,
+   "id": "R43",
+   "text": "how far from here",
+   "category": "four_words",
+   "path": "3/four_words/how_far_from_here_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 34,
+   "id": "R29",
+   "text": "which one yours",
+   "category": "three_words",
+   "path": "3/three_words/which_one_yours_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 35,
+   "id": "R23",
+   "text": "send email today",
+   "category": "three_words",
+   "path": "3/three_words/send_email_today_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 36,
+   "id": "R48",
+   "text": "please stop music now",
+   "category": "four_words",
+   "path": "3/four_words/please_stop_music_now_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 37,
+   "id": "R44",
+   "text": "eight hour sleep yesterday",
+   "category": "four_words",
+   "path": "3/four_words/eight_hour_sleep_yesterday_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 38,
+   "id": "R02",
+   "text": "no thanks",
+   "category": "two_words",
+   "path": "3/two_words/no_thanks_03.wav",
+   "split": "dev"
+  },
+  {
+   "session": 3,
+   "position": 39,
+   "id": "R06",
+   "text": "sorry brother",
+   "category": "two_words",
+   "path": "3/two_words/sorry_brother_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 40,
+   "id": "R11",
+   "text": "loud music",
+   "category": "two_words",
+   "path": "3/two_words/loud_music_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 41,
+   "id": "R42",
+   "text": "when mother come home",
+   "category": "four_words",
+   "path": "3/four_words/when_mother_come_home_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 42,
+   "id": "R10",
+   "text": "yes sure",
+   "category": "two_words",
+   "path": "3/two_words/yes_sure_03.wav",
+   "split": "dev"
+  },
+  {
+   "session": 3,
+   "position": 43,
+   "id": "R55",
+   "text": "print three file and save",
+   "category": "five_words",
+   "path": "3/five_words/print_three_file_and_save_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 44,
+   "id": "R19",
+   "text": "watch video later",
+   "category": "three_words",
+   "path": "3/three_words/watch_video_later_03.wav",
+   "split": "test"
+  },
+  {
+   "session": 3,
+   "position": 45,
+   "id": "R57",
+   "text": "hungry but eat food later",
+   "category": "five_words",
+   "path": "3/five_words/hungry_but_eat_food_later_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 46,
+   "id": "R08",
+   "text": "push button",
+   "category": "two_words",
+   "path": "3/two_words/push_button_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 47,
+   "id": "R18",
+   "text": "what time tomorrow",
+   "category": "three_words",
+   "path": "3/three_words/what_time_tomorrow_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 48,
+   "id": "R41",
+   "text": "play music low volume",
+   "category": "four_words",
+   "path": "3/four_words/play_music_low_volume_03.wav",
+   "split": "test"
+  },
+  {
+   "session": 3,
+   "position": 49,
+   "id": "R17",
+   "text": "where mother today",
+   "category": "three_words",
+   "path": "3/three_words/where_mother_today_03.wav",
+   "split": "dev"
+  },
+  {
+   "session": 3,
+   "position": 50,
+   "id": "R38",
+   "text": "put phone near bed",
+   "category": "four_words",
+   "path": "3/four_words/put_phone_near_bed_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 51,
+   "id": "R34",
+   "text": "drink cold water",
+   "category": "three_words",
+   "path": "3/three_words/drink_cold_water_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 52,
+   "id": "R51",
+   "text": "call doctor now pain bad",
+   "category": "five_words",
+   "path": "3/five_words/call_doctor_now_pain_bad_03.wav",
+   "split": "dev"
+  },
+  {
+   "session": 3,
+   "position": 53,
+   "id": "R47",
+   "text": "find power button there",
+   "category": "four_words",
+   "path": "3/four_words/find_power_button_there_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 54,
+   "id": "R03",
+   "text": "sit chair",
+   "category": "two_words",
+   "path": "3/two_words/sit_chair_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 55,
+   "id": "R27",
+   "text": "wait twenty minute",
+   "category": "three_words",
+   "path": "3/three_words/wait_twenty_minute_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 56,
+   "id": "R56",
+   "text": "start video turn volume up",
+   "category": "five_words",
+   "path": "3/five_words/start_video_turn_volume_up_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 57,
+   "id": "R22",
+   "text": "read message again",
+   "category": "three_words",
+   "path": "3/three_words/read_message_again_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 58,
+   "id": "R36",
+   "text": "bring medicine and water",
+   "category": "four_words",
+   "path": "3/four_words/bring_medicine_and_water_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 59,
+   "id": "R15",
+   "text": "goodbye friend",
+   "category": "two_words",
+   "path": "3/two_words/goodbye_friend_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 3,
+   "position": 60,
+   "id": "R35",
+   "text": "battery full soon",
+   "category": "three_words",
+   "path": "3/three_words/battery_full_soon_03.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 1,
+   "id": "R34",
+   "text": "drink cold water",
+   "category": "three_words",
+   "path": "4/three_words/drink_cold_water_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 2,
+   "id": "R08",
+   "text": "push button",
+   "category": "two_words",
+   "path": "4/two_words/push_button_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 3,
+   "id": "R23",
+   "text": "send email today",
+   "category": "three_words",
+   "path": "4/three_words/send_email_today_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 4,
+   "id": "R27",
+   "text": "wait twenty minute",
+   "category": "three_words",
+   "path": "4/three_words/wait_twenty_minute_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 5,
+   "id": "R10",
+   "text": "yes sure",
+   "category": "two_words",
+   "path": "4/two_words/yes_sure_04.wav",
+   "split": "dev"
+  },
+  {
+   "session": 4,
+   "position": 6,
+   "id": "R26",
+   "text": "take medicine early",
+   "category": "three_words",
+   "path": "4/three_words/take_medicine_early_04.wav",
+   "split": "dev"
+  },
+  {
+   "session": 4,
+   "position": 7,
+   "id": "R29",
+   "text": "which one yours",
+   "category": "three_words",
+   "path": "4/three_words/which_one_yours_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 8,
+   "id": "R17",
+   "text": "where mother today",
+   "category": "three_words",
+   "path": "4/three_words/where_mother_today_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 9,
+   "id": "R35",
+   "text": "battery full soon",
+   "category": "three_words",
+   "path": "4/three_words/battery_full_soon_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 10,
+   "id": "R19",
+   "text": "watch video later",
+   "category": "three_words",
+   "path": "4/three_words/watch_video_later_04.wav",
+   "split": "dev"
+  },
+  {
+   "session": 4,
+   "position": 11,
+   "id": "R55",
+   "text": "print three file and save",
+   "category": "five_words",
+   "path": "4/five_words/print_three_file_and_save_04.wav",
+   "split": "dev"
+  },
+  {
+   "session": 4,
+   "position": 12,
+   "id": "R44",
+   "text": "eight hour sleep yesterday",
+   "category": "four_words",
+   "path": "4/four_words/eight_hour_sleep_yesterday_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 13,
+   "id": "R32",
+   "text": "bathroom floor dirty",
+   "category": "three_words",
+   "path": "4/three_words/bathroom_floor_dirty_04.wav",
+   "split": "test"
+  },
+  {
+   "session": 4,
+   "position": 14,
+   "id": "R01",
+   "text": "thirsty now",
+   "category": "two_words",
+   "path": "4/two_words/thirsty_now_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 15,
+   "id": "R43",
+   "text": "how far from here",
+   "category": "four_words",
+   "path": "4/four_words/how_far_from_here_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 16,
+   "id": "R09",
+   "text": "move back",
+   "category": "two_words",
+   "path": "4/two_words/move_back_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 17,
+   "id": "R04",
+   "text": "good night",
+   "category": "two_words",
+   "path": "4/two_words/good_night_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 18,
+   "id": "R60",
+   "text": "volume high turn down please",
+   "category": "five_words",
+   "path": "4/five_words/volume_high_turn_down_please_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 19,
+   "id": "R28",
+   "text": "who call yesterday",
+   "category": "three_words",
+   "path": "4/three_words/who_call_yesterday_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 20,
+   "id": "R22",
+   "text": "read message again",
+   "category": "three_words",
+   "path": "4/three_words/read_message_again_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 21,
+   "id": "R13",
+   "text": "fine thanks",
+   "category": "two_words",
+   "path": "4/two_words/fine_thanks_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 22,
+   "id": "R36",
+   "text": "bring medicine and water",
+   "category": "four_words",
+   "path": "4/four_words/bring_medicine_and_water_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 23,
+   "id": "R39",
+   "text": "phone battery low charge",
+   "category": "four_words",
+   "path": "4/four_words/phone_battery_low_charge_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 24,
+   "id": "R57",
+   "text": "hungry but eat food later",
+   "category": "five_words",
+   "path": "4/five_words/hungry_but_eat_food_later_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 25,
+   "id": "R42",
+   "text": "when mother come home",
+   "category": "four_words",
+   "path": "4/four_words/when_mother_come_home_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 26,
+   "id": "R54",
+   "text": "why computer slow this morning",
+   "category": "five_words",
+   "path": "4/five_words/why_computer_slow_this_morning_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 27,
+   "id": "R30",
+   "text": "that one mine",
+   "category": "three_words",
+   "path": "4/three_words/that_one_mine_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 28,
+   "id": "R21",
+   "text": "open window please",
+   "category": "three_words",
+   "path": "4/three_words/open_window_please_04.wav",
+   "split": "test"
+  },
+  {
+   "session": 4,
+   "position": 29,
+   "id": "R40",
+   "text": "tired and sad today",
+   "category": "four_words",
+   "path": "4/four_words/tired_and_sad_today_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 30,
+   "id": "R52",
+   "text": "walk outside with mother today",
+   "category": "five_words",
+   "path": "4/five_words/walk_outside_with_mother_today_04.wav",
+   "split": "test"
+  },
+  {
+   "session": 4,
+   "position": 31,
+   "id": "R02",
+   "text": "no thanks",
+   "category": "two_words",
+   "path": "4/two_words/no_thanks_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 32,
+   "id": "R46",
+   "text": "front door left side",
+   "category": "four_words",
+   "path": "4/four_words/front_door_left_side_04.wav",
+   "split": "dev"
+  },
+  {
+   "session": 4,
+   "position": 33,
+   "id": "R51",
+   "text": "call doctor now pain bad",
+   "category": "five_words",
+   "path": "4/five_words/call_doctor_now_pain_bad_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 34,
+   "id": "R24",
+   "text": "pull table corner",
+   "category": "three_words",
+   "path": "4/three_words/pull_table_corner_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 35,
+   "id": "R56",
+   "text": "start video turn volume up",
+   "category": "five_words",
+   "path": "4/five_words/start_video_turn_volume_up_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 36,
+   "id": "R12",
+   "text": "love family",
+   "category": "two_words",
+   "path": "4/two_words/love_family_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 37,
+   "id": "R50",
+   "text": "give father more water",
+   "category": "four_words",
+   "path": "4/four_words/give_father_more_water_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 38,
+   "id": "R45",
+   "text": "okay wait one minute",
+   "category": "four_words",
+   "path": "4/four_words/okay_wait_one_minute_04.wav",
+   "split": "dev"
+  },
+  {
+   "session": 4,
+   "position": 39,
+   "id": "R48",
+   "text": "please stop music now",
+   "category": "four_words",
+   "path": "4/four_words/please_stop_music_now_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 40,
+   "id": "R06",
+   "text": "sorry brother",
+   "category": "two_words",
+   "path": "4/two_words/sorry_brother_04.wav",
+   "split": "dev"
+  },
+  {
+   "session": 4,
+   "position": 41,
+   "id": "R58",
+   "text": "sister call last week again",
+   "category": "five_words",
+   "path": "4/five_words/sister_call_last_week_again_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 42,
+   "id": "R18",
+   "text": "what time tomorrow",
+   "category": "three_words",
+   "path": "4/three_words/what_time_tomorrow_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 43,
+   "id": "R53",
+   "text": "search internet find new music",
+   "category": "five_words",
+   "path": "4/five_words/search_internet_find_new_music_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 44,
+   "id": "R38",
+   "text": "put phone near bed",
+   "category": "four_words",
+   "path": "4/four_words/put_phone_near_bed_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 45,
+   "id": "R37",
+   "text": "tell doctor about pain",
+   "category": "four_words",
+   "path": "4/four_words/tell_doctor_about_pain_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 46,
+   "id": "R07",
+   "text": "stand up",
+   "category": "two_words",
+   "path": "4/two_words/stand_up_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 47,
+   "id": "R11",
+   "text": "loud music",
+   "category": "two_words",
+   "path": "4/two_words/loud_music_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 48,
+   "id": "R41",
+   "text": "play music low volume",
+   "category": "four_words",
+   "path": "4/four_words/play_music_low_volume_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 49,
+   "id": "R15",
+   "text": "goodbye friend",
+   "category": "two_words",
+   "path": "4/two_words/goodbye_friend_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 50,
+   "id": "R31",
+   "text": "delete old message",
+   "category": "three_words",
+   "path": "4/three_words/delete_old_message_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 51,
+   "id": "R59",
+   "text": "clean keyboard and mouse please",
+   "category": "five_words",
+   "path": "4/five_words/clean_keyboard_and_mouse_please_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 52,
+   "id": "R14",
+   "text": "welcome home",
+   "category": "two_words",
+   "path": "4/two_words/welcome_home_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 53,
+   "id": "R03",
+   "text": "sit chair",
+   "category": "two_words",
+   "path": "4/two_words/sit_chair_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 54,
+   "id": "R33",
+   "text": "room hot inside",
+   "category": "three_words",
+   "path": "4/three_words/room_hot_inside_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 55,
+   "id": "R05",
+   "text": "hello sister",
+   "category": "two_words",
+   "path": "4/two_words/hello_sister_04.wav",
+   "split": "test"
+  },
+  {
+   "session": 4,
+   "position": 56,
+   "id": "R25",
+   "text": "big screen please",
+   "category": "three_words",
+   "path": "4/three_words/big_screen_please_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 57,
+   "id": "R47",
+   "text": "find power button there",
+   "category": "four_words",
+   "path": "4/four_words/find_power_button_there_04.wav",
+   "split": "test"
+  },
+  {
+   "session": 4,
+   "position": 58,
+   "id": "R49",
+   "text": "thanks nurse great help",
+   "category": "four_words",
+   "path": "4/four_words/thanks_nurse_great_help_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 59,
+   "id": "R16",
+   "text": "close kitchen light",
+   "category": "three_words",
+   "path": "4/three_words/close_kitchen_light_04.wav",
+   "split": "train"
+  },
+  {
+   "session": 4,
+   "position": 60,
+   "id": "R20",
+   "text": "write name first",
+   "category": "three_words",
+   "path": "4/three_words/write_name_first_04.wav",
+   "split": "train"
+  }
+ ]
+}

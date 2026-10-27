@@ -31,7 +31,7 @@ SENTENCES = {
     2: [
         "thirsty now", "no thanks", "sit chair", "good night", "hello sister",
         "sorry brother", "stand up", "push button", "move back", "yes sure",
-        "stop music", "love family", "fine thanks", "welcome home", "goodbye friend",
+        "loud music", "love family", "fine thanks", "welcome home", "goodbye friend",
     ],
     3: [
         "close kitchen light", "where mother today", "what time tomorrow", "watch video later", "write name first",
@@ -43,7 +43,7 @@ SENTENCES = {
         "bring medicine and water", "tell doctor about pain", "put phone near bed", "phone battery low charge",
         "tired and sad today", "play music low volume", "when mother come home", "how far from here",
         "eight hour sleep yesterday", "okay wait one minute", "front door left side", "find power button there",
-        "listen music with friend", "thanks nurse great help", "give father more water",
+        "please stop music now", "thanks nurse great help", "give father more water",
     ],
     5: [
         "call doctor now pain bad", "walk outside with mother today", "search internet find new music",

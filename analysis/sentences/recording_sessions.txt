@@ -1,0 +1,254 @@
+Phase 16 recording sessions. Say each sentence in this order; save it under the file name shown, in
+data/raw_sentences/<session>/<folder>/. Write the number of takes on the sheet (see RECORDING_PROTOCOL.md).
+
+Session 1
+
+ 1. R43  how far from here                1/four_words/how_far_from_here_01.wav                      takes: __
+ 2. R06  sorry brother                    1/two_words/sorry_brother_01.wav                           takes: __
+ 3. R31  delete old message               1/three_words/delete_old_message_01.wav                    takes: __
+ 4. R25  big screen please                1/three_words/big_screen_please_01.wav                     takes: __
+ 5. R48  please stop music now            1/four_words/please_stop_music_now_01.wav                  takes: __
+ 6. R09  move back                        1/two_words/move_back_01.wav                               takes: __
+ 7. R21  open window please               1/three_words/open_window_please_01.wav                    takes: __
+ 8. R11  loud music                       1/two_words/loud_music_01.wav                              takes: __
+ 9. R08  push button                      1/two_words/push_button_01.wav                             takes: __
+10. R04  good night                       1/two_words/good_night_01.wav                              takes: __
+11. R24  pull table corner                1/three_words/pull_table_corner_01.wav                     takes: __
+12. R50  give father more water           1/four_words/give_father_more_water_01.wav                 takes: __
+13. R34  drink cold water                 1/three_words/drink_cold_water_01.wav                      takes: __
+14. R19  watch video later                1/three_words/watch_video_later_01.wav                     takes: __
+15. R13  fine thanks                      1/two_words/fine_thanks_01.wav                             takes: __
+16. R57  hungry but eat food later        1/five_words/hungry_but_eat_food_later_01.wav              takes: __
+17. R29  which one yours                  1/three_words/which_one_yours_01.wav                       takes: __
+18. R05  hello sister                     1/two_words/hello_sister_01.wav                            takes: __
+19. R12  love family                      1/two_words/love_family_01.wav                             takes: __
+20. R18  what time tomorrow               1/three_words/what_time_tomorrow_01.wav                    takes: __
+21. R26  take medicine early              1/three_words/take_medicine_early_01.wav                   takes: __
+22. R16  close kitchen light              1/three_words/close_kitchen_light_01.wav                   takes: __
+23. R28  who call yesterday               1/three_words/who_call_yesterday_01.wav                    takes: __
+24. R59  clean keyboard and mouse please  1/five_words/clean_keyboard_and_mouse_please_01.wav        takes: __
+25. R22  read message again               1/three_words/read_message_again_01.wav                    takes: __
+26. R02  no thanks                        1/two_words/no_thanks_01.wav                               takes: __
+27. R07  stand up                         1/two_words/stand_up_01.wav                                takes: __
+28. R49  thanks nurse great help          1/four_words/thanks_nurse_great_help_01.wav                takes: __
+29. R20  write name first                 1/three_words/write_name_first_01.wav                      takes: __
+30. R60  volume high turn down please     1/five_words/volume_high_turn_down_please_01.wav           takes: __
+31. R53  search internet find new music   1/five_words/search_internet_find_new_music_01.wav         takes: __
+32. R33  room hot inside                  1/three_words/room_hot_inside_01.wav                       takes: __
+33. R37  tell doctor about pain           1/four_words/tell_doctor_about_pain_01.wav                 takes: __
+34. R23  send email today                 1/three_words/send_email_today_01.wav                      takes: __
+35. R27  wait twenty minute               1/three_words/wait_twenty_minute_01.wav                    takes: __
+36. R58  sister call last week again      1/five_words/sister_call_last_week_again_01.wav            takes: __
+37. R42  when mother come home            1/four_words/when_mother_come_home_01.wav                  takes: __
+38. R46  front door left side             1/four_words/front_door_left_side_01.wav                   takes: __
+39. R41  play music low volume            1/four_words/play_music_low_volume_01.wav                  takes: __
+40. R51  call doctor now pain bad         1/five_words/call_doctor_now_pain_bad_01.wav               takes: __
+41. R54  why computer slow this morning   1/five_words/why_computer_slow_this_morning_01.wav         takes: __
+42. R52  walk outside with mother today   1/five_words/walk_outside_with_mother_today_01.wav         takes: __
+43. R39  phone battery low charge         1/four_words/phone_battery_low_charge_01.wav               takes: __
+44. R15  goodbye friend                   1/two_words/goodbye_friend_01.wav                          takes: __
+45. R30  that one mine                    1/three_words/that_one_mine_01.wav                         takes: __
+46. R01  thirsty now                      1/two_words/thirsty_now_01.wav                             takes: __
+47. R17  where mother today               1/three_words/where_mother_today_01.wav                    takes: __
+48. R10  yes sure                         1/two_words/yes_sure_01.wav                                takes: __
+49. R35  battery full soon                1/three_words/battery_full_soon_01.wav                     takes: __
+50. R32  bathroom floor dirty             1/three_words/bathroom_floor_dirty_01.wav                  takes: __
+51. R55  print three file and save        1/five_words/print_three_file_and_save_01.wav              takes: __
+52. R14  welcome home                     1/two_words/welcome_home_01.wav                            takes: __
+53. R44  eight hour sleep yesterday       1/four_words/eight_hour_sleep_yesterday_01.wav             takes: __
+54. R56  start video turn volume up       1/five_words/start_video_turn_volume_up_01.wav             takes: __
+55. R03  sit chair                        1/two_words/sit_chair_01.wav                               takes: __
+56. R38  put phone near bed               1/four_words/put_phone_near_bed_01.wav                     takes: __
+57. R47  find power button there          1/four_words/find_power_button_there_01.wav                takes: __
+58. R45  okay wait one minute             1/four_words/okay_wait_one_minute_01.wav                   takes: __
+59. R36  bring medicine and water         1/four_words/bring_medicine_and_water_01.wav               takes: __
+60. R40  tired and sad today              1/four_words/tired_and_sad_today_01.wav                    takes: __
+
+Session 2
+
+ 1. R05  hello sister                     2/two_words/hello_sister_02.wav                            takes: __
+ 2. R02  no thanks                        2/two_words/no_thanks_02.wav                               takes: __
+ 3. R32  bathroom floor dirty             2/three_words/bathroom_floor_dirty_02.wav                  takes: __
+ 4. R22  read message again               2/three_words/read_message_again_02.wav                    takes: __
+ 5. R59  clean keyboard and mouse please  2/five_words/clean_keyboard_and_mouse_please_02.wav        takes: __
+ 6. R01  thirsty now                      2/two_words/thirsty_now_02.wav                             takes: __
+ 7. R20  write name first                 2/three_words/write_name_first_02.wav                      takes: __
+ 8. R53  search internet find new music   2/five_words/search_internet_find_new_music_02.wav         takes: __
+ 9. R11  loud music                       2/two_words/loud_music_02.wav                              takes: __
+10. R08  push button                      2/two_words/push_button_02.wav                             takes: __
+11. R25  big screen please                2/three_words/big_screen_please_02.wav                     takes: __
+12. R54  why computer slow this morning   2/five_words/why_computer_slow_this_morning_02.wav         takes: __
+13. R39  phone battery low charge         2/four_words/phone_battery_low_charge_02.wav               takes: __
+14. R50  give father more water           2/four_words/give_father_more_water_02.wav                 takes: __
+15. R03  sit chair                        2/two_words/sit_chair_02.wav                               takes: __
+16. R14  welcome home                     2/two_words/welcome_home_02.wav                            takes: __
+17. R40  tired and sad today              2/four_words/tired_and_sad_today_02.wav                    takes: __
+18. R60  volume high turn down please     2/five_words/volume_high_turn_down_please_02.wav           takes: __
+19. R27  wait twenty minute               2/three_words/wait_twenty_minute_02.wav                    takes: __
+20. R56  start video turn volume up       2/five_words/start_video_turn_volume_up_02.wav             takes: __
+21. R43  how far from here                2/four_words/how_far_from_here_02.wav                      takes: __
+22. R34  drink cold water                 2/three_words/drink_cold_water_02.wav                      takes: __
+23. R37  tell doctor about pain           2/four_words/tell_doctor_about_pain_02.wav                 takes: __
+24. R04  good night                       2/two_words/good_night_02.wav                              takes: __
+25. R26  take medicine early              2/three_words/take_medicine_early_02.wav                   takes: __
+26. R38  put phone near bed               2/four_words/put_phone_near_bed_02.wav                     takes: __
+27. R42  when mother come home            2/four_words/when_mother_come_home_02.wav                  takes: __
+28. R31  delete old message               2/three_words/delete_old_message_02.wav                    takes: __
+29. R13  fine thanks                      2/two_words/fine_thanks_02.wav                             takes: __
+30. R57  hungry but eat food later        2/five_words/hungry_but_eat_food_later_02.wav              takes: __
+31. R36  bring medicine and water         2/four_words/bring_medicine_and_water_02.wav               takes: __
+32. R46  front door left side             2/four_words/front_door_left_side_02.wav                   takes: __
+33. R21  open window please               2/three_words/open_window_please_02.wav                    takes: __
+34. R52  walk outside with mother today   2/five_words/walk_outside_with_mother_today_02.wav         takes: __
+35. R16  close kitchen light              2/three_words/close_kitchen_light_02.wav                   takes: __
+36. R07  stand up                         2/two_words/stand_up_02.wav                                takes: __
+37. R24  pull table corner                2/three_words/pull_table_corner_02.wav                     takes: __
+38. R51  call doctor now pain bad         2/five_words/call_doctor_now_pain_bad_02.wav               takes: __
+39. R09  move back                        2/two_words/move_back_02.wav                               takes: __
+40. R33  room hot inside                  2/three_words/room_hot_inside_02.wav                       takes: __
+41. R58  sister call last week again      2/five_words/sister_call_last_week_again_02.wav            takes: __
+42. R48  please stop music now            2/four_words/please_stop_music_now_02.wav                  takes: __
+43. R10  yes sure                         2/two_words/yes_sure_02.wav                                takes: __
+44. R17  where mother today               2/three_words/where_mother_today_02.wav                    takes: __
+45. R49  thanks nurse great help          2/four_words/thanks_nurse_great_help_02.wav                takes: __
+46. R18  what time tomorrow               2/three_words/what_time_tomorrow_02.wav                    takes: __
+47. R06  sorry brother                    2/two_words/sorry_brother_02.wav                           takes: __
+48. R28  who call yesterday               2/three_words/who_call_yesterday_02.wav                    takes: __
+49. R45  okay wait one minute             2/four_words/okay_wait_one_minute_02.wav                   takes: __
+50. R55  print three file and save        2/five_words/print_three_file_and_save_02.wav              takes: __
+51. R44  eight hour sleep yesterday       2/four_words/eight_hour_sleep_yesterday_02.wav             takes: __
+52. R47  find power button there          2/four_words/find_power_button_there_02.wav                takes: __
+53. R12  love family                      2/two_words/love_family_02.wav                             takes: __
+54. R19  watch video later                2/three_words/watch_video_later_02.wav                     takes: __
+55. R30  that one mine                    2/three_words/that_one_mine_02.wav                         takes: __
+56. R23  send email today                 2/three_words/send_email_today_02.wav                      takes: __
+57. R41  play music low volume            2/four_words/play_music_low_volume_02.wav                  takes: __
+58. R15  goodbye friend                   2/two_words/goodbye_friend_02.wav                          takes: __
+59. R29  which one yours                  2/three_words/which_one_yours_02.wav                       takes: __
+60. R35  battery full soon                2/three_words/battery_full_soon_02.wav                     takes: __
+
+Session 3
+
+ 1. R32  bathroom floor dirty             3/three_words/bathroom_floor_dirty_03.wav                  takes: __
+ 2. R09  move back                        3/two_words/move_back_03.wav                               takes: __
+ 3. R14  welcome home                     3/two_words/welcome_home_03.wav                            takes: __
+ 4. R07  stand up                         3/two_words/stand_up_03.wav                                takes: __
+ 5. R26  take medicine early              3/three_words/take_medicine_early_03.wav                   takes: __
+ 6. R49  thanks nurse great help          3/four_words/thanks_nurse_great_help_03.wav                takes: __
+ 7. R28  who call yesterday               3/three_words/who_call_yesterday_03.wav                    takes: __
+ 8. R60  volume high turn down please     3/five_words/volume_high_turn_down_please_03.wav           takes: __
+ 9. R04  good night                       3/two_words/good_night_03.wav                              takes: __
+10. R59  clean keyboard and mouse please  3/five_words/clean_keyboard_and_mouse_please_03.wav        takes: __
+11. R37  tell doctor about pain           3/four_words/tell_doctor_about_pain_03.wav                 takes: __
+12. R12  love family                      3/two_words/love_family_03.wav                             takes: __
+13. R31  delete old message               3/three_words/delete_old_message_03.wav                    takes: __
+14. R30  that one mine                    3/three_words/that_one_mine_03.wav                         takes: __
+15. R45  okay wait one minute             3/four_words/okay_wait_one_minute_03.wav                   takes: __
+16. R01  thirsty now                      3/two_words/thirsty_now_03.wav                             takes: __
+17. R24  pull table corner                3/three_words/pull_table_corner_03.wav                     takes: __
+18. R05  hello sister                     3/two_words/hello_sister_03.wav                            takes: __
+19. R53  search internet find new music   3/five_words/search_internet_find_new_music_03.wav         takes: __
+20. R33  room hot inside                  3/three_words/room_hot_inside_03.wav                       takes: __
+21. R58  sister call last week again      3/five_words/sister_call_last_week_again_03.wav            takes: __
+22. R46  front door left side             3/four_words/front_door_left_side_03.wav                   takes: __
+23. R20  write name first                 3/three_words/write_name_first_03.wav                      takes: __
+24. R39  phone battery low charge         3/four_words/phone_battery_low_charge_03.wav               takes: __
+25. R52  walk outside with mother today   3/five_words/walk_outside_with_mother_today_03.wav         takes: __
+26. R25  big screen please                3/three_words/big_screen_please_03.wav                     takes: __
+27. R13  fine thanks                      3/two_words/fine_thanks_03.wav                             takes: __
+28. R40  tired and sad today              3/four_words/tired_and_sad_today_03.wav                    takes: __
+29. R16  close kitchen light              3/three_words/close_kitchen_light_03.wav                   takes: __
+30. R50  give father more water           3/four_words/give_father_more_water_03.wav                 takes: __
+31. R54  why computer slow this morning   3/five_words/why_computer_slow_this_morning_03.wav         takes: __
+32. R21  open window please               3/three_words/open_window_please_03.wav                    takes: __
+33. R43  how far from here                3/four_words/how_far_from_here_03.wav                      takes: __
+34. R29  which one yours                  3/three_words/which_one_yours_03.wav                       takes: __
+35. R23  send email today                 3/three_words/send_email_today_03.wav                      takes: __
+36. R48  please stop music now            3/four_words/please_stop_music_now_03.wav                  takes: __
+37. R44  eight hour sleep yesterday       3/four_words/eight_hour_sleep_yesterday_03.wav             takes: __
+38. R02  no thanks                        3/two_words/no_thanks_03.wav                               takes: __
+39. R06  sorry brother                    3/two_words/sorry_brother_03.wav                           takes: __
+40. R11  loud music                       3/two_words/loud_music_03.wav                              takes: __
+41. R42  when mother come home            3/four_words/when_mother_come_home_03.wav                  takes: __
+42. R10  yes sure                         3/two_words/yes_sure_03.wav                                takes: __
+43. R55  print three file and save        3/five_words/print_three_file_and_save_03.wav              takes: __
+44. R19  watch video later                3/three_words/watch_video_later_03.wav                     takes: __
+45. R57  hungry but eat food later        3/five_words/hungry_but_eat_food_later_03.wav              takes: __
+46. R08  push button                      3/two_words/push_button_03.wav                             takes: __
+47. R18  what time tomorrow               3/three_words/what_time_tomorrow_03.wav                    takes: __
+48. R41  play music low volume            3/four_words/play_music_low_volume_03.wav                  takes: __
+49. R17  where mother today               3/three_words/where_mother_today_03.wav                    takes: __
+50. R38  put phone near bed               3/four_words/put_phone_near_bed_03.wav                     takes: __
+51. R34  drink cold water                 3/three_words/drink_cold_water_03.wav                      takes: __
+52. R51  call doctor now pain bad         3/five_words/call_doctor_now_pain_bad_03.wav               takes: __
+53. R47  find power button there          3/four_words/find_power_button_there_03.wav                takes: __
+54. R03  sit chair                        3/two_words/sit_chair_03.wav                               takes: __
+55. R27  wait twenty minute               3/three_words/wait_twenty_minute_03.wav                    takes: __
+56. R56  start video turn volume up       3/five_words/start_video_turn_volume_up_03.wav             takes: __
+57. R22  read message again               3/three_words/read_message_again_03.wav                    takes: __
+58. R36  bring medicine and water         3/four_words/bring_medicine_and_water_03.wav               takes: __
+59. R15  goodbye friend                   3/two_words/goodbye_friend_03.wav                          takes: __
+60. R35  battery full soon                3/three_words/battery_full_soon_03.wav                     takes: __
+
+Session 4
+
+ 1. R34  drink cold water                 4/three_words/drink_cold_water_04.wav                      takes: __
+ 2. R08  push button                      4/two_words/push_button_04.wav                             takes: __
+ 3. R23  send email today                 4/three_words/send_email_today_04.wav                      takes: __
+ 4. R27  wait twenty minute               4/three_words/wait_twenty_minute_04.wav                    takes: __
+ 5. R10  yes sure                         4/two_words/yes_sure_04.wav                                takes: __
+ 6. R26  take medicine early              4/three_words/take_medicine_early_04.wav                   takes: __
+ 7. R29  which one yours                  4/three_words/which_one_yours_04.wav                       takes: __
+ 8. R17  where mother today               4/three_words/where_mother_today_04.wav                    takes: __
+ 9. R35  battery full soon                4/three_words/battery_full_soon_04.wav                     takes: __
+10. R19  watch video later                4/three_words/watch_video_later_04.wav                     takes: __
+11. R55  print three file and save        4/five_words/print_three_file_and_save_04.wav              takes: __
+12. R44  eight hour sleep yesterday       4/four_words/eight_hour_sleep_yesterday_04.wav             takes: __
+13. R32  bathroom floor dirty             4/three_words/bathroom_floor_dirty_04.wav                  takes: __
+14. R01  thirsty now                      4/two_words/thirsty_now_04.wav                             takes: __
+15. R43  how far from here                4/four_words/how_far_from_here_04.wav                      takes: __
+16. R09  move back                        4/two_words/move_back_04.wav                               takes: __
+17. R04  good night                       4/two_words/good_night_04.wav                              takes: __
+18. R60  volume high turn down please     4/five_words/volume_high_turn_down_please_04.wav           takes: __
+19. R28  who call yesterday               4/three_words/who_call_yesterday_04.wav                    takes: __
+20. R22  read message again               4/three_words/read_message_again_04.wav                    takes: __
+21. R13  fine thanks                      4/two_words/fine_thanks_04.wav                             takes: __
+22. R36  bring medicine and water         4/four_words/bring_medicine_and_water_04.wav               takes: __
+23. R39  phone battery low charge         4/four_words/phone_battery_low_charge_04.wav               takes: __
+24. R57  hungry but eat food later        4/five_words/hungry_but_eat_food_later_04.wav              takes: __
+25. R42  when mother come home            4/four_words/when_mother_come_home_04.wav                  takes: __
+26. R54  why computer slow this morning   4/five_words/why_computer_slow_this_morning_04.wav         takes: __
+27. R30  that one mine                    4/three_words/that_one_mine_04.wav                         takes: __
+28. R21  open window please               4/three_words/open_window_please_04.wav                    takes: __
+29. R40  tired and sad today              4/four_words/tired_and_sad_today_04.wav                    takes: __
+30. R52  walk outside with mother today   4/five_words/walk_outside_with_mother_today_04.wav         takes: __
+31. R02  no thanks                        4/two_words/no_thanks_04.wav                               takes: __
+32. R46  front door left side             4/four_words/front_door_left_side_04.wav                   takes: __
+33. R51  call doctor now pain bad         4/five_words/call_doctor_now_pain_bad_04.wav               takes: __
+34. R24  pull table corner                4/three_words/pull_table_corner_04.wav                     takes: __
+35. R56  start video turn volume up       4/five_words/start_video_turn_volume_up_04.wav             takes: __
+36. R12  love family                      4/two_words/love_family_04.wav                             takes: __
+37. R50  give father more water           4/four_words/give_father_more_water_04.wav                 takes: __
+38. R45  okay wait one minute             4/four_words/okay_wait_one_minute_04.wav                   takes: __
+39. R48  please stop music now            4/four_words/please_stop_music_now_04.wav                  takes: __
+40. R06  sorry brother                    4/two_words/sorry_brother_04.wav                           takes: __
+41. R58  sister call last week again      4/five_words/sister_call_last_week_again_04.wav            takes: __
+42. R18  what time tomorrow               4/three_words/what_time_tomorrow_04.wav                    takes: __
+43. R53  search internet find new music   4/five_words/search_internet_find_new_music_04.wav         takes: __
+44. R38  put phone near bed               4/four_words/put_phone_near_bed_04.wav                     takes: __
+45. R37  tell doctor about pain           4/four_words/tell_doctor_about_pain_04.wav                 takes: __
+46. R07  stand up                         4/two_words/stand_up_04.wav                                takes: __
+47. R11  loud music                       4/two_words/loud_music_04.wav                              takes: __
+48. R41  play music low volume            4/four_words/play_music_low_volume_04.wav                  takes: __
+49. R15  goodbye friend                   4/two_words/goodbye_friend_04.wav                          takes: __
+50. R31  delete old message               4/three_words/delete_old_message_04.wav                    takes: __
+51. R59  clean keyboard and mouse please  4/five_words/clean_keyboard_and_mouse_please_04.wav        takes: __
+52. R14  welcome home                     4/two_words/welcome_home_04.wav                            takes: __
+53. R03  sit chair                        4/two_words/sit_chair_04.wav                               takes: __
+54. R33  room hot inside                  4/three_words/room_hot_inside_04.wav                       takes: __
+55. R05  hello sister                     4/two_words/hello_sister_04.wav                            takes: __
+56. R25  big screen please                4/three_words/big_screen_please_04.wav                     takes: __
+57. R47  find power button there          4/four_words/find_power_button_there_04.wav                takes: __
+58. R49  thanks nurse great help          4/four_words/thanks_nurse_great_help_04.wav                takes: __
+59. R16  close kitchen light              4/three_words/close_kitchen_light_04.wav                   takes: __
+60. R20  write name first                 4/three_words/write_name_first_04.wav                      takes: __

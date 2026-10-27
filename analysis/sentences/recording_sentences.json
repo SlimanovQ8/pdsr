@@ -53,7 +53,7 @@
   },
   {
    "id": "R11",
-   "text": "stop music",
+   "text": "loud music",
    "words": 2
   },
   {
@@ -238,7 +238,7 @@
   },
   {
    "id": "R48",
-   "text": "listen music with friend",
+   "text": "please stop music now",
    "words": 4
   },
   {
@@ -321,7 +321,7 @@
   "hard",
   "hundred",
   "late",
-  "loud",
+  "listen",
   "month",
   "never",
   "nine",
