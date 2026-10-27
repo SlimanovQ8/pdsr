@@ -26,9 +26,10 @@ the first recording is written in the plan's decision log and reported.
 
 ## Order
 
-- Each session has its own fixed order in `recording_sessions.txt`: the 60 sentences shuffled with seed 20261027 plus
-  the session number. Long and short sentences are mixed, so no sentence is always said at the end of a sitting.
-  Follow the sheet.
+- Sessions 1 and 3 go through the list in order, R01 to R60; sessions 2 and 4 go backwards, R60 to R01 (Sulaiman,
+  27 October). The list runs from two-word to five-word sentences, so a single direction would always put the long
+  sentences at the end of a sitting; alternating the direction says every length both early and late across the
+  four sessions. The order is on the session sheets, `recording_sessions.txt`.
 
 ## How each sentence is said
 
@@ -48,13 +49,17 @@ the first recording is written in the plan's decision log and reported.
 
 ## File names and folders
 
-- `data/raw_sentences/<session>/<folder>/<words joined by underscores>_<session as two digits>.wav`, exactly as on
-  the session sheet; for example `data/raw_sentences/1/two_words/loud_music_01.wav`. The folder is the sentence
-  length: `two_words`, `three_words`, `four_words` or `five_words`.
-- This is the corpus convention, so the transcript is read from the file name (`stem_to_text` in
-  `pdsr/data/prepare.py`).
-- After each session, `python analysis/sentences/build_recording_plan.py --check data/raw_sentences` lists missing or
-  misnamed files.
+- While recording: one folder per session, named `1`, `2`, `3`, `4`, and each file named with the words joined by
+  underscores followed by the session as two digits, as on the session sheet; for example `1/thirsty_now01.wav`.
+- After each session, `python analysis/sentences/build_recording_plan.py --organize <folder holding 1 to 4>` copies
+  the files, unchanged, into the prepared layout and checks them. It accepts differences of case, spaces and an
+  underscore before the digits; it reports any missing file, unknown name (with the closest expected name), second
+  file for the same sentence, or file that is not WAV, and it never overwrites a different file. The recordings as
+  saved are kept as they are.
+- Prepared layout: `data/raw_sentences/<session>/<folder>/<words joined by underscores>_<session as two digits>.wav`,
+  for example `data/raw_sentences/1/two_words/thirsty_now_01.wav`, where the folder is the sentence length
+  (`two_words`, `three_words`, `four_words`, `five_words`). This is the corpus convention, so the transcript is read
+  from the file name (`stem_to_text` in `pdsr/data/prepare.py`), and it is the layout the split below is computed on.
 
 ## Preparation
 
