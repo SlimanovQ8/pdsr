@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording Sessions</title>
+<!-- Template: build_recording_plan.py fills PLAN and writes recording_sessions.html. Edit this file, not the output. -->
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1c1c1e; --muted: #6b6b70; --line: #e3e1dc; --chip: #f1efea;
+    --accent: #c2410c; --accent-soft: #fdeee4; --on-accent: #ffffff; --ok: #15803d; --ok-soft: #e7f5ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131314; --card: #1d1d1f; --ink: #f2f2f3; --muted: #a1a1a8; --line: #303033; --chip: #29292c;
+      --accent: #fb923c; --accent-soft: #3a2517; --on-accent: #1a1a1a; --ok: #4ade80; --ok-soft: #16301f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .top { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line);
+         background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); }
+  .titlebar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 20px; }
+  h1 { font-size: 1.5rem; margin: 0; }
+  .sub { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+  .progress { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .progress b { color: var(--ink); font-size: 1.25rem; }
+
+  .tabs { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .tab { min-height: 48px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line);
+         background: var(--card); display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+  .tab small { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+  .tab[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+                               background: var(--accent-soft); }
+  .bar { height: 4px; background: var(--line); border-radius: 4px; margin-top: 14px; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--ok); transition: width .25s ease-out; }
+  .tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0 12px;
+           flex-wrap: wrap; }
+  .tools .muted { color: var(--muted); font-size: .9rem; }
+  .ghost { min-height: 44px; padding: 6px 14px; border-radius: 10px; border: 1px solid var(--line);
+           background: var(--card); }
+  .ghost:hover { border-color: var(--muted); }
+
+  .list { list-style: none; margin: 16px 0 72px; padding: 0; display: grid; gap: 10px; }
+  .row { display: grid; grid-template-columns: 2.25rem 1fr auto auto; gap: 16px; align-items: center;
+         background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+         scroll-margin-top: 220px; transition: border-color .15s ease-out, box-shadow .15s ease-out; }
+  .row.next { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .pos { text-align: right; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row.done .pos { color: var(--ok); }
+  .row.done .text { color: var(--muted); }
+  .text { font-size: 1.35rem; font-weight: 600; }
+  .meta { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+  .badge { display: none; margin-left: 6px; color: var(--ok); font-weight: 600; }
+  .row.done .badge { display: inline; }
+
+  .file { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .name { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92rem; background: var(--chip);
+          padding: 8px 10px; border-radius: 8px; overflow-wrap: anywhere; }
+  .ext { color: var(--muted); }
+  .copy { min-height: 44px; min-width: 88px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--accent);
+          background: var(--accent); color: var(--on-accent); font-weight: 600;
+          transition: background .15s ease-out, border-color .15s ease-out; }
+  .copy.ok { background: var(--ok); border-color: var(--ok); }
+
+  .takes { display: flex; align-items: center; gap: 4px; }
+  .step { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+          font-size: 1.2rem; line-height: 1; }
+  .step:hover { border-color: var(--muted); }
+  .n { min-width: 2.6rem; text-align: center; display: flex; flex-direction: column; line-height: 1.1;
+       font-variant-numeric: tabular-nums; font-weight: 600; }
+  .n small { font-size: .65rem; color: var(--muted); font-weight: 400; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0;
+           background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: .92rem;
+           pointer-events: none; transition: opacity .2s ease-out, transform .2s ease-out; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 680px) {
+    .top { position: static; }
+    .titlebar { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .row { grid-template-columns: 1.5rem 1fr auto; grid-template-areas: "pos say takes" "file file file";
+           gap: 10px; padding: 12px; }
+    .pos { grid-area: pos; } .say { grid-area: say; } .file { grid-area: file; } .takes { grid-area: takes; }
+    .text { font-size: 1.15rem; }
+    .name { flex: 1; font-size: .84rem; }
+    .copy { min-width: 76px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="titlebar">
+      <div>
+        <h1>Recording sessions</h1>
+        <p class="sub">Say the sentence, then save it as WAV under the name shown, in the folder named after the
+          session. Use + to count the takes.</p>
+      </div>
+      <div class="progress"><b id="done">0</b> of <span id="total">60</span> recorded</div>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Session"></nav>
+    <div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <div class="tools">
+      <span class="muted" id="dir"></span>
+      <span>
+        <button class="ghost" id="jump">Go to next</button>
+        <button class="ghost" id="copyTakes">Copy takes list</button>
+      </span>
+    </div>
+  </div>
+</header>
+<main class="wrap"><ol class="list" id="list"></ol></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>const PLAN = /*DATA*/null;</script>
+<script>
+const STORE = "pdsr-recording-sessions-v1";
+const state = load();
+
+function load() {
+  const empty = { session: "1", takes: {} };
+  try { return Object.assign(empty, JSON.parse(localStorage.getItem(STORE)) || {}); } catch (e) { return empty; }
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* not kept */ } }
+const key = (s, id) => `${s}:${id}`;
+const takes = (s, id) => state.takes[key(s, id)] || 0;
+const recorded = s => PLAN[s].rows.filter(r => takes(s, r.id) > 0).length;
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+    ta.remove(); return ok;
+  }
+}
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1500);
+}
+
+function renderTabs() {
+  const nav = document.getElementById("tabs");
+  nav.innerHTML = "";
+  for (const s of Object.keys(PLAN)) {
+    const b = document.createElement("button");
+    b.className = "tab"; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(s === state.session));
+    b.innerHTML = `<span>Session ${s}</span><small>${recorded(s)} / ${PLAN[s].rows.length}</small>`;
+    b.onclick = () => { state.session = s; save(); render(); window.scrollTo({ top: 0 }); };
+    nav.appendChild(b);
+  }
+}
+
+function renderList() {
+  const s = state.session, list = document.getElementById("list");
+  list.innerHTML = "";
+  for (const r of PLAN[s].rows) {
+    const li = document.createElement("li");
+    li.className = "row"; li.dataset.id = r.id;
+    li.innerHTML = `
+      <span class="pos">${r.pos}</span>
+      <div class="say">
+        <div class="text">${r.text}</div>
+        <div class="meta">${r.id} · ${r.length} · folder ${s}<span class="badge">recorded</span></div>
+      </div>
+      <div class="file">
+        <code class="name">${r.name}<span class="ext">.wav</span></code>
+        <button class="copy" aria-label="Copy file name ${r.name}">Copy</button>
+      </div>
+      <div class="takes">
+        <button class="step" data-d="-1" aria-label="One take fewer for ${r.id}">&minus;</button>
+        <span class="n"><span class="v">0</span><small>takes</small></span>
+        <button class="step" data-d="1" aria-label="One more take for ${r.id}">+</button>
+      </div>`;
+    li.querySelector(".copy").onclick = async e => {
+      const btn = e.currentTarget;
+      if (await copyText(r.name)) {
+        btn.textContent = "Copied"; btn.classList.add("ok"); toast(`Copied ${r.name}`);
+        setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("ok"); }, 1400);
+      } else { toast("Copy failed: select the name and press Ctrl+C"); }
+    };
+    for (const b of li.querySelectorAll(".step")) {
+      b.onclick = () => {
+        const k = key(s, r.id), v = Math.max(0, takes(s, r.id) + Number(b.dataset.d));
+        if (v) state.takes[k] = v; else delete state.takes[k];
+        save(); refresh();
+      };
+    }
+    list.appendChild(li);
+  }
+}
+
+function refresh() {
+  const s = state.session, rows = PLAN[s].rows;
+  let next = null;
+  for (const r of rows) {
+    const li = document.querySelector(`.row[data-id="${r.id}"]`), v = takes(s, r.id);
+    li.querySelector(".v").textContent = v;
+    li.classList.toggle("done", v > 0);
+    li.classList.remove("next");
+    if (!next && v === 0) next = li;
+  }
+  if (next) next.classList.add("next");
+  const done = recorded(s);
+  document.getElementById("done").textContent = done;
+  document.getElementById("total").textContent = rows.length;
+  document.getElementById("fill").style.width = `${(100 * done) / rows.length}%`;
+  document.getElementById("dir").textContent = `Session ${s}: ${PLAN[s].direction}, saved in folder ${s}`;
+  renderTabs();
+}
+
+function render() { renderList(); refresh(); }
+
+document.getElementById("jump").onclick = () => {
+  const next = document.querySelector(".row.next");
+  if (next) next.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  else toast("Every sentence in this session has a take");
+};
+document.getElementById("copyTakes").onclick = async () => {
+  const s = state.session, rows = PLAN[s].rows;
+  const lines = [`Session ${s} takes (${recorded(s)} of ${rows.length} recorded)`];
+  for (const r of rows) if (takes(s, r.id)) lines.push(`${r.id} ${r.text}: ${takes(s, r.id)}`);
+  const missing = rows.filter(r => !takes(s, r.id)).map(r => r.id);
+  if (missing.length) lines.push(`Not recorded yet: ${missing.join(", ")}`);
+  toast(await copyText(lines.join("\n")) ? "Takes list copied" : "Copy failed");
+};
+
+if (!PLAN[state.session]) state.session = Object.keys(PLAN)[0];
+render();
+</script>
+</body>
+</html>

@@ -20,7 +20,8 @@ the first recording is written in the plan's decision log and reported.
 ## Equipment and room (as in the word corpus)
 
 - Bluetooth AirPods as the microphone, in a quiet room.
-- The sentence is read from the laptop screen (`recording_sessions.txt`).
+- The sentence is read from the laptop screen: `recording_sessions.html` in a browser (a copy button for each file
+  name and a takes counter; same content as `recording_sessions.txt`).
 - Files are saved as WAV, at whatever rate and channel count the recording program uses (44.1 or 16 kHz, mono or
   stereo); preparation converts them.
 
@@ -44,8 +45,9 @@ the first recording is written in the plan's decision log and reported.
   contains a disfluency much longer than is usual in the speaker's speech (as for the words), or when a word is
   skipped, added, swapped or misread (new for sentences).
 - The take kept is the one closest to the speaker's usual way of saying the sentence.
-- New compared with the words: the number of takes is written on the session sheet (`takes: __`), so the report can
-  say how many attempts were needed. Rejected takes do not have to be kept.
+- New compared with the words: the number of takes is written on the session sheet (`takes: __`) or counted with
+  the + button of the page, whose "Copy takes list" gives the list for the session, so the report can say how many
+  attempts were needed. Rejected takes do not have to be kept.
 
 ## File names and folders
 

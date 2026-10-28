@@ -13,6 +13,8 @@ data/raw_sentences/<s>/<length folder>/<words>_<ss>.wav, which pdsr/data/prepare
 Outputs:
   analysis/sentences/recording_plan.json   (sessions, file names, split, fingerprint)
   analysis/sentences/recording_sessions.txt (the four session sheets, to read from while recording)
+  analysis/sentences/recording_sessions.html (the same sheets in a browser: a copy button for each file name and a
+      takes counter; built from recording_sessions_template.html)
 
 Usage:
   python analysis/sentences/build_recording_plan.py                     # write the plan
@@ -40,6 +42,8 @@ HERE = Path(__file__).resolve().parent
 SENTENCES = HERE / "recording_sentences.json"
 PLAN = HERE / "recording_plan.json"
 SHEETS = HERE / "recording_sessions.txt"
+PAGE = HERE / "recording_sessions.html"
+TEMPLATE = HERE / "recording_sessions_template.html"
 RAW = ROOT / "data" / "raw_sentences"
 SESSIONS = (1, 2, 3, 4)
 CATEGORY = {2: "two_words", 3: "three_words", 4: "four_words", 5: "five_words"}
@@ -105,6 +109,20 @@ def write(plan: dict) -> None:
             lines.append(f"{r['position']:2d}. {r['id']}  {r['text']:<32} {r['recorded_as']:<40} takes: __")
         lines.append("")
     SHEETS.write_text("\n".join(lines), encoding="utf-8")
+    write_page(plan)
+
+
+def write_page(plan: dict) -> None:
+    """The session sheets as a page; the copy button copies the name without .wav, as typed when saving."""
+    sessions = {}
+    for r in plan["recordings"]:
+        s = sessions.setdefault(r["session"], {"direction": "R01 to R60" if r["session"] % 2 else "R60 to R01",
+                                               "rows": []})
+        s["rows"].append({"pos": r["position"], "id": r["id"], "text": r["text"],
+                          "length": r["category"].replace("_", " "), "name": Path(r["recorded_as"]).stem})
+    page = TEMPLATE.read_text(encoding="utf-8")
+    assert page.count("/*DATA*/null") == 1
+    PAGE.write_text(page.replace("/*DATA*/null", json.dumps(sessions)), encoding="utf-8")
 
 
 def check(raw: Path) -> int:

@@ -14,8 +14,8 @@ from Sulaiman).
 | Order | Phase | What | Status | Owner | Next step |
 |---|---|---|---|---|---|
 | 1 | 12 | Close gap B ("the remaining tests"): seeds 2024 and 42 through Chapters 5, 7 and 8; the gate on the unadapted model | **In progress** | this session | 12a done (P16, 26 October; Word report `reports/followup/seed_gap_test{,_ar}.docx`); left: the report edits (Phase 17) and 12b |
-| 2 | 16 + 16b | Sentences, option A (60 sentences, 4 sessions, as for the words), with Contributions 1 and 2 applied to the sentences | **Next** | Sulaiman, then this session | list approved (27 October), protocol and split committed; Sulaiman records the four sessions from `analysis/sentences/recording_sessions.txt`, following `RECORDING_PROTOCOL.md` |
-| 3 | 14 | Data augmentation: LoRA trained with the existing augmentation pipeline | **In progress** | this session | seed 1337 done (P17, 27 October 02:46: test WER 20.6%, dev 10.0); seeds 2024 and 42 on separate days when Sulaiman says (remove the hold folder `runs/whisper_medium_lora_aug_2024/` first) |
+| 2 | 16 + 16b | Sentences, option A (60 sentences, 4 sessions, as for the words), with Contributions 1 and 2 applied to the sentences | **Next** | Sulaiman, then this session | list approved (27 October), protocol and split committed; session 1 recorded (26 to 28 October) and organized into `data/raw_sentences/1` (60 files, check clean); sessions 2 to 4 next, from `analysis/sentences/recording_sessions.html` |
+| 3 | 14 | Data augmentation: LoRA trained with the existing augmentation pipeline | **In progress** | this session | all three seeds done (P17: test WER 20.6%, dev 10.0; P18: test WER 16.2%, dev 6.25; P19, 28 October 19:28: test WER 16.2%, dev 10.0). Sentence-model rule settled: mean best dev 8.75, below 11.25, so the sentence model uses augmentation. Three-seed report done (exact-word accuracy +2.0 points, 95% interval -2.5 to +6.9). Next: the Chapter 4 subsection |
 | 4 | 15 | Two-stage training: public dysarthric data first, then the speaker | **Waiting** | Sulaiman | request access to UA-Speech and download TORGO now, so the data is ready when step 4 starts |
 | 5 | 13 | App: full-vocabulary scoring, the best model, and a phrase board for the 60 sentences | **Later** | this session | last |
 | - | 17 | Report and supervisor | **Later** | both | as each step finishes |
@@ -224,7 +224,7 @@ Steps:
 - [x] Commit the configuration (`configs/whisper_medium_lora_aug.yaml`) before the first run (1a3292c)
 - [x] Runner `analysis/adaptation/run_augmentation.sh` (train, then `pdsr eval` on test, as for P3 to P5),
       committed in b4cb649 before the first run
-- [ ] Three training runs, one at a time (each scores the test partition at the end: P17, P18, P19). Kept exactly as
+- [x] Three training runs, one at a time (each scores the test partition at the end: P17, P18, P19). Kept exactly as
       planned, room simulation with ray tracing included (Sulaiman, 26 October), although it makes each run about 4
       to 5 hours on this laptop (about 5 s per simulated room). Split by his choice: seed 1337 started 26 October
       21:56; seeds 2024 and 42 later, each started with `bash analysis/adaptation/run_augmentation.sh <seed>`. A run
@@ -232,14 +232,21 @@ Steps:
   - [x] Seed 1337 (P17): trained 26 October 21:56 to 27 October 02:43, early stop at step 440, checkpoint of step
         320 kept; test scored once at 02:46. Word report `reports/augmentation/lora_aug_1337_report{,_ar}.docx`
         (`analysis/adaptation/build_augmentation_report.py --seed 1337`)
-  - [ ] Seed 2024 (P18)
-  - [ ] Seed 42 (P19)
-- [ ] Analysis across the three seeds and Word report (English and Arabic)
+  - [x] Seed 2024 (P18): trained 27 October 18:36 to 28 October 02:27, early stop at step 560, checkpoint of step
+        440 kept; test scored once at 02:31. Word report `reports/augmentation/lora_aug_2024_report{,_ar}.docx`
+  - [x] Seed 42 (P19): second attempt (the first was stopped at 11:06, see the decision log), trained 28 October
+        12:44 to 19:26, early stop at step 440, checkpoint of step 320 kept; test scored once at 19:28. Word report
+        `reports/augmentation/lora_aug_42_report{,_ar}.docx`
+- [x] Analysis across the three seeds and Word report (English and Arabic), 28 October:
+      `reports/augmentation/lora_aug_summary_report{,_ar}.docx` (`analysis/adaptation/build_augmentation_summary.py`).
+      Pre-declared comparison: exact-word accuracy against LoRA with the same seed, averaged over the seeds,
+      +2.0 points, 95% word-bootstrap interval -2.5 to +6.9 (as L9, its random seed 20261014); WER the same with the
+      opposite sign. No new test-set contact
 - [ ] Report: a subsection in Chapter 4
 
 Cost: about 1 to 1.75 hours per run, so about 5 hours. Risk: low; "no gain" is a valid result.
 
-Results so far (test, 68 recordings; July LoRA runs from Chapter 4 for comparison):
+Results (test, 68 recordings; July LoRA runs from Chapter 4 for comparison):
 
 | Run | Best dev WER (step) | Test WER | Test CER | Exact | Training |
 |---|---|---|---|---|---|
@@ -247,12 +254,38 @@ Results so far (test, 68 recordings; July LoRA runs from Chapter 4 for compariso
 | LoRA 2024 (July) | 11.25 (360) | 20.6% | 16.9% | 54/68 | 104 min |
 | LoRA 42 (July) | 10.0 (360) | 19.1% | 14.9% | 55/68 | 72 min |
 | LoRA + augmentation 1337 (P17) | 10.0 (320) | 20.6% | 14.3% | 54/68 | 281 min |
+| LoRA + augmentation 2024 (P18) | 6.25 (440) | 16.2% | 14.3% | 57/68 | 471 min |
+| LoRA + augmentation 42 (P19) | 10.0 (320) | 16.2% | 12.7% | 57/68 | 401 min |
 
 Seed 1337: development improved (12.5 to 10.0, about two recordings) but test did not (19.1% to 20.6%, one
 recording; 4 fixed and 5 broken against the July run with the same seed, exact McNemar p = 1.00). Both differences
-are inside the spread of the three July seeds. Nothing is concluded before P18 and P19. Training took 281 minutes
-because the augmentation runs on the CPU (the GPU was nearly idle) and other programs shared the CPU in the second
-half; the real-time factor of this test scoring (3.45) is not used for the same reason.
+are inside the spread of the three July seeds.
+
+Seed 2024: development improved (11.25 to 6.25, four recordings) and test improved (20.6% to 16.2%, three
+recordings; 3 fixed and 0 broken, exact McNemar p = 0.25). Both values are outside the spread of the three July
+seeds, but three recordings are too few for the test to rule out chance.
+
+Seed 42: development unchanged (10.0 against 10.0) and test improved (19.1% to 16.2%, two recordings; 5 fixed and
+3 broken, exact McNemar p = 0.73). Test is outside the spread of the July seeds, development is not. Mean best
+development WER of the three augmented runs: 8.75 (10.0, 6.25, 10.0).
+
+Across the three seeds (the comparison declared above): test WER 19.1, 20.6 and 19.1 became 20.6, 16.2 and 16.2
+(mean 19.6% to 17.7%; exact words 54.7 to 56.0 of 68). Exact-word accuracy against LoRA with the same seed, averaged
+over the seeds: +2.0 points, 95% interval -2.5 to +6.9, so the test partition does not show that augmentation helps
+or harms. 12 recordings changed their number of correct seeds (7 gained 10, 5 lost 6).
+
+The same seed does not repeat a run exactly: the stopped first attempt of seed 42 followed a different development
+path (116.25 against 115 at step 40; best 8.75 at step 360 against 10.0 at step 320), although random, numpy and
+torch are seeded and cuDNN is set to deterministic. The cause was not investigated; only the completed run is used.
+
+Run time: the augmentation runs on the CPU (the GPU was nearly idle), and the Windows event log shows the laptop in
+Modern Standby with the screen off for 176 of the 281 training minutes of seed 1337 and 371 of the 471 of seed 2024,
+and during both test scorings (`reports/augmentation/laptop_standby.txt`). Steps took a median of about 20 s awake
+and about 65 s in standby, so standby explains the long runs; the real-time factors of these two test scorings
+(3.45 and 4.79) are not used. The first P17 report blamed other programs for the slowdown; it was rebuilt on
+28 October with the standby record, and the builder now reads it for every seed. Seed 42 ran without the keep-awake
+helper (Sulaiman's choice) and was in standby for 319 of its 401 training minutes (steps about 20 s awake, 71 s in
+standby); its test scoring ran awake (real-time factor 0.43, against 0.30 to 0.34 in July).
 
 ### Augmentation and the sentence model
 
@@ -261,6 +294,10 @@ Chapter 4. The sentence model of Phase 16 is trained anyway (three new runs), an
 augmentation is one setting, fixed now by a development rule: **the sentence model uses augmentation if the mean
 best development WER of the three augmented runs is lower than that of the three LoRA runs of Chapter 4 (12.5, 11.25
 and 10.0, mean 11.25); otherwise it does not.** The test results of P17 to P19 play no part in that choice.
+
+Outcome (28 October, after P19): the mean is 8.75 (10.0, 6.25 and 10.0), below 11.25, so the sentence model is
+trained with augmentation. With the stopped first attempt's 8.75 in place of 10.0 for seed 42 the answer would be the
+same.
 
 ---
 
@@ -392,6 +429,12 @@ one design in the report; the small test is reported with its bootstrap interval
       recordings, `assignment_sha1` 124c66cc05b8194cc0aeff0173f5f39d3984408f
 - [ ] Four recording sessions on different days (60 sentences each, 240 recordings, about 20 minutes each);
       preparation with the corpus pipeline (16 kHz mono, same trimming)
+  - [x] Session 1: 60 recordings made 26 to 28 October, not in one sitting (accepted by Sulaiman, see the decision
+        log); organized 28 October with `build_recording_plan.py --organize audios/sentences`, 0 problems. Same
+        format and levels as the word corpus (44.1 kHz mono; noise floor about -47 dBFS, signal-to-noise about 38 dB)
+  - [ ] Session 2 (R60 to R01)
+  - [ ] Session 3 (R01 to R60)
+  - [ ] Session 4 (R60 to R01)
 - [ ] Training: LoRA on the 592 word recordings plus the training sentences (three seeds), development selection as
       before
 - [ ] Evaluation, once, at frozen settings: the sentence test (WER, sentences fully right, by length; the sentence
@@ -457,6 +500,12 @@ section, and its analyses are written down and committed before they are run.
 | 2026-10-25 | Plan written. Contributions 1 and 2 are not redone for sentences. Chapters 5, 7 and 8 stay analyses of the Chapter 4 LoRA system; new models are reported as extensions. P15 must enter the test-set log. Found while planning: P15 already measured the gate on the unadapted model (Auto 6 of 68, against 10 for the re-ranker alone), which contradicts the untested suggestion in Chapter 8 |
 | 2026-10-25 | Meeting with Dr. Lulwah: plan approved. Sentences are option A (60 sentences, four sessions, the same as the word corpus). Order: (1) the remaining tests (Phase 12), (2) sentences with Contributions 1 and 2 applied to them (16 and 16b), (3) and (4) augmentation and the downloaded dysarthric speech in Sulaiman's chosen order (14, 15), (5) the app (13). 16b is now part of step 2, not optional |
 | 2026-10-26 | Sulaiman: augmentation first (step 3), its runs done while the sentences are recorded; split rule S1; option B list of 150 sentences kept in the repository but not used; the other questions of the brief may be answered by Dr. Lulwah by email. A new 60-sentence recording list proposed (154 of 185 words), waiting for his review. Augmentation is not redone for sentences: the sentence model uses it only if it lowers the mean development WER (rule in Phase 14) |
-| 2026-10-27 | Sentence list approved by Sulaiman (R11 "loud music"; R48 "please stop music now" to keep "stop"). Protocol, session orders and the S1 split committed before any recording: 192 / 28 / 20 recordings, not the 24 / 24 estimated, because the splitter's tie rule gives the spare recording of each 15-sentence group to development |
-| 2026-10-27 | Before any recording, Sulaiman chose the session order: sessions 1 and 3 R01 to R60, sessions 2 and 4 R60 to R01 (replacing the shuffled order of cead148). He saves files as `<session>/thirsty_now01.wav`; `build_recording_plan.py --organize` copies them into the prepared layout, so file names in that layout and the split are unchanged (same assignment_sha1) |
+| 2026-10-27 | Sentence list approved by Sulaiman (R11 "loud music"; R48 "please stop music now" to keep "stop"). Protocol, session orders and the S1 split committed before any recording (corrected 28 October: eight session 1 recordings came earlier, see below): 192 / 28 / 20 recordings, not the 24 / 24 estimated, because the splitter's tie rule gives the spare recording of each 15-sentence group to development |
+| 2026-10-27 | Before any recording (corrected 28 October, see below), Sulaiman chose the session order: sessions 1 and 3 R01 to R60, sessions 2 and 4 R60 to R01 (replacing the shuffled order of cead148). He saves files as `<session>/thirsty_now01.wav`; `build_recording_plan.py --organize` copies them into the prepared layout, so file names in that layout and the split are unchanged (same assignment_sha1) |
 | 2026-10-27 | Augmented LoRA seed 1337 finished and scored once on test (P17): WER 20.6% against 19.1% for the July run with the same seed; development 10.0 against 12.5. The chain stopped at the hold folder as intended; seeds 2024 and 42 wait for Sulaiman |
+| 2026-10-28 | Augmented LoRA seed 2024 finished and scored once on test (P18): WER 16.2% against 20.6% for the July run with the same seed (3 fixed, 0 broken, exact McNemar p = 0.25); development 6.25 against 11.25. The Windows event log shows the laptop in Modern Standby for most of this run and for the second half of seed 1337, which explains both long run times; the P17 report's run-time section was corrected and both reports were rebuilt (numbers unchanged). Seed 42 waits for Sulaiman and runs with the laptop kept awake |
+| 2026-10-28 | Session 1 of the sentences checked and organized. File times show it was recorded over three days, not in one sitting: 7 recordings on 26 October and R02 at 06:47 on 27 October (all before the protocol commit cead148, 06:49), 27 more later on 27 October and 25 on 28 October. Sulaiman accepts this deviation from the protocol; the split is unaffected because it depends only on the file names. Two file names with typos were renamed by him (R24 `pull_table-corner01`, R27 `wait_twenty_mnute01`). R15 `goodbye_friend01.wav`: the first 1.5 s removed at his request (the sentence starts at about 2.95 s; the original is kept in `audios/sentences/originals/1/`). R42 `when_mother_come_home01.wav` kept unchanged: the sound at its start is his stuttering, part of his natural speech. The protocol is unchanged for sessions 2 to 4 |
+| 2026-10-28 | Augmented LoRA seed 42 (P19), started 07:42, stopped by hand at 11:06 at step 468 of 740, still training (best dev WER 8.75 at step 360, then two evaluations without improvement; corrected in the evening from "dev WER still improving", which was read from the log while it lagged one evaluation behind; the test partition was not touched), because Sulaiman had to take the laptop. As the plan requires, it restarts from zero; the interrupted run and its log are kept for the record in `runs/_interrupted/` (not used). Seed 42 restarts in the evening with the laptop kept awake |
+| 2026-10-28 | Seed 42 restarted from zero at 12:44 (`runs/whisper_medium_lora_aug_42`). Sulaiman chose to run it without the keep-awake helper, so standby can slow it down; that changes only the run time, which the report reads from the Windows event log as for seeds 1337 and 2024 |
+| 2026-10-28 | Augmented LoRA seed 42 finished and scored once on test (P19, 19:28): WER 16.2% against 19.1% for the July run with the same seed (5 fixed, 3 broken, exact McNemar p = 0.73); development 10.0 against 10.0. In standby for 319 of 401 training minutes. The sentence-model rule is settled by development alone: mean best development WER of the three augmented runs 8.75, below 11.25, so the sentence model uses augmentation. The report also records that the stopped first attempt followed a different development path with the same seed (best 8.75 against 10.0), so these runs are not exactly repeatable; only the completed run is used, and the rule's answer would be the same with either. Report builder: the figure's y axis now extends to 60 when an evaluation after step 40 is above 55 (seed 42, step 80: 57.5); the P17 and P18 figures are unchanged |
+| 2026-10-28 | Three-seed augmentation report built from the saved predictions (no test-set contact): exact-word accuracy +2.0 points against LoRA with the same seed, 95% word-bootstrap interval -2.5 to +6.9, so no measurable test difference; development favours augmentation (8.75 against 11.25). Next for Phase 14: the Chapter 4 subsection |
