@@ -13,12 +13,12 @@ from Sulaiman).
 
 | Order | Phase | What | Status | Owner | Next step |
 |---|---|---|---|---|---|
-| 1 | 12 | Close gap B ("the remaining tests"): seeds 2024 and 42 through Chapters 5, 7 and 8; the gate on the unadapted model | **In progress** | this session | 12a done (P16, 26 October; Word report `reports/followup/seed_gap_test{,_ar}.docx`); left: the report edits (Phase 17) and 12b |
+| 1 | 12 | Close gap B ("the remaining tests"): seeds 2024 and 42 through Chapters 5, 7 and 8; the gate on the unadapted model | **Done** | this session | 12a done (P16, 26 October; Word report `reports/followup/seed_gap_test{,_ar}.docx`); report edits and 12b done 28 October (Chapters 5, 7, 8, appendix); only the optional development check of 12b is left |
 | 2 | 16 + 16b | Sentences, option A (60 sentences, 4 sessions, as for the words), with Contributions 1 and 2 applied to the sentences | **Next** | Sulaiman, then this session | list approved (27 October), protocol and split committed; session 1 recorded (26 to 28 October) and organized into `data/raw_sentences/1` (60 files, check clean); sessions 2 to 4 next, from `analysis/sentences/recording_sessions.html` |
-| 3 | 14 | Data augmentation: LoRA trained with the existing augmentation pipeline | **In progress** | this session | all three seeds done (P17: test WER 20.6%, dev 10.0; P18: test WER 16.2%, dev 6.25; P19, 28 October 19:28: test WER 16.2%, dev 10.0). Sentence-model rule settled: mean best dev 8.75, below 11.25, so the sentence model uses augmentation. Three-seed report done (exact-word accuracy +2.0 points, 95% interval -2.5 to +6.9). Next: the Chapter 4 subsection |
+| 3 | 14 | Data augmentation: LoRA trained with the existing augmentation pipeline | **Done** | this session | all three seeds done (P17: test WER 20.6%, dev 10.0; P18: test WER 16.2%, dev 6.25; P19, 28 October 19:28: test WER 16.2%, dev 10.0). Sentence-model rule settled: mean best dev 8.75, below 11.25, so the sentence model uses augmentation. Three-seed report done (exact-word accuracy +2.0 points, 95% interval -2.5 to +6.9). Chapter 4 section 4.6 written 28 October |
 | 4 | 15 | Two-stage training: public dysarthric data first, then the speaker | **Waiting** | Sulaiman | request access to UA-Speech and download TORGO now, so the data is ready when step 4 starts |
 | 5 | 13 | App: full-vocabulary scoring, the best model, and a phrase board for the 60 sentences | **Later** | this session | last |
-| - | 17 | Report and supervisor | **Later** | both | as each step finishes |
+| - | 17 | Report and supervisor | **In progress** | both | 28 October: Chapters 4, 5, 7, 8, 10 (small), Introduction (one sentence) and appendix updated; email 44 drafted; Overleaf upload by Sulaiman |
 | - | 18 | Explainer videos for the changed chapters | **Later** | both | after Phase 17 |
 
 Order agreed with Dr. Lulwah on 25 October: (1) the remaining tests, (2) sentences with Contributions 1 and 2 applied
@@ -123,8 +123,8 @@ Chapters 5 and 8 hold on every seed. Chapter 7: no seed shows an F1 association 
 contains zero); the unadapted estimate of Chapter 6 (-0.40) lies inside seed 1337's interval but just outside seed
 2024's and outside seed 42's, so Chapter 7's sentence that the data cannot tell whether the association weakened is
 qualified by seed in the report.
-- [ ] Report: per-seed results in Chapters 5, 7 and 8; the sentences "only seed 1337 was used" become "all three
-      seeds"; appendix row
+- [x] Report: per-seed results in Chapters 5, 7 and 8; the sentences "only seed 1337 was used" become "all three
+      seeds"; appendix row (28 October)
 
 Pre-declared outputs: each chapter's main number for each of the three seeds, and their range. Whatever the seeds
 show is reported; a difference between seeds is a finding, not a reason to choose one.
@@ -146,8 +146,8 @@ So, at the threshold calibrated on the adapted model, the gate does **not** carr
 unadapted model (6, not 10). Chapter 8's sentence "the same gate would allow that gain without the out-of-vocabulary
 cost; this was not tested" must be corrected when P15 enters the appendix.
 
-- [ ] Add P15 to the test-set log (whatever is decided about reporting full-vocabulary scoring)
-- [ ] Correct the Chapter 8 sentence with the measured result, as a secondary output of P15
+- [x] Add P15 to the test-set log (whatever is decided about reporting full-vocabulary scoring), 28 October
+- [x] Correct the Chapter 8 sentence with the measured result, as a secondary output of P15 (28 October)
 - [ ] Optional, development only: what threshold would suit the unadapted model (an explanation, not a new test)
 
 ---
@@ -242,7 +242,7 @@ Steps:
       Pre-declared comparison: exact-word accuracy against LoRA with the same seed, averaged over the seeds,
       +2.0 points, 95% word-bootstrap interval -2.5 to +6.9 (as L9, its random seed 20261014); WER the same with the
       opposite sign. No new test-set contact
-- [ ] Report: a subsection in Chapter 4
+- [x] Report: a subsection in Chapter 4 (Section 4.6, Table 4.3; 28 October)
 
 Cost: about 1 to 1.75 hours per run, so about 5 hours. Risk: low; "no gain" is a valid result.
 
@@ -479,9 +479,9 @@ section, and its analyses are written down and committed before they are run.
 - [ ] Still open (not answered in the meeting; Dr. Lulwah may answer by email): report full-vocabulary scoring (P15) in Chapter 5 or as future
       work? sentences as a section of Chapter 9 or their own chapter? limitations per chapter or one section in the
       Conclusion (asked in email 43)?
-- [ ] P15 in the test-set log in any case (Rule 1)
-- [ ] Chapter 8 corrected with the measured gate result on the unadapted model (12b)
-- [ ] Chapters 5, 7, 8 updated with seeds 2024 and 42 (12a)
+- [x] P15 in the test-set log in any case (Rule 1)
+- [x] Chapter 8 corrected with the measured gate result on the unadapted model (12b)
+- [x] Chapters 5, 7, 8 updated with seeds 2024 and 42 (12a)
 - [ ] Introduction (scope), Corpus (new recordings or external data), Chapter 9 (which model the app uses),
       Conclusion and future work; abstracts last; cross-references checked
 - [ ] `REPORT_FACTS.md`, `CHANGES.md`, PDF and Overleaf zip rebuilt
@@ -509,3 +509,4 @@ section, and its analyses are written down and committed before they are run.
 | 2026-10-28 | Seed 42 restarted from zero at 12:44 (`runs/whisper_medium_lora_aug_42`). Sulaiman chose to run it without the keep-awake helper, so standby can slow it down; that changes only the run time, which the report reads from the Windows event log as for seeds 1337 and 2024 |
 | 2026-10-28 | Augmented LoRA seed 42 finished and scored once on test (P19, 19:28): WER 16.2% against 19.1% for the July run with the same seed (5 fixed, 3 broken, exact McNemar p = 0.73); development 10.0 against 10.0. In standby for 319 of 401 training minutes. The sentence-model rule is settled by development alone: mean best development WER of the three augmented runs 8.75, below 11.25, so the sentence model uses augmentation. The report also records that the stopped first attempt followed a different development path with the same seed (best 8.75 against 10.0), so these runs are not exactly repeatable; only the completed run is used, and the rule's answer would be the same with either. Report builder: the figure's y axis now extends to 60 when an evaluation after step 40 is above 55 (seed 42, step 80: 57.5); the P17 and P18 figures are unchanged |
 | 2026-10-28 | Three-seed augmentation report built from the saved predictions (no test-set contact): exact-word accuracy +2.0 points against LoRA with the same seed, 95% word-bootstrap interval -2.5 to +6.9, so no measurable test difference; development favours augmentation (8.75 against 11.25). Next for Phase 14: the Chapter 4 subsection |
+| 2026-10-28 | Report updated from the finished work (builders in `reports/thesis/_builders/`, change list in `reports/thesis/CHANGES.md`): Chapter 4 new Section 4.6 on augmentation; Chapters 5, 7 and 8 give all three seeds (P16), and Chapter 7's reading is qualified by seed; Chapter 8's untested sentence about the gate on the unadapted model replaced by the P15 result; Conclusion and Introduction adjusted in one or two sentences; appendix Table A.3 with P15 to P19 and three notes. P15 enters the log as Rule 1 requires; full-vocabulary scoring itself is still not in a chapter. The Nutq parts of Chapters 9 and 10 wait for the sentence feature. 115 pages, no errors. Email 44 to Dr. Lulwah drafted (augmentation results, next step sentences) |
