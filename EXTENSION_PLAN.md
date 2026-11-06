@@ -14,7 +14,7 @@ from Sulaiman).
 | Order | Phase | What | Status | Owner | Next step |
 |---|---|---|---|---|---|
 | 1 | 12 | Close gap B ("the remaining tests"): seeds 2024 and 42 through Chapters 5, 7 and 8; the gate on the unadapted model | **Done** | this session | 12a done (P16, 26 October; Word report `reports/followup/seed_gap_test{,_ar}.docx`); report edits and 12b done 28 October (Chapters 5, 7, 8, appendix); only the optional development check of 12b is left |
-| 2 | 16 + 16b | Sentences, option A (60 sentences, 4 sessions, as for the words), with Contributions 1 and 2 applied to the sentences | **Next** | Sulaiman, then this session | list approved (27 October), protocol and split committed; session 1 recorded (26 to 28 October) and organized into `data/raw_sentences/1` (60 files, check clean); sessions 2 to 4 next, from `analysis/sentences/recording_sessions.html` |
+| 2 | 16 + 16b | Sentences, option A (60 sentences, 4 sessions, as for the words), with Contributions 1 and 2 applied to the sentences | **Next** | Sulaiman, then this session | list approved (27 October), protocol and split committed; all four sessions recorded and organized into `data/raw_sentences/` (240 files, checks clean, split reproduced); preparation and training next |
 | 3 | 14 | Data augmentation: LoRA trained with the existing augmentation pipeline | **Done** | this session | all three seeds done (P17: test WER 20.6%, dev 10.0; P18: test WER 16.2%, dev 6.25; P19, 28 October 19:28: test WER 16.2%, dev 10.0). Sentence-model rule settled: mean best dev 8.75, below 11.25, so the sentence model uses augmentation. Three-seed report done (exact-word accuracy +2.0 points, 95% interval -2.5 to +6.9). Chapter 4 section 4.6 written 28 October |
 | 4 | 15 | Two-stage training: public dysarthric data first, then the speaker | **Waiting** | Sulaiman | request access to UA-Speech and download TORGO now, so the data is ready when step 4 starts |
 | 5 | 13 | App: full-vocabulary scoring, the best model, and a phrase board for the 60 sentences | **Later** | this session | last |
@@ -410,6 +410,84 @@ different days). The word corpus was split with `pdsr/data/splits.py`: within ea
 Chosen: **S1** (Sulaiman, 26 October), because it is what "the same as the word model" means for the split and keeps
 one design in the report; the small test is reported with its bootstrap interval, as for the 68 words.
 
+### Sentences do not have to be natural (Sulaiman, 5 November)
+
+The 60 recording sentences are written as short natural phrases, but that was a choice made when writing the list, not
+a requirement of the system. A sentence here is any sequence of the 185 words, natural or not. At the defense a
+reviewer may ask Sulaiman to say one live, for example "dark three big small". So the report must not present natural
+phrases or the 60 listed sentences as the limit of the system, and "hard to fit into a natural phrase" is not a
+justification for the 31 words the list does not use: it only describes how the list was written.
+
+What each decoder can do with such a sequence:
+
+| Decoder | Uses word order? | On "dark three big small" |
+|---|---|---|
+| Closed-phrase scoring (planned, Phase 16) | It chooses among the 60 phrases | Cannot answer it: it always returns one of the 60. Not for this demo |
+| Free decoding | Yes, through the model's language prior | Can write it, but does badly on random sequences (below) |
+| D1, constrained beam search | Yes, through the decoder's context | Can write it |
+| D2, split at pauses (frozen; the app's Sentences screen) | No, each part is scored alone | Can write it, so word order costs nothing. It needs a pause of at least 0.15 s between words, and a pause inside a word gives an extra word |
+
+What is known today, from the development check of Phase 10: its 200 sentences are random sequences of distinct words
+(for example "two dark", "water room how"), LoRA seed 1337, joined from single-word development recordings with gaps
+of 0.1 to 0.4 s. They are not live connected speech, and there is still no measured live accuracy.
+
+| Development, 200 random sequences | Free | D1 | D2 |
+|---|---|---|---|
+| All: WER, fully right | 86.8%, 4 of 200 | 34.3%, 76 | 31.2%, 74 |
+| 4 words: WER, fully right | 89.0%, 1 of 50 | 42.0%, 13 | 37.5%, 11 |
+| Holding a word the list does not use: WER, fully right | 85.6%, 2 of 113 | 37.4%, 36 | 31.4%, 36 |
+| Holding "dark" (no sequence held "small"): WER, fully right | 69.2%, 0 of 9 | 61.5%, 0 | 53.8%, 0 |
+
+The "dark" sequences show the risk in D2. It usually finds "dark" but puts an extra word before it ("two dark" became
+"two and dark"), which points to a pause inside the recording of the word. "dark" also has only one word training
+recording. This is a limit of the decoder's pause rule, not a fault in the speech.
+
+Before the defense:
+
+- [ ] The live demo of a sequence the reviewer chooses uses D2 (or the better free-sequence decoder after the sentence
+      model), never closed-phrase scoring
+- [ ] Re-decode the 200 development sequences with the sentence model. It is trained on 59 fixed phrases and may lean
+      towards them, so this decides, on development data only, which model serves the demo. No new recording is needed
+- [x] Decide (Sulaiman): random-order training examples, below. Chosen on 6 November
+- [ ] Rehearse live with unnatural sequences before the defense (informal, not an evaluation)
+- [ ] The sentence chapter says what each decoder can and cannot do, and what was and was not measured live
+
+Training requirement (Sulaiman, 6 November): the sentences do not have to mean anything. A sequence such as "video
+medicine bed" should be recognised if possible. Development facts for this, from the same 200 joined sequences:
+
+| Three-word random sequences (67) | Free | D1 | D2 |
+|---|---|---|---|
+| WER | 89.1% | 31.3% | 27.9% |
+| Fully right | 0 | 24 | 28 |
+
+D2 ignores word order and meaning, so it can already write such a sequence, but it depends on finding the pauses: it
+gets the number of words right on 126 of the 200. D1 and free decoding do not need pauses, but they use word order. With
+the word model, free decoding often joins the words without spaces ("video open happy" became "videoopenhappy"). The
+exact sequence "video medicine bed" cannot be built for development, because `medicine` and `bed` have no development
+word recordings.
+
+Random-order training examples (chosen by Sulaiman on 6 November, fixed here before training):
+
+- **The examples.** 177 sequences joined only from the 592 training word recordings, each recording used exactly once,
+  so every one of the 185 words appears and nothing reaches development or test. Lengths follow the mix of the 60
+  sentences (43, 60, 44 and 30 sequences of 2 to 5 words), words are distinct within a sequence, and the gaps are 0.1 to
+  0.4 s filled with background sound, by the same join as the development check. Seed 20261106. Built by
+  `analysis/sentences/build_sentence_model_data.py`; the record is `analysis/sentences/random_order_train.json`.
+- **Two runs, both seed 1337 and both with augmentation.** `plain` trains on 784 recordings (592 words, 192 sentences)
+  and `random` on 961 (the same plus the 177 examples). Everything else is the augmented LoRA configuration, unchanged.
+  In both, the checkpoint is chosen on the WER of the 108 development recordings (80 words, 28 sentences).
+- **The rule, on development data only** (`analysis/sentences/sentence_model_dev.py`). The examples are used only if
+  both hold: (1) on the 200 joined sequences, the lowest WER among free decoding, D1 and D2 is lower with the examples;
+  (2) on the real development recordings, the examples add at most 3 word errors on the 28 sentences and at most 3 on
+  the 80 words (free decoding). 3 is how much the same setup moved between seeds on development (6.25% to 10.0% of 80
+  words, the augmented word runs). Part 2 is needed because the joined sequences are the same kind of audio as the
+  examples, so they favour them. A tie on (1) keeps `plain`.
+- **Then** seeds 2024 and 42 of the chosen data, and only after that the test partitions, once per run.
+
+Not done (Sulaiman, 6 November): the held-out set of random sequences proposed earlier, and the split of results into
+words the list uses and does not use. Both may be mentioned as future work in the Conclusion, with sentence practice for
+the 31 unused words. So the report has no measured number for unnatural sequences said live, and it says so.
+
 ### Steps (option A)
 
 - [x] A better recording list (26 October): `analysis/sentences/recording_sentences.json` (and `.txt`), built and
@@ -427,16 +505,31 @@ one design in the report; the small test is reported with its bootstrap interval
       `recording_plan.json` and the session sheets `recording_sessions.txt` (built by `build_recording_plan.py`).
       S1's splitter uses only session, category and file name, so the split itself is fixed now: 192 / 28 / 20
       recordings, `assignment_sha1` 124c66cc05b8194cc0aeff0173f5f39d3984408f
-- [ ] Four recording sessions on different days (60 sentences each, 240 recordings, about 20 minutes each);
+- [x] Four recording sessions on different days (60 sentences each, 240 recordings, about 20 minutes each);
       preparation with the corpus pipeline (16 kHz mono, same trimming)
   - [x] Session 1: 60 recordings made 26 to 28 October, not in one sitting (accepted by Sulaiman, see the decision
         log); organized 28 October with `build_recording_plan.py --organize audios/sentences`, 0 problems. Same
         format and levels as the word corpus (44.1 kHz mono; noise floor about -47 dBFS, signal-to-noise about 38 dB)
-  - [ ] Session 2 (R60 to R01)
-  - [ ] Session 3 (R01 to R60)
-  - [ ] Session 4 (R60 to R01)
-- [ ] Training: LoRA on the 592 word recordings plus the training sentences (three seeds), development selection as
-      before
+  - [x] Session 2 (R60 to R01): R60 on 28 October (during the last sitting of session 1), R59 to R31 on 2 November,
+        R30 to R01 on 3 November; organized 3 November, 0 problems; same levels as session 1 (noise floor about
+        -47.5 dBFS, signal-to-noise about 39 dB). Three long files confirmed by Sulaiman on 6 November: the sounds are
+        his stuttering, and the files stay unchanged
+  - [x] Session 3 (R01 to R60): R01 to R11 on 4 November, R12 to R60 on 5 November; organized 5 November, 0 problems;
+        same levels as sessions 1 and 2 (noise floor about -47.8 dBFS, signal-to-noise about 40 dB)
+  - [x] Session 4 (R60 to R01): one sitting on 6 November, 03:51 to 04:59; organized 6 November, 0 problems after one
+        file name was corrected; same levels as sessions 1 to 3 (noise floor about -48 dBFS, signal-to-noise about
+        40 dB). With all 240 files: no duplicate audio, and the split from the real files gives 192 / 28 / 20 with the
+        frozen `assignment_sha1`
+- [x] Preparation (6 November): `pdsr prepare` on the 240 recordings gives 192 / 28 / 20 with the frozen
+      `assignment_sha1`; `build_sentence_model_data.py` builds the splits and the 177 examples, and checks that no
+      audio crosses between training, development and test. The shared join rebuilds the 200 development sequences
+      byte for byte. One training step and the whole development chain ran on the GPU with a throwaway model (peak
+      5.1 GB) and no test data. The examples run at 1.49 s per word against 0.92 s for the real sentences, because they
+      are made of isolated words (2.32 s per word with their edges), so they teach word order on slower speech
+- [ ] Training: LoRA with augmentation on the 592 word recordings plus the training sentences, with and without the
+      random-order examples on seed 1337, chosen by the rule above, then seeds 2024 and 42 of the chosen data. Each run
+      is one command, `bash analysis/sentences/run_sentence_model.sh <plain or random> <seed>`, which trains and scores
+      development only
 - [ ] Evaluation, once, at frozen settings: the sentence test (WER, sentences fully right, by length; the sentence
       decoder D2 and closed-phrase scoring over the 60 phrases) and the 68-word test, to see whether single words got
       better or worse
@@ -476,9 +569,11 @@ section, and its analyses are written down and committed before they are run.
 ## Phase 17: Report and supervisor
 
 - [x] Dr. Lulwah approved the plan and its order (meeting, 25 October)
-- [ ] Still open (not answered in the meeting; Dr. Lulwah may answer by email): report full-vocabulary scoring (P15) in Chapter 5 or as future
-      work? sentences as a section of Chapter 9 or their own chapter? limitations per chapter or one section in the
-      Conclusion (asked in email 43)?
+- [x] Answered in her email 45: full-vocabulary scoring (P15) goes into Chapter 5, described as a modest gain whose
+      interval reaches zero; limitations stay brief per chapter where they help, plus a concise summary in the
+      Conclusion; augmentation reported as inconclusive, with the development rule explaining its use for sentences;
+      Chapters 9 and 10 are drafted after the sentence feature is complete and tested
+- [ ] Still open: sentences as a section of Chapter 9 or their own chapter
 - [x] P15 in the test-set log in any case (Rule 1)
 - [x] Chapter 8 corrected with the measured gate result on the unadapted model (12b)
 - [x] Chapters 5, 7, 8 updated with seeds 2024 and 42 (12a)
@@ -510,3 +605,12 @@ section, and its analyses are written down and committed before they are run.
 | 2026-10-28 | Augmented LoRA seed 42 finished and scored once on test (P19, 19:28): WER 16.2% against 19.1% for the July run with the same seed (5 fixed, 3 broken, exact McNemar p = 0.73); development 10.0 against 10.0. In standby for 319 of 401 training minutes. The sentence-model rule is settled by development alone: mean best development WER of the three augmented runs 8.75, below 11.25, so the sentence model uses augmentation. The report also records that the stopped first attempt followed a different development path with the same seed (best 8.75 against 10.0), so these runs are not exactly repeatable; only the completed run is used, and the rule's answer would be the same with either. Report builder: the figure's y axis now extends to 60 when an evaluation after step 40 is above 55 (seed 42, step 80: 57.5); the P17 and P18 figures are unchanged |
 | 2026-10-28 | Three-seed augmentation report built from the saved predictions (no test-set contact): exact-word accuracy +2.0 points against LoRA with the same seed, 95% word-bootstrap interval -2.5 to +6.9, so no measurable test difference; development favours augmentation (8.75 against 11.25). Next for Phase 14: the Chapter 4 subsection |
 | 2026-10-28 | Report updated from the finished work (builders in `reports/thesis/_builders/`, change list in `reports/thesis/CHANGES.md`): Chapter 4 new Section 4.6 on augmentation; Chapters 5, 7 and 8 give all three seeds (P16), and Chapter 7's reading is qualified by seed; Chapter 8's untested sentence about the gate on the unadapted model replaced by the P15 result; Conclusion and Introduction adjusted in one or two sentences; appendix Table A.3 with P15 to P19 and three notes. P15 enters the log as Rule 1 requires; full-vocabulary scoring itself is still not in a chapter. The Nutq parts of Chapters 9 and 10 wait for the sentence feature. 115 pages, no errors. Email 44 to Dr. Lulwah drafted (augmentation results, next step sentences) |
+| 2026-11-03 | Session 2 of the sentences checked and organized (60 files, 0 problems). Not in one sitting: R60 was recorded on 28 October at 08:51, between the last recordings of session 1 (08:50 and 09:27), so it is not a day apart from session 1; R59 to R31 on 2 November and R30 to R01 on 3 November. Same deviation as session 1, reported to Sulaiman. Three files are much longer than in session 1 and are left for him to confirm by ear, unchanged meanwhile: R04 `good_night02` (about 5.9 s of sound against 0.9 s, many short bursts before the words, probably his stuttering), R22 `read_message_again02` (short bursts over about 3 s, a 0.8 s pause, then 1.4 s of speech), R60 `volume_high_turn_down_please02` (an extra sound of about 0.6 s after the sentence). Dr. Lulwah's email 45 answered the open report questions (Phase 17); the report was changed the same day: Chapter 4 calls the augmentation test result inconclusive and explains the development rule (new paragraph), Chapter 5 has a new section on full-vocabulary scoring (P15, Table 5.3), and Chapters 8, 10, the Introduction and the P15 note follow; 118 pages, no errors |
+| 2026-11-05 | Session 3 of the sentences checked and organized (60 files, 0 problems; order R01 to R60; R01 to R11 on 4 November and R12 to R60 on 5 November, so again not one sitting, about a day after session 2 ended). Three recordings are much longer than in sessions 1 and 2 and stay unchanged (`close_kitchen_light03`, `clean_keyboard_and_mouse_please03`, `why_computer_slow_this_morning03`, the last with a pause of about 1.4 s). Sulaiman asked about the words the list does not use. Facts, from the list, the frozen split and the word manifests (test labels only, no test output opened, so no test contact): 31 of 185 words are unused, 9 of them numbers; `yes` and `sure` are in the list but have no training sentence, because all four recordings of R10 fall in development or test. Under the planned training the unused words keep their word recordings (mean 2.9 per word, `dark` only 1) while the other words go from 3.3 to 7.4, so the unused words' share of training word tokens falls from 15.4% to 7.4%. On development all 21 recordings of unused words are right on all three LoRA runs (other words 50 to 51 of 59), partly by construction, because every word seed 1337 got wrong was put in the list. 12 of the 68 word test recordings are of unused words |
+| 2026-11-05 | Sulaiman: the sentences do not have to be natural; a reviewer may ask at the defense for a live sequence such as "dark three big small". Recorded in Phase 16 ("Sentences do not have to be natural"), with what each decoder can do, the development numbers on random sequences and the steps before the defense. The 60 sentences, the sessions and the split do not change |
+| 2026-11-06 | Sulaiman agreed to the held-out set of random sequences, to be recorded later, and to the split of word results into words the list uses and does not use. Recording was preferred over a no-recording test: sequences joined from word recordings have added gaps and no connected speech, and they are development data, so they choose the model but cannot give a live number. Dr. Lulwah still has to be told |
+| 2026-11-06 | Session 4 of the sentences checked and organized (60 files, 0 problems; order R60 to R01; one sitting, 03:51 to 04:59 on 6 November, the first session recorded in one sitting). One file name had a stray space (`when_mother_come_home04 .wav`), corrected in `audios/sentences/4`; the audio is unchanged. No recording is much longer than in sessions 1 to 3 (`clean_keyboard_and_mouse_please04`, 5.51 s kept, matches session 3's 5.50 s), and the longest pause is 0.86 s (`search_internet_find_new_music04`). All 240 recordings are now in `data/raw_sentences/`: no duplicate audio, and the split rebuilt from the real files is 192 / 28 / 20 with `assignment_sha1` 124c66cc05b8194cc0aeff0173f5f39d3984408f, the frozen value. Recording of the 240 is finished |
+| 2026-11-06 | Sulaiman listened to the three long session 2 files (`good_night02`, `read_message_again02`, `volume_high_turn_down_please02`): the sounds are his stuttering, and the files stay unchanged. He also said that most files first had stuttering like these, mostly silent, and that he cut it in Audacity before saving. This departs from the protocol ("nothing inside the sentence is edited"), so it is recorded here and must be reported. Which files were cut, and how much, was not logged. Consequence: results on the sentence partitions describe speech with most stuttering removed, while live speech at the defense is not cut. Nothing is re-recorded. Open question to Sulaiman: whether the 740 word recordings were cut the same way, because the Corpus chapter says that nothing inside the word was edited and that pauses and voiced disfluencies inside the word were kept |
+| 2026-11-06 | Sulaiman dropped the held-out set of random sequences and the split of results into words the list uses and does not use, which he had agreed to earlier the same day; both may go in future work. He added a training requirement: sentences do not have to mean anything ("video medicine bed"). Recorded in Phase 16, with a proposal for random-order training examples joined from the training word recordings, waiting for his decision |
+| 2026-11-06 | Sulaiman's decision on the Audacity cuts: they stay out of the report for now, and the two sentences in the Corpus chapter stay as they are; he may remove them later. He left open whether the word recordings were cut. The advice given to him was one plain sentence in the report and telling Dr. Lulwah. New report text will not say or imply that the sentence recordings are unedited |
+| 2026-11-06 | Sulaiman chose the random-order training examples. Their design, the two seed 1337 runs and the rule that chooses between them are in Phase 16, fixed before any sentence model was trained |

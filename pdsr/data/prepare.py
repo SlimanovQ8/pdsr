@@ -32,6 +32,9 @@ CATEGORIES: tuple[str, ...] = (
     "technology_and_devices",
     "time",
 )
+# The sentence corpus uses the sentence length as its category (EXTENSION_PLAN.md, Phase 16).
+SENTENCE_CATEGORIES: tuple[str, ...] = ("two_words", "three_words", "four_words", "five_words")
+KNOWN_CATEGORIES: tuple[str, ...] = CATEGORIES + SENTENCE_CATEGORIES
 
 TARGET_SR = 16_000
 TRIM_TOP_DB = 40  # silence threshold relative to peak (01_DATA.md §8)
@@ -99,7 +102,7 @@ def discover(raw: Path) -> list[RawRecording]:
     for session_dir in sorted(p for p in root.iterdir() if p.is_dir() and p.name.isdigit()):
         session = int(session_dir.name)
         for category_dir in sorted(p for p in session_dir.iterdir() if p.is_dir()):
-            if category_dir.name not in CATEGORIES:
+            if category_dir.name not in KNOWN_CATEGORIES:
                 raise ValueError(
                     f"unknown category directory {category_dir.name!r} in session "
                     f"{session} - canonical categories are listed in 01_DATA.md §3; "
@@ -133,7 +136,7 @@ def _log_counts(recordings: list[RawRecording]) -> None:
     for session in sessions:
         per_cat = {
             cat: sum(1 for r in recordings if r.session == session and r.category == cat)
-            for cat in CATEGORIES
+            for cat in KNOWN_CATEGORIES
         }
         total = sum(per_cat.values())
         logger.info(

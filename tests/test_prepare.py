@@ -65,6 +65,14 @@ class TestDiscover:
         with pytest.raises(ValueError, match="colors"):
             discover(raw)
 
+    def test_sentence_layout(self, tmp_path: Path) -> None:
+        raw = tmp_path / "raw_sentences"
+        make_wav(raw / "1" / "two_words" / "thirsty_now_01.wav")
+        make_wav(raw / "2" / "five_words" / "clean_keyboard_and_mouse_please_02.wav")
+        recs = discover(raw)
+        assert {r.category for r in recs} == {"two_words", "five_words"}
+        assert {r.text for r in recs} == {"thirsty now", "clean keyboard and mouse please"}
+
     def test_empty_dir_raises(self, tmp_path: Path) -> None:
         (tmp_path / "empty").mkdir()
         with pytest.raises(FileNotFoundError):

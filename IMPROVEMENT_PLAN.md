@@ -14,8 +14,8 @@ Legend: **Done**, **In progress**, **Next**, **Waiting** (blocked on someone), *
 | 1 | This plan, committed before any new experiment touches data | **Done** (`b329b5c`, 19 Oct) | Sulaiman | none |
 | 2 | Full-vocabulary scoring: code and unit tests | **Done** (19 Oct) | this session | none (greedy check runs in Phase 3) |
 | 3 | Full-vocabulary scoring: development evaluation, then freeze | **Done**: V1 frozen (20 Oct, approved by Sulaiman) | this session | none |
-| 4 | Full-vocabulary scoring: one frozen pass on the test partition (P15) | **Done** (20 Oct): LoRA 1337 55 to 57 of 68; kept out of the report for now | Sulaiman | check with Dr. Lulwah whether it goes into the report |
-| 5 | Report update for the new results | **Waiting** (on hold) | Sulaiman | his talk with Dr. Lulwah decides whether full-vocabulary scoring is reported |
+| 4 | Full-vocabulary scoring: one frozen pass on the test partition (P15) | **Done** (20 Oct): LoRA 1337 55 to 57 of 68; in the report since 3 Nov (her email 45) | - | done; P15 in the appendix log since 28 Octrt |
+| 5 | Report update for the new results | **Done** (3 Nov) | - | Chapter 5 section on full-vocabulary scoring, as Dr. Lulwah asked in email 45; Chapter 9 waits for the sentence feature |
 | 6 | Nutq connected to the real recogniser (PC server) | **In progress**: connected, live demo 19 Oct | other session (`pdsr-c3`) | cleanup and formal checks |
 | 7 | New recording session of the 185 words (time-separated test) | **Decide** | Sulaiman | can run as a live session in the app, like Phase 10 |
 | 8 | Explainer videos in the plain-words style | **Waiting** | both | Ch3 can start; the rest wait for Phases 5, 10 and 11 |
@@ -171,21 +171,22 @@ Pre-declared outputs, all from one run of `vocab_scoring_test.py` at the frozen 
 Steps:
 
 - [x] Run once; save the scores and the summary (20 October, 02:34 to 03:05; `reports/contribution1/vocab_scoring_test_results.json`)
-- [ ] Add row P15 to `_builders/latex_text.py` (date, time, description, commit, result): **held** by Sulaiman's decision
-      (20 Oct) until he checks with Dr. Lulwah; the row text is ready in `vocab_scoring_test.docx`, section 8
+- [x] Add row P15 to `_builders/latex_text.py` (28 October, Table A.3 with the extension rows; EXTENSION_PLAN Rule 1)
 - [x] Commit the results with the script: the script was committed with the freeze (`0eba951`) before the run; the
       result files stay local (`reports/` and `runs/` are not in git)
 - [x] Word report: `reports/contribution1/vocab_scoring_test.docx` (and `_ar`)
 
 ### Phase 5: Report update
 
-- [ ] Chapter 5: a new section on full-vocabulary scoring (method, development choice, test result, what it fixes and
-      breaks). The finding "the correct word is never among the candidates" becomes the motivation.
-- [ ] Chapter 8: Auto mode with the new scorer, if Phase 4 reports it
+- [x] Chapter 5: a new section on full-vocabulary scoring (method, development choice, test result, what it fixes and
+      breaks). The finding "the correct word is never among the candidates" becomes the motivation. (3 November,
+      Section 5.8 and Table 5.3; gain called modest, interval reaching zero, as she asked)
+- [x] Chapter 8: Auto mode with the new scorer, if Phase 4 reports it (stated in the Chapter 5 section: unchanged,
+      55 of 68; Chapter 8 cites the section for the gate on the unadapted model)
 - [ ] Chapter 9: which scorer the server uses, once Phase 6 settles it
 - [ ] Chapter 10 (Conclusion): findings and future work. The item "candidate lists with more variety" is partly
       addressed and is reworded.
-- [ ] Appendix: row P15
+- [x] Appendix: row P15
 - [ ] `REPORT_FACTS.md`, `CHANGES.md`, rebuild the PDF and the Overleaf zip, `check_tex.py` clean
 
 ## Phase 6: Nutq connected to the real recogniser (In progress, other session)
@@ -435,3 +436,4 @@ stays in `analysis/sentences/live_sentences.json`, so a formal test can still be
 | 2026-10-20 | Phase 10: decoders, server sentence mode and app test screen built; speed fixes with identical outputs |
 | 2026-10-20 | Phase 10 development check done; D2 frozen (057b072); server committed (de7ac44); app built for the live session |
 | 2026-10-21 | Phase 10 changed by his decision: plain sentence mode in the app instead of the logged 60-sentence session; back button to cancel a take on the dictation screen |
+| 2026-11-03 | Phase 5 done after Dr. Lulwah's email 45 asked for full-vocabulary scoring in Contribution 1: Chapter 5 new section (method, V1 chosen on development, test 55 to 57 of 68 for seed 1337, +2.9 points with interval 0.0 to 7.5, described as modest; seeds 2024 and 42; unadapted 5 to 14; top-3 63 of 68; Auto unchanged); Introduction, Conclusion, Chapter 8 and the P15 note updated. Chapter 9 (which scorer the server uses) waits for the sentence feature |

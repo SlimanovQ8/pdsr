@@ -1,0 +1,49 @@
+# Phase 16 of EXTENSION_PLAN.md: whisper_medium_lora_sentences.yaml plus the 177 random-order examples, joined from the
+# training word recordings (analysis/sentences/build_sentence_model_data.py). Only run_id and train_split differ.
+# ~61 optimizer steps/epoch at 961 train files with effective batch 16.
+# The checkpoint is chosen on the WER of the 108 development recordings (80 words, 28 sentences).
+run_id: whisper_medium_lora_sentences_random
+seed: 1337
+
+model:
+  key: whisper-medium
+  language: en
+  task: transcribe
+
+adaptation:
+  type: lora
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, out_proj]
+
+data:
+  processed_dir: data/processed_sentence_model
+  train_split: train_random
+  dev_split: dev
+  test_split: test_sentences
+  augment: true
+
+train:
+  epochs: 20
+  batch_size: 8
+  grad_accum: 2              # effective batch 16 on a 16 GB GPU
+  lr: 1.0e-4
+  warmup_ratio: 0.10
+  weight_decay: 0.0
+  scheduler: cosine
+  eval_every: 40
+  save_every: 40
+  early_stop_patience: 3
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true   # whisper-medium @ batch 8 needs this on <=16 GB GPUs
+
+eval:
+  beam_size: 5
+  temperature: 0.0
+  compute_semantic_score: true
+
+logging:
+  backend: tensorboard
+  project: pdsr

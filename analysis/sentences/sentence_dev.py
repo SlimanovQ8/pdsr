@@ -46,7 +46,8 @@ GAP_S = (0.1, 0.4)
 RUN = "whisper_medium_lora_1337"
 DEV = ROOT / "data" / "processed" / "dev"
 OUT = ROOT / "runs" / "sentences_dev"
-BUILD = ROOT / "analysis" / "sentences" / "dev_sentences.json"
+AUDIO = OUT / "audio"
+BUILD =ROOT / "analysis" / "sentences" / "dev_sentences.json"
 SUMMARY = ROOT / "reports" / "sentences" / "sentence_decoder_dev_results.json"
 SR = sd.SR
 
@@ -57,6 +58,29 @@ def activity(y: np.ndarray) -> tuple[int, int]:
 
     iv = librosa.effects.split(y, top_db=sd.TOP_DB, frame_length=sd.FRAME, hop_length=sd.HOP)
     return int(iv[0][0]), int(iv[-1][1])
+
+
+def join(clips: list[np.ndarray], gaps: list[float]) -> tuple[np.ndarray, list[float]]:
+    """Join word clips; each gap is filled with the clips' own background sound. Returns the audio and the real gaps."""
+    k = len(clips)
+    bounds = [activity(c) for c in clips]
+    # padding kept on each side of each clip: full at the two ends, shared at each junction
+    left = [bounds[0][0]] + [0] * (k - 1)
+    right = [0] * (k - 1) + [len(clips[-1]) - bounds[-1][1]]
+    actual = []
+    for j, g in enumerate(gaps):
+        want = round(g * SR)
+        trail = len(clips[j]) - bounds[j][1]
+        lead = bounds[j + 1][0]
+        right[j] = min(trail, want // 2)
+        left[j + 1] = min(lead, want - right[j])
+        right[j] = min(trail, want - left[j + 1])
+        actual.append(round((right[j] + left[j + 1]) / SR, 3))
+    parts = [
+        c[a - left[j] : b + right[j]]
+        for j, (c, (a, b)) in enumerate(zip(clips, bounds, strict=True))
+    ]
+    return np.concatenate(parts), actual
 
 
 def build() -> list[dict]:
@@ -74,34 +98,15 @@ def build() -> list[dict]:
         y, sr = sf.read(DEV / r["audio_path"], dtype="float32")
         assert sr == SR and y.ndim == 1
         clips[r["audio_path"]] = y
-    (OUT / "audio").mkdir(parents=True, exist_ok=True)
+    AUDIO.mkdir(parents=True, exist_ok=True)
     built = []
     for i, k in enumerate(LENGTHS, start=1):
         chosen = rng.sample(words, k)
         paths = [rng.choice(recs[w]) for w in chosen]
-        bounds = [activity(clips[p]) for p in paths]
         gaps = [rng.uniform(*GAP_S) for _ in range(k - 1)]
-        # padding kept on each side of each clip: full at the two ends, shared at each junction
-        left = [bounds[0][0]] + [0] * (k - 1)
-        right = [0] * (k - 1) + [len(clips[paths[-1]]) - bounds[-1][1]]
-        actual = []
-        for j, g in enumerate(gaps):
-            want = round(g * SR)
-            trail = len(clips[paths[j]]) - bounds[j][1]
-            lead = bounds[j + 1][0]
-            right[j] = min(trail, want // 2)
-            left[j + 1] = min(lead, want - right[j])
-            right[j] = min(trail, want - left[j + 1])
-            actual.append(round((right[j] + left[j + 1]) / SR, 3))
-        parts = [
-            clips[p][a - left[j] : b + right[j]]
-            for j, (p, (a, b)) in enumerate(zip(paths, bounds, strict=True))
-        ]
-        y = np.concatenate(parts)
+        y, actual = join([clips[p] for p in paths], gaps)
         sid = f"D{i:03d}"
-        sf.write(
-            OUT / "audio" / f"{sid}.wav", y, SR, subtype="PCM_16"
-        )  # the phone sends 16-bit WAV
+        sf.write(AUDIO / f"{sid}.wav", y, SR, subtype="PCM_16")  # the phone sends 16-bit WAV
         built.append(
             {
                 "id": sid,
@@ -183,7 +188,7 @@ def decode() -> None:
             # The caching allocator otherwise grows until Windows spills GPU memory into shared
             # system memory, which slowed the first run about tenfold.
             torch.cuda.empty_cache()
-            y = live_input(OUT / "audio" / f"{b['id']}.wav")
+            y = live_input(AUDIO / f"{b['id']}.wav")
             feats = sd.features(processor, y)
             torch.cuda.synchronize()
             t0 = time.perf_counter()

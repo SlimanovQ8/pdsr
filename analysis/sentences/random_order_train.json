@@ -1,0 +1,2787 @@
+{
+ "seed": 20261106,
+ "gap_s": [
+  0.1,
+  0.4
+ ],
+ "source": "data/processed/train (592 recordings, each used once)",
+ "examples": [
+  {
+   "id": "O001",
+   "text": "read front bed light yesterday",
+   "words": 5,
+   "recordings": [
+    "audio/read_s04.wav",
+    "audio/front_s03.wav",
+    "audio/bed_s04.wav",
+    "audio/light_s04.wav",
+    "audio/yesterday_s03.wav"
+   ],
+   "gaps_s": [
+    0.328,
+    0.259,
+    0.332,
+    0.142
+   ],
+   "duration_s": 4.668
+  },
+  {
+   "id": "O002",
+   "text": "soon internet inside okay",
+   "words": 4,
+   "recordings": [
+    "audio/soon_s04.wav",
+    "audio/internet_s03.wav",
+    "audio/inside_s01.wav",
+    "audio/okay_s03.wav"
+   ],
+   "gaps_s": [
+    0.138,
+    0.343,
+    0.283
+   ],
+   "duration_s": 4.502
+  },
+  {
+   "id": "O003",
+   "text": "kitchen move",
+   "words": 2,
+   "recordings": [
+    "audio/kitchen_s04.wav",
+    "audio/move_s03.wav"
+   ],
+   "gaps_s": [
+    0.178
+   ],
+   "duration_s": 2.08
+  },
+  {
+   "id": "O004",
+   "text": "internet again delete today",
+   "words": 4,
+   "recordings": [
+    "audio/internet_s01.wav",
+    "audio/again_s04.wav",
+    "audio/delete_s02.wav",
+    "audio/today_s02.wav"
+   ],
+   "gaps_s": [
+    0.213,
+    0.179,
+    0.33
+   ],
+   "duration_s": 7.691
+  },
+  {
+   "id": "O005",
+   "text": "high move drink sleep please",
+   "words": 5,
+   "recordings": [
+    "audio/high_s02.wav",
+    "audio/move_s02.wav",
+    "audio/drink_s01.wav",
+    "audio/sleep_s01.wav",
+    "audio/please_s04.wav"
+   ],
+   "gaps_s": [
+    0.196,
+    0.256,
+    0.357,
+    0.12
+   ],
+   "duration_s": 6.571
+  },
+  {
+   "id": "O006",
+   "text": "big hard left",
+   "words": 3,
+   "recordings": [
+    "audio/big_s03.wav",
+    "audio/hard_s03.wav",
+    "audio/left_s03.wav"
+   ],
+   "gaps_s": [
+    0.272,
+    0.311
+   ],
+   "duration_s": 2.8
+  },
+  {
+   "id": "O007",
+   "text": "month tomorrow chair big two",
+   "words": 5,
+   "recordings": [
+    "audio/month_s02.wav",
+    "audio/tomorrow_s03.wav",
+    "audio/chair_s01.wav",
+    "audio/big_s04.wav",
+    "audio/two_s02.wav"
+   ],
+   "gaps_s": [
+    0.392,
+    0.254,
+    0.283,
+    0.358
+   ],
+   "duration_s": 4.88
+  },
+  {
+   "id": "O008",
+   "text": "here stand",
+   "words": 2,
+   "recordings": [
+    "audio/here_s02.wav",
+    "audio/stand_s01.wav"
+   ],
+   "gaps_s": [
+    0.276
+   ],
+   "duration_s": 4.131
+  },
+  {
+   "id": "O009",
+   "text": "help turn start",
+   "words": 3,
+   "recordings": [
+    "audio/help_s03.wav",
+    "audio/turn_s01.wav",
+    "audio/start_s03.wav"
+   ],
+   "gaps_s": [
+    0.285,
+    0.121
+   ],
+   "duration_s": 7.771
+  },
+  {
+   "id": "O010",
+   "text": "big hour about",
+   "words": 3,
+   "recordings": [
+    "audio/big_s02.wav",
+    "audio/hour_s03.wav",
+    "audio/about_s03.wav"
+   ],
+   "gaps_s": [
+    0.362,
+    0.305
+   ],
+   "duration_s": 4.152
+  },
+  {
+   "id": "O011",
+   "text": "light side what brother",
+   "words": 4,
+   "recordings": [
+    "audio/light_s02.wav",
+    "audio/side_s03.wav",
+    "audio/what_s02.wav",
+    "audio/brother_s02.wav"
+   ],
+   "gaps_s": [
+    0.14,
+    0.365,
+    0.164
+   ],
+   "duration_s": 5.187
+  },
+  {
+   "id": "O012",
+   "text": "minute medicine",
+   "words": 2,
+   "recordings": [
+    "audio/minute_s02.wav",
+    "audio/medicine_s04.wav"
+   ],
+   "gaps_s": [
+    0.374
+   ],
+   "duration_s": 2.712
+  },
+  {
+   "id": "O013",
+   "text": "dirty that small love",
+   "words": 4,
+   "recordings": [
+    "audio/dirty_s03.wav",
+    "audio/that_s01.wav",
+    "audio/small_s03.wav",
+    "audio/love_s01.wav"
+   ],
+   "gaps_s": [
+    0.167,
+    0.358,
+    0.132
+   ],
+   "duration_s": 9.023
+  },
+  {
+   "id": "O014",
+   "text": "friend minute hungry happy put",
+   "words": 5,
+   "recordings": [
+    "audio/friend_s02.wav",
+    "audio/minute_s01.wav",
+    "audio/hungry_s01.wav",
+    "audio/happy_s04.wav",
+    "audio/put_s01.wav"
+   ],
+   "gaps_s": [
+    0.397,
+    0.313,
+    0.216,
+    0.192
+   ],
+   "duration_s": 11.022
+  },
+  {
+   "id": "O015",
+   "text": "drink because fast",
+   "words": 3,
+   "recordings": [
+    "audio/drink_s04.wav",
+    "audio/because_s02.wav",
+    "audio/fast_s02.wav"
+   ],
+   "gaps_s": [
+    0.119,
+    0.396
+   ],
+   "duration_s": 6.109
+  },
+  {
+   "id": "O016",
+   "text": "watch outside six one",
+   "words": 4,
+   "recordings": [
+    "audio/watch_s02.wav",
+    "audio/outside_s01.wav",
+    "audio/six_s03.wav",
+    "audio/one_s04.wav"
+   ],
+   "gaps_s": [
+    0.271,
+    0.174,
+    0.213
+   ],
+   "duration_s": 3.43
+  },
+  {
+   "id": "O017",
+   "text": "loud camera play",
+   "words": 3,
+   "recordings": [
+    "audio/loud_s03.wav",
+    "audio/camera_s03.wav",
+    "audio/play_s01.wav"
+   ],
+   "gaps_s": [
+    0.141,
+    0.222
+   ],
+   "duration_s": 3.548
+  },
+  {
+   "id": "O018",
+   "text": "when window",
+   "words": 2,
+   "recordings": [
+    "audio/when_s02.wav",
+    "audio/window_s04.wav"
+   ],
+   "gaps_s": [
+    0.293
+   ],
+   "duration_s": 2.899
+  },
+  {
+   "id": "O019",
+   "text": "back good email because",
+   "words": 4,
+   "recordings": [
+    "audio/back_s04.wav",
+    "audio/good_s03.wav",
+    "audio/email_s03.wav",
+    "audio/because_s04.wav"
+   ],
+   "gaps_s": [
+    0.394,
+    0.212,
+    0.286
+   ],
+   "duration_s": 3.532
+  },
+  {
+   "id": "O020",
+   "text": "now doctor thirsty high",
+   "words": 4,
+   "recordings": [
+    "audio/now_s04.wav",
+    "audio/doctor_s03.wav",
+    "audio/thirsty_s03.wav",
+    "audio/high_s01.wav"
+   ],
+   "gaps_s": [
+    0.293,
+    0.369,
+    0.254
+   ],
+   "duration_s": 6.192
+  },
+  {
+   "id": "O021",
+   "text": "email old left who twenty",
+   "words": 5,
+   "recordings": [
+    "audio/email_s02.wav",
+    "audio/old_s04.wav",
+    "audio/left_s02.wav",
+    "audio/who_s03.wav",
+    "audio/twenty_s02.wav"
+   ],
+   "gaps_s": [
+    0.201,
+    0.155,
+    0.276,
+    0.156
+   ],
+   "duration_s": 4.511
+  },
+  {
+   "id": "O022",
+   "text": "who put first take",
+   "words": 4,
+   "recordings": [
+    "audio/who_s01.wav",
+    "audio/put_s02.wav",
+    "audio/first_s03.wav",
+    "audio/take_s03.wav"
+   ],
+   "gaps_s": [
+    0.165,
+    0.329,
+    0.387
+   ],
+   "duration_s": 3.911
+  },
+  {
+   "id": "O023",
+   "text": "hot today bad please internet",
+   "words": 5,
+   "recordings": [
+    "audio/hot_s01.wav",
+    "audio/today_s03.wav",
+    "audio/bad_s04.wav",
+    "audio/please_s01.wav",
+    "audio/internet_s02.wav"
+   ],
+   "gaps_s": [
+    0.265,
+    0.366,
+    0.22,
+    0.36
+   ],
+   "duration_s": 8.22
+  },
+  {
+   "id": "O024",
+   "text": "pull eight hundred seven",
+   "words": 4,
+   "recordings": [
+    "audio/pull_s02.wav",
+    "audio/eight_s03.wav",
+    "audio/hundred_s02.wav",
+    "audio/seven_s02.wav"
+   ],
+   "gaps_s": [
+    0.16,
+    0.226,
+    0.145
+   ],
+   "duration_s": 4.313
+  },
+  {
+   "id": "O025",
+   "text": "but stand",
+   "words": 2,
+   "recordings": [
+    "audio/but_s03.wav",
+    "audio/stand_s02.wav"
+   ],
+   "gaps_s": [
+    0.177
+   ],
+   "duration_s": 4.266
+  },
+  {
+   "id": "O026",
+   "text": "sorry come new wait",
+   "words": 4,
+   "recordings": [
+    "audio/sorry_s03.wav",
+    "audio/come_s02.wav",
+    "audio/new_s01.wav",
+    "audio/wait_s02.wav"
+   ],
+   "gaps_s": [
+    0.268,
+    0.385,
+    0.194
+   ],
+   "duration_s": 4.455
+  },
+  {
+   "id": "O027",
+   "text": "bed time bad give",
+   "words": 4,
+   "recordings": [
+    "audio/bed_s01.wav",
+    "audio/time_s01.wav",
+    "audio/bad_s02.wav",
+    "audio/give_s02.wav"
+   ],
+   "gaps_s": [
+    0.202,
+    0.186,
+    0.396
+   ],
+   "duration_s": 10.887
+  },
+  {
+   "id": "O028",
+   "text": "push help eat",
+   "words": 3,
+   "recordings": [
+    "audio/push_s03.wav",
+    "audio/help_s01.wav",
+    "audio/eat_s02.wav"
+   ],
+   "gaps_s": [
+    0.136,
+    0.392
+   ],
+   "duration_s": 6.619
+  },
+  {
+   "id": "O029",
+   "text": "fine mother late slow",
+   "words": 4,
+   "recordings": [
+    "audio/fine_s04.wav",
+    "audio/mother_s03.wav",
+    "audio/late_s03.wav",
+    "audio/slow_s03.wav"
+   ],
+   "gaps_s": [
+    0.322,
+    0.133,
+    0.314
+   ],
+   "duration_s": 4.308
+  },
+  {
+   "id": "O030",
+   "text": "never medicine front",
+   "words": 3,
+   "recordings": [
+    "audio/never_s04.wav",
+    "audio/medicine_s02.wav",
+    "audio/front_s02.wav"
+   ],
+   "gaps_s": [
+    0.212,
+    0.152
+   ],
+   "duration_s": 6.164
+  },
+  {
+   "id": "O031",
+   "text": "please week now",
+   "words": 3,
+   "recordings": [
+    "audio/please_s02.wav",
+    "audio/week_s02.wav",
+    "audio/now_s01.wav"
+   ],
+   "gaps_s": [
+    0.241,
+    0.36
+   ],
+   "duration_s": 3.027
+  },
+  {
+   "id": "O032",
+   "text": "about search more near side",
+   "words": 5,
+   "recordings": [
+    "audio/about_s01.wav",
+    "audio/search_s04.wav",
+    "audio/more_s04.wav",
+    "audio/near_s01.wav",
+    "audio/side_s02.wav"
+   ],
+   "gaps_s": [
+    0.231,
+    0.155,
+    0.225,
+    0.351
+   ],
+   "duration_s": 6.095
+  },
+  {
+   "id": "O033",
+   "text": "doctor charge five",
+   "words": 3,
+   "recordings": [
+    "audio/doctor_s01.wav",
+    "audio/charge_s01.wav",
+    "audio/five_s01.wav"
+   ],
+   "gaps_s": [
+    0.17,
+    0.235
+   ],
+   "duration_s": 8.31
+  },
+  {
+   "id": "O034",
+   "text": "bathroom doctor",
+   "words": 2,
+   "recordings": [
+    "audio/bathroom_s01.wav",
+    "audio/doctor_s04.wav"
+   ],
+   "gaps_s": [
+    0.271
+   ],
+   "duration_s": 5.258
+  },
+  {
+   "id": "O035",
+   "text": "push nine thanks later early",
+   "words": 5,
+   "recordings": [
+    "audio/push_s01.wav",
+    "audio/nine_s02.wav",
+    "audio/thanks_s02.wav",
+    "audio/later_s03.wav",
+    "audio/early_s02.wav"
+   ],
+   "gaps_s": [
+    0.299,
+    0.162,
+    0.324,
+    0.291
+   ],
+   "duration_s": 7.133
+  },
+  {
+   "id": "O036",
+   "text": "front file battery hungry",
+   "words": 4,
+   "recordings": [
+    "audio/front_s04.wav",
+    "audio/file_s01.wav",
+    "audio/battery_s01.wav",
+    "audio/hungry_s04.wav"
+   ],
+   "gaps_s": [
+    0.354,
+    0.346,
+    0.262
+   ],
+   "duration_s": 4.592
+  },
+  {
+   "id": "O037",
+   "text": "father family charge minute",
+   "words": 4,
+   "recordings": [
+    "audio/father_s02.wav",
+    "audio/family_s04.wav",
+    "audio/charge_s02.wav",
+    "audio/minute_s03.wav"
+   ],
+   "gaps_s": [
+    0.223,
+    0.389,
+    0.342
+   ],
+   "duration_s": 4.376
+  },
+  {
+   "id": "O038",
+   "text": "watch with",
+   "words": 2,
+   "recordings": [
+    "audio/watch_s04.wav",
+    "audio/with_s02.wav"
+   ],
+   "gaps_s": [
+    0.11
+   ],
+   "duration_s": 1.472
+  },
+  {
+   "id": "O039",
+   "text": "hundred brother pull",
+   "words": 3,
+   "recordings": [
+    "audio/hundred_s04.wav",
+    "audio/brother_s04.wav",
+    "audio/pull_s03.wav"
+   ],
+   "gaps_s": [
+    0.205,
+    0.24
+   ],
+   "duration_s": 2.885
+  },
+  {
+   "id": "O040",
+   "text": "sleep sad friend write",
+   "words": 4,
+   "recordings": [
+    "audio/sleep_s04.wav",
+    "audio/sad_s04.wav",
+    "audio/friend_s01.wav",
+    "audio/write_s03.wav"
+   ],
+   "gaps_s": [
+    0.169,
+    0.107,
+    0.133
+   ],
+   "duration_s": 6.239
+  },
+  {
+   "id": "O041",
+   "text": "drink charge when",
+   "words": 3,
+   "recordings": [
+    "audio/drink_s02.wav",
+    "audio/charge_s04.wav",
+    "audio/when_s01.wav"
+   ],
+   "gaps_s": [
+    0.202,
+    0.114
+   ],
+   "duration_s": 4.751
+  },
+  {
+   "id": "O042",
+   "text": "and two",
+   "words": 2,
+   "recordings": [
+    "audio/and_s02.wav",
+    "audio/two_s04.wav"
+   ],
+   "gaps_s": [
+    0.346
+   ],
+   "duration_s": 2.282
+  },
+  {
+   "id": "O043",
+   "text": "how nine dark",
+   "words": 3,
+   "recordings": [
+    "audio/how_s02.wav",
+    "audio/nine_s04.wav",
+    "audio/dark_s02.wav"
+   ],
+   "gaps_s": [
+    0.116,
+    0.256
+   ],
+   "duration_s": 3.073
+  },
+  {
+   "id": "O044",
+   "text": "three eat",
+   "words": 2,
+   "recordings": [
+    "audio/three_s03.wav",
+    "audio/eat_s01.wav"
+   ],
+   "gaps_s": [
+    0.393
+   ],
+   "duration_s": 3.68
+  },
+  {
+   "id": "O045",
+   "text": "dirty friend",
+   "words": 2,
+   "recordings": [
+    "audio/dirty_s01.wav",
+    "audio/friend_s04.wav"
+   ],
+   "gaps_s": [
+    0.344
+   ],
+   "duration_s": 6.835
+  },
+  {
+   "id": "O046",
+   "text": "back window",
+   "words": 2,
+   "recordings": [
+    "audio/back_s02.wav",
+    "audio/window_s02.wav"
+   ],
+   "gaps_s": [
+    0.204
+   ],
+   "duration_s": 2.116
+  },
+  {
+   "id": "O047",
+   "text": "four bathroom phone",
+   "words": 3,
+   "recordings": [
+    "audio/four_s04.wav",
+    "audio/bathroom_s02.wav",
+    "audio/phone_s02.wav"
+   ],
+   "gaps_s": [
+    0.114,
+    0.248
+   ],
+   "duration_s": 5.598
+  },
+  {
+   "id": "O048",
+   "text": "yes stand mother first love",
+   "words": 5,
+   "recordings": [
+    "audio/yes_s04.wav",
+    "audio/stand_s04.wav",
+    "audio/mother_s02.wav",
+    "audio/first_s04.wav",
+    "audio/love_s02.wav"
+   ],
+   "gaps_s": [
+    0.296,
+    0.292,
+    0.209,
+    0.346
+   ],
+   "duration_s": 5.207
+  },
+  {
+   "id": "O049",
+   "text": "done walk right send file",
+   "words": 5,
+   "recordings": [
+    "audio/done_s01.wav",
+    "audio/walk_s03.wav",
+    "audio/right_s04.wav",
+    "audio/send_s04.wav",
+    "audio/file_s03.wav"
+   ],
+   "gaps_s": [
+    0.264,
+    0.182,
+    0.203,
+    0.368
+   ],
+   "duration_s": 7.298
+  },
+  {
+   "id": "O050",
+   "text": "search four bathroom floor finish",
+   "words": 5,
+   "recordings": [
+    "audio/search_s03.wav",
+    "audio/four_s03.wav",
+    "audio/bathroom_s03.wav",
+    "audio/floor_s03.wav",
+    "audio/finish_s03.wav"
+   ],
+   "gaps_s": [
+    0.314,
+    0.288,
+    0.234,
+    0.173
+   ],
+   "duration_s": 5.039
+  },
+  {
+   "id": "O051",
+   "text": "find delete sit who",
+   "words": 4,
+   "recordings": [
+    "audio/find_s02.wav",
+    "audio/delete_s03.wav",
+    "audio/sit_s02.wav",
+    "audio/who_s04.wav"
+   ],
+   "gaps_s": [
+    0.116,
+    0.146,
+    0.207
+   ],
+   "duration_s": 6.903
+  },
+  {
+   "id": "O052",
+   "text": "old give music",
+   "words": 3,
+   "recordings": [
+    "audio/old_s03.wav",
+    "audio/give_s01.wav",
+    "audio/music_s03.wav"
+   ],
+   "gaps_s": [
+    0.177,
+    0.174
+   ],
+   "duration_s": 2.71
+  },
+  {
+   "id": "O053",
+   "text": "bed hello button",
+   "words": 3,
+   "recordings": [
+    "audio/bed_s03.wav",
+    "audio/hello_s02.wav",
+    "audio/button_s04.wav"
+   ],
+   "gaps_s": [
+    0.134,
+    0.397
+   ],
+   "duration_s": 3.02
+  },
+  {
+   "id": "O054",
+   "text": "sad button go",
+   "words": 3,
+   "recordings": [
+    "audio/sad_s02.wav",
+    "audio/button_s01.wav",
+    "audio/go_s02.wav"
+   ],
+   "gaps_s": [
+    0.308,
+    0.335
+   ],
+   "duration_s": 6.079
+  },
+  {
+   "id": "O055",
+   "text": "left finish love",
+   "words": 3,
+   "recordings": [
+    "audio/left_s04.wav",
+    "audio/finish_s02.wav",
+    "audio/love_s03.wav"
+   ],
+   "gaps_s": [
+    0.134,
+    0.264
+   ],
+   "duration_s": 2.153
+  },
+  {
+   "id": "O056",
+   "text": "hello move",
+   "words": 2,
+   "recordings": [
+    "audio/hello_s04.wav",
+    "audio/move_s04.wav"
+   ],
+   "gaps_s": [
+    0.281
+   ],
+   "duration_s": 2.41
+  },
+  {
+   "id": "O057",
+   "text": "close hello tell up",
+   "words": 4,
+   "recordings": [
+    "audio/close_s03.wav",
+    "audio/hello_s01.wav",
+    "audio/tell_s04.wav",
+    "audio/up_s01.wav"
+   ],
+   "gaps_s": [
+    0.272,
+    0.103,
+    0.309
+   ],
+   "duration_s": 4.355
+  },
+  {
+   "id": "O058",
+   "text": "chair window find search",
+   "words": 4,
+   "recordings": [
+    "audio/chair_s03.wav",
+    "audio/window_s03.wav",
+    "audio/find_s01.wav",
+    "audio/search_s02.wav"
+   ],
+   "gaps_s": [
+    0.286,
+    0.38,
+    0.113
+   ],
+   "duration_s": 3.865
+  },
+  {
+   "id": "O059",
+   "text": "last this watch",
+   "words": 3,
+   "recordings": [
+    "audio/last_s04.wav",
+    "audio/this_s02.wav",
+    "audio/watch_s01.wav"
+   ],
+   "gaps_s": [
+    0.334,
+    0.291
+   ],
+   "duration_s": 2.559
+  },
+  {
+   "id": "O060",
+   "text": "water save",
+   "words": 2,
+   "recordings": [
+    "audio/water_s01.wav",
+    "audio/save_s01.wav"
+   ],
+   "gaps_s": [
+    0.258
+   ],
+   "duration_s": 5.474
+  },
+  {
+   "id": "O061",
+   "text": "seven move start bed",
+   "words": 4,
+   "recordings": [
+    "audio/seven_s04.wav",
+    "audio/move_s01.wav",
+    "audio/start_s02.wav",
+    "audio/bed_s02.wav"
+   ],
+   "gaps_s": [
+    0.283,
+    0.115,
+    0.198
+   ],
+   "duration_s": 4.976
+  },
+  {
+   "id": "O062",
+   "text": "yesterday welcome why print",
+   "words": 4,
+   "recordings": [
+    "audio/yesterday_s01.wav",
+    "audio/welcome_s01.wav",
+    "audio/why_s01.wav",
+    "audio/print_s03.wav"
+   ],
+   "gaps_s": [
+    0.169,
+    0.274,
+    0.152
+   ],
+   "duration_s": 10.227
+  },
+  {
+   "id": "O063",
+   "text": "welcome hot",
+   "words": 2,
+   "recordings": [
+    "audio/welcome_s04.wav",
+    "audio/hot_s02.wav"
+   ],
+   "gaps_s": [
+    0.18
+   ],
+   "duration_s": 2.195
+  },
+  {
+   "id": "O064",
+   "text": "tomorrow why",
+   "words": 2,
+   "recordings": [
+    "audio/tomorrow_s02.wav",
+    "audio/why_s04.wav"
+   ],
+   "gaps_s": [
+    0.161
+   ],
+   "duration_s": 2.314
+  },
+  {
+   "id": "O065",
+   "text": "sad here slow help",
+   "words": 4,
+   "recordings": [
+    "audio/sad_s01.wav",
+    "audio/here_s04.wav",
+    "audio/slow_s01.wav",
+    "audio/help_s02.wav"
+   ],
+   "gaps_s": [
+    0.123,
+    0.386,
+    0.256
+   ],
+   "duration_s": 8.798
+  },
+  {
+   "id": "O066",
+   "text": "clean screen what two",
+   "words": 4,
+   "recordings": [
+    "audio/clean_s04.wav",
+    "audio/screen_s04.wav",
+    "audio/what_s01.wav",
+    "audio/two_s03.wav"
+   ],
+   "gaps_s": [
+    0.127,
+    0.167,
+    0.281
+   ],
+   "duration_s": 3.651
+  },
+  {
+   "id": "O067",
+   "text": "yes run three there",
+   "words": 4,
+   "recordings": [
+    "audio/yes_s02.wav",
+    "audio/run_s04.wav",
+    "audio/three_s01.wav",
+    "audio/there_s03.wav"
+   ],
+   "gaps_s": [
+    0.304,
+    0.282,
+    0.246
+   ],
+   "duration_s": 4.905
+  },
+  {
+   "id": "O068",
+   "text": "low yours bad",
+   "words": 3,
+   "recordings": [
+    "audio/low_s03.wav",
+    "audio/yours_s01.wav",
+    "audio/bad_s01.wav"
+   ],
+   "gaps_s": [
+    0.299,
+    0.202
+   ],
+   "duration_s": 2.345
+  },
+  {
+   "id": "O069",
+   "text": "good done thirsty",
+   "words": 3,
+   "recordings": [
+    "audio/good_s02.wav",
+    "audio/done_s04.wav",
+    "audio/thirsty_s04.wav"
+   ],
+   "gaps_s": [
+    0.213,
+    0.224
+   ],
+   "duration_s": 3.22
+  },
+  {
+   "id": "O070",
+   "text": "good go fifty fast",
+   "words": 4,
+   "recordings": [
+    "audio/good_s04.wav",
+    "audio/go_s03.wav",
+    "audio/fifty_s01.wav",
+    "audio/fast_s01.wav"
+   ],
+   "gaps_s": [
+    0.277,
+    0.21,
+    0.222
+   ],
+   "duration_s": 6.296
+  },
+  {
+   "id": "O071",
+   "text": "close here show",
+   "words": 3,
+   "recordings": [
+    "audio/close_s04.wav",
+    "audio/here_s01.wav",
+    "audio/show_s03.wav"
+   ],
+   "gaps_s": [
+    0.297,
+    0.265
+   ],
+   "duration_s": 3.088
+  },
+  {
+   "id": "O072",
+   "text": "small email great late",
+   "words": 4,
+   "recordings": [
+    "audio/small_s02.wav",
+    "audio/email_s04.wav",
+    "audio/great_s04.wav",
+    "audio/late_s02.wav"
+   ],
+   "gaps_s": [
+    0.14,
+    0.167,
+    0.282
+   ],
+   "duration_s": 6.505
+  },
+  {
+   "id": "O073",
+   "text": "go small kitchen three",
+   "words": 4,
+   "recordings": [
+    "audio/go_s04.wav",
+    "audio/small_s04.wav",
+    "audio/kitchen_s02.wav",
+    "audio/three_s02.wav"
+   ],
+   "gaps_s": [
+    0.18,
+    0.151,
+    0.277
+   ],
+   "duration_s": 4.764
+  },
+  {
+   "id": "O074",
+   "text": "slow father quiet",
+   "words": 3,
+   "recordings": [
+    "audio/slow_s02.wav",
+    "audio/father_s04.wav",
+    "audio/quiet_s01.wav"
+   ],
+   "gaps_s": [
+    0.104,
+    0.234
+   ],
+   "duration_s": 3.462
+  },
+  {
+   "id": "O075",
+   "text": "never sleep bring",
+   "words": 3,
+   "recordings": [
+    "audio/never_s03.wav",
+    "audio/sleep_s03.wav",
+    "audio/bring_s01.wav"
+   ],
+   "gaps_s": [
+    0.284,
+    0.383
+   ],
+   "duration_s": 3.431
+  },
+  {
+   "id": "O076",
+   "text": "eat hour write",
+   "words": 3,
+   "recordings": [
+    "audio/eat_s03.wav",
+    "audio/hour_s02.wav",
+    "audio/write_s04.wav"
+   ],
+   "gaps_s": [
+    0.37,
+    0.102
+   ],
+   "duration_s": 8.604
+  },
+  {
+   "id": "O077",
+   "text": "back five mouse ten sit",
+   "words": 5,
+   "recordings": [
+    "audio/back_s01.wav",
+    "audio/five_s04.wav",
+    "audio/mouse_s03.wav",
+    "audio/ten_s01.wav",
+    "audio/sit_s03.wav"
+   ],
+   "gaps_s": [
+    0.308,
+    0.114,
+    0.138,
+    0.322
+   ],
+   "duration_s": 6.018
+  },
+  {
+   "id": "O078",
+   "text": "come always",
+   "words": 2,
+   "recordings": [
+    "audio/come_s04.wav",
+    "audio/always_s01.wav"
+   ],
+   "gaps_s": [
+    0.162
+   ],
+   "duration_s": 6.071
+  },
+  {
+   "id": "O079",
+   "text": "full clean morning",
+   "words": 3,
+   "recordings": [
+    "audio/full_s02.wav",
+    "audio/clean_s03.wav",
+    "audio/morning_s02.wav"
+   ],
+   "gaps_s": [
+    0.336,
+    0.111
+   ],
+   "duration_s": 4.32
+  },
+  {
+   "id": "O080",
+   "text": "open message family",
+   "words": 3,
+   "recordings": [
+    "audio/open_s03.wav",
+    "audio/message_s02.wav",
+    "audio/family_s01.wav"
+   ],
+   "gaps_s": [
+    0.147,
+    0.132
+   ],
+   "duration_s": 3.194
+  },
+  {
+   "id": "O081",
+   "text": "where floor kitchen far open",
+   "words": 5,
+   "recordings": [
+    "audio/where_s04.wav",
+    "audio/floor_s02.wav",
+    "audio/kitchen_s03.wav",
+    "audio/far_s04.wav",
+    "audio/open_s01.wav"
+   ],
+   "gaps_s": [
+    0.355,
+    0.317,
+    0.18,
+    0.342
+   ],
+   "duration_s": 4.295
+  },
+  {
+   "id": "O082",
+   "text": "twenty clean put volume",
+   "words": 4,
+   "recordings": [
+    "audio/twenty_s01.wav",
+    "audio/clean_s01.wav",
+    "audio/put_s03.wav",
+    "audio/volume_s03.wav"
+   ],
+   "gaps_s": [
+    0.259,
+    0.299,
+    0.123
+   ],
+   "duration_s": 9.549
+  },
+  {
+   "id": "O083",
+   "text": "finish table bad",
+   "words": 3,
+   "recordings": [
+    "audio/finish_s04.wav",
+    "audio/table_s01.wav",
+    "audio/bad_s03.wav"
+   ],
+   "gaps_s": [
+    0.164,
+    0.224
+   ],
+   "duration_s": 3.871
+  },
+  {
+   "id": "O084",
+   "text": "old phone listen light",
+   "words": 4,
+   "recordings": [
+    "audio/old_s02.wav",
+    "audio/phone_s03.wav",
+    "audio/listen_s04.wav",
+    "audio/light_s03.wav"
+   ],
+   "gaps_s": [
+    0.322,
+    0.377,
+    0.133
+   ],
+   "duration_s": 3.662
+  },
+  {
+   "id": "O085",
+   "text": "outside father sure",
+   "words": 3,
+   "recordings": [
+    "audio/outside_s03.wav",
+    "audio/father_s03.wav",
+    "audio/sure_s03.wav"
+   ],
+   "gaps_s": [
+    0.181,
+    0.238
+   ],
+   "duration_s": 2.772
+  },
+  {
+   "id": "O086",
+   "text": "but start turn seven done",
+   "words": 5,
+   "recordings": [
+    "audio/but_s04.wav",
+    "audio/start_s04.wav",
+    "audio/turn_s04.wav",
+    "audio/seven_s01.wav",
+    "audio/done_s03.wav"
+   ],
+   "gaps_s": [
+    0.338,
+    0.376,
+    0.224,
+    0.215
+   ],
+   "duration_s": 8.322
+  },
+  {
+   "id": "O087",
+   "text": "today mine call loud there",
+   "words": 5,
+   "recordings": [
+    "audio/today_s01.wav",
+    "audio/mine_s04.wav",
+    "audio/call_s04.wav",
+    "audio/loud_s02.wav",
+    "audio/there_s04.wav"
+   ],
+   "gaps_s": [
+    0.19,
+    0.224,
+    0.213,
+    0.334
+   ],
+   "duration_s": 6.794
+  },
+  {
+   "id": "O088",
+   "text": "screen today pull yes fifty",
+   "words": 5,
+   "recordings": [
+    "audio/screen_s01.wav",
+    "audio/today_s04.wav",
+    "audio/pull_s01.wav",
+    "audio/yes_s01.wav",
+    "audio/fifty_s02.wav"
+   ],
+   "gaps_s": [
+    0.128,
+    0.295,
+    0.182,
+    0.145
+   ],
+   "duration_s": 5.416
+  },
+  {
+   "id": "O089",
+   "text": "read save easy",
+   "words": 3,
+   "recordings": [
+    "audio/read_s03.wav",
+    "audio/save_s02.wav",
+    "audio/easy_s01.wav"
+   ],
+   "gaps_s": [
+    0.148,
+    0.196
+   ],
+   "duration_s": 6.567
+  },
+  {
+   "id": "O090",
+   "text": "hard okay computer",
+   "words": 3,
+   "recordings": [
+    "audio/hard_s01.wav",
+    "audio/okay_s01.wav",
+    "audio/computer_s03.wav"
+   ],
+   "gaps_s": [
+    0.289,
+    0.346
+   ],
+   "duration_s": 5.895
+  },
+  {
+   "id": "O091",
+   "text": "home table soon week",
+   "words": 4,
+   "recordings": [
+    "audio/home_s04.wav",
+    "audio/table_s02.wav",
+    "audio/soon_s01.wav",
+    "audio/week_s04.wav"
+   ],
+   "gaps_s": [
+    0.239,
+    0.165,
+    0.177
+   ],
+   "duration_s": 11.502
+  },
+  {
+   "id": "O092",
+   "text": "print family sleep when new",
+   "words": 5,
+   "recordings": [
+    "audio/print_s04.wav",
+    "audio/family_s03.wav",
+    "audio/sleep_s02.wav",
+    "audio/when_s04.wav",
+    "audio/new_s04.wav"
+   ],
+   "gaps_s": [
+    0.324,
+    0.381,
+    0.38,
+    0.328
+   ],
+   "duration_s": 9.479
+  },
+  {
+   "id": "O093",
+   "text": "fifty room stop",
+   "words": 3,
+   "recordings": [
+    "audio/fifty_s04.wav",
+    "audio/room_s02.wav",
+    "audio/stop_s02.wav"
+   ],
+   "gaps_s": [
+    0.199,
+    0.21
+   ],
+   "duration_s": 4.906
+  },
+  {
+   "id": "O094",
+   "text": "music name new save ten",
+   "words": 5,
+   "recordings": [
+    "audio/music_s04.wav",
+    "audio/name_s02.wav",
+    "audio/new_s02.wav",
+    "audio/save_s03.wav",
+    "audio/ten_s02.wav"
+   ],
+   "gaps_s": [
+    0.195,
+    0.204,
+    0.235,
+    0.11
+   ],
+   "duration_s": 8.41
+  },
+  {
+   "id": "O095",
+   "text": "eight sit from quiet morning",
+   "words": 5,
+   "recordings": [
+    "audio/eight_s01.wav",
+    "audio/sit_s01.wav",
+    "audio/from_s04.wav",
+    "audio/quiet_s02.wav",
+    "audio/morning_s04.wav"
+   ],
+   "gaps_s": [
+    0.289,
+    0.195,
+    0.195,
+    0.379
+   ],
+   "duration_s": 7.362
+  },
+  {
+   "id": "O096",
+   "text": "close name",
+   "words": 2,
+   "recordings": [
+    "audio/close_s02.wav",
+    "audio/name_s04.wav"
+   ],
+   "gaps_s": [
+    0.399
+   ],
+   "duration_s": 2.717
+  },
+  {
+   "id": "O097",
+   "text": "cold walk twenty more",
+   "words": 4,
+   "recordings": [
+    "audio/cold_s04.wav",
+    "audio/walk_s02.wav",
+    "audio/twenty_s04.wav",
+    "audio/more_s01.wav"
+   ],
+   "gaps_s": [
+    0.19,
+    0.353,
+    0.333
+   ],
+   "duration_s": 6.023
+  },
+  {
+   "id": "O098",
+   "text": "sad sure room finish",
+   "words": 4,
+   "recordings": [
+    "audio/sad_s03.wav",
+    "audio/sure_s01.wav",
+    "audio/room_s01.wav",
+    "audio/finish_s01.wav"
+   ],
+   "gaps_s": [
+    0.11,
+    0.332,
+    0.382
+   ],
+   "duration_s": 5.357
+  },
+  {
+   "id": "O099",
+   "text": "this where tell",
+   "words": 3,
+   "recordings": [
+    "audio/this_s01.wav",
+    "audio/where_s01.wav",
+    "audio/tell_s02.wav"
+   ],
+   "gaps_s": [
+    0.394,
+    0.247
+   ],
+   "duration_s": 7.914
+  },
+  {
+   "id": "O100",
+   "text": "with down",
+   "words": 2,
+   "recordings": [
+    "audio/with_s03.wav",
+    "audio/down_s03.wav"
+   ],
+   "gaps_s": [
+    0.37
+   ],
+   "duration_s": 5.051
+  },
+  {
+   "id": "O101",
+   "text": "run why",
+   "words": 2,
+   "recordings": [
+    "audio/run_s03.wav",
+    "audio/why_s02.wav"
+   ],
+   "gaps_s": [
+    0.201
+   ],
+   "duration_s": 2.083
+  },
+  {
+   "id": "O102",
+   "text": "that last",
+   "words": 2,
+   "recordings": [
+    "audio/that_s03.wav",
+    "audio/last_s01.wav"
+   ],
+   "gaps_s": [
+    0.355
+   ],
+   "duration_s": 6.991
+  },
+  {
+   "id": "O103",
+   "text": "come wait nurse",
+   "words": 3,
+   "recordings": [
+    "audio/come_s01.wav",
+    "audio/wait_s03.wav",
+    "audio/nurse_s01.wav"
+   ],
+   "gaps_s": [
+    0.129,
+    0.27
+   ],
+   "duration_s": 4.213
+  },
+  {
+   "id": "O104",
+   "text": "and keyboard nurse",
+   "words": 3,
+   "recordings": [
+    "audio/and_s01.wav",
+    "audio/keyboard_s02.wav",
+    "audio/nurse_s02.wav"
+   ],
+   "gaps_s": [
+    0.173,
+    0.174
+   ],
+   "duration_s": 5.275
+  },
+  {
+   "id": "O105",
+   "text": "message eat soon",
+   "words": 3,
+   "recordings": [
+    "audio/message_s04.wav",
+    "audio/eat_s04.wav",
+    "audio/soon_s02.wav"
+   ],
+   "gaps_s": [
+    0.203,
+    0.33
+   ],
+   "duration_s": 2.851
+  },
+  {
+   "id": "O106",
+   "text": "name chair",
+   "words": 2,
+   "recordings": [
+    "audio/name_s01.wav",
+    "audio/chair_s02.wav"
+   ],
+   "gaps_s": [
+    0.261
+   ],
+   "duration_s": 3.624
+  },
+  {
+   "id": "O107",
+   "text": "five now",
+   "words": 2,
+   "recordings": [
+    "audio/five_s02.wav",
+    "audio/now_s03.wav"
+   ],
+   "gaps_s": [
+    0.384
+   ],
+   "duration_s": 3.572
+  },
+  {
+   "id": "O108",
+   "text": "family please good tired",
+   "words": 4,
+   "recordings": [
+    "audio/family_s02.wav",
+    "audio/please_s03.wav",
+    "audio/good_s01.wav",
+    "audio/tired_s03.wav"
+   ],
+   "gaps_s": [
+    0.166,
+    0.27,
+    0.105
+   ],
+   "duration_s": 3.219
+  },
+  {
+   "id": "O109",
+   "text": "more sister night kitchen later",
+   "words": 5,
+   "recordings": [
+    "audio/more_s02.wav",
+    "audio/sister_s03.wav",
+    "audio/night_s04.wav",
+    "audio/kitchen_s01.wav",
+    "audio/later_s02.wav"
+   ],
+   "gaps_s": [
+    0.358,
+    0.249,
+    0.172,
+    0.232
+   ],
+   "duration_s": 8.611
+  },
+  {
+   "id": "O110",
+   "text": "battery with side",
+   "words": 3,
+   "recordings": [
+    "audio/battery_s03.wav",
+    "audio/with_s04.wav",
+    "audio/side_s01.wav"
+   ],
+   "gaps_s": [
+    0.262,
+    0.119
+   ],
+   "duration_s": 10.089
+  },
+  {
+   "id": "O111",
+   "text": "give mouse",
+   "words": 2,
+   "recordings": [
+    "audio/give_s03.wav",
+    "audio/mouse_s02.wav"
+   ],
+   "gaps_s": [
+    0.367
+   ],
+   "duration_s": 2.585
+  },
+  {
+   "id": "O112",
+   "text": "sorry low",
+   "words": 2,
+   "recordings": [
+    "audio/sorry_s02.wav",
+    "audio/low_s01.wav"
+   ],
+   "gaps_s": [
+    0.116
+   ],
+   "duration_s": 5.605
+  },
+  {
+   "id": "O113",
+   "text": "yours where nurse with full",
+   "words": 5,
+   "recordings": [
+    "audio/yours_s03.wav",
+    "audio/where_s03.wav",
+    "audio/nurse_s04.wav",
+    "audio/with_s01.wav",
+    "audio/full_s04.wav"
+   ],
+   "gaps_s": [
+    0.163,
+    0.302,
+    0.37,
+    0.26
+   ],
+   "duration_s": 6.142
+  },
+  {
+   "id": "O114",
+   "text": "new happy",
+   "words": 2,
+   "recordings": [
+    "audio/new_s03.wav",
+    "audio/happy_s03.wav"
+   ],
+   "gaps_s": [
+    0.22
+   ],
+   "duration_s": 3.592
+  },
+  {
+   "id": "O115",
+   "text": "tired write bring",
+   "words": 3,
+   "recordings": [
+    "audio/tired_s02.wav",
+    "audio/write_s01.wav",
+    "audio/bring_s03.wav"
+   ],
+   "gaps_s": [
+    0.119,
+    0.325
+   ],
+   "duration_s": 5.604
+  },
+  {
+   "id": "O116",
+   "text": "down tomorrow okay",
+   "words": 3,
+   "recordings": [
+    "audio/down_s01.wav",
+    "audio/tomorrow_s01.wav",
+    "audio/okay_s02.wav"
+   ],
+   "gaps_s": [
+    0.282,
+    0.33
+   ],
+   "duration_s": 9.894
+  },
+  {
+   "id": "O117",
+   "text": "no search back",
+   "words": 3,
+   "recordings": [
+    "audio/no_s03.wav",
+    "audio/search_s01.wav",
+    "audio/back_s03.wav"
+   ],
+   "gaps_s": [
+    0.376,
+    0.294
+   ],
+   "duration_s": 2.835
+  },
+  {
+   "id": "O118",
+   "text": "more again",
+   "words": 2,
+   "recordings": [
+    "audio/more_s03.wav",
+    "audio/again_s01.wav"
+   ],
+   "gaps_s": [
+    0.364
+   ],
+   "duration_s": 2.812
+  },
+  {
+   "id": "O119",
+   "text": "eight message",
+   "words": 2,
+   "recordings": [
+    "audio/eight_s02.wav",
+    "audio/message_s01.wav"
+   ],
+   "gaps_s": [
+    0.187
+   ],
+   "duration_s": 1.965
+  },
+  {
+   "id": "O120",
+   "text": "music never thanks",
+   "words": 3,
+   "recordings": [
+    "audio/music_s01.wav",
+    "audio/never_s01.wav",
+    "audio/thanks_s03.wav"
+   ],
+   "gaps_s": [
+    0.393,
+    0.301
+   ],
+   "duration_s": 5.3
+  },
+  {
+   "id": "O121",
+   "text": "battery big",
+   "words": 2,
+   "recordings": [
+    "audio/battery_s02.wav",
+    "audio/big_s01.wav"
+   ],
+   "gaps_s": [
+    0.313
+   ],
+   "duration_s": 2.407
+  },
+  {
+   "id": "O122",
+   "text": "turn take easy video six",
+   "words": 5,
+   "recordings": [
+    "audio/turn_s02.wav",
+    "audio/take_s01.wav",
+    "audio/easy_s03.wav",
+    "audio/video_s04.wav",
+    "audio/six_s01.wav"
+   ],
+   "gaps_s": [
+    0.382,
+    0.114,
+    0.122,
+    0.165
+   ],
+   "duration_s": 8.565
+  },
+  {
+   "id": "O123",
+   "text": "late wait internet",
+   "words": 3,
+   "recordings": [
+    "audio/late_s01.wav",
+    "audio/wait_s01.wav",
+    "audio/internet_s04.wav"
+   ],
+   "gaps_s": [
+    0.295,
+    0.125
+   ],
+   "duration_s": 8.113
+  },
+  {
+   "id": "O124",
+   "text": "outside sister done",
+   "words": 3,
+   "recordings": [
+    "audio/outside_s04.wav",
+    "audio/sister_s01.wav",
+    "audio/done_s02.wav"
+   ],
+   "gaps_s": [
+    0.143,
+    0.17
+   ],
+   "duration_s": 3.316
+  },
+  {
+   "id": "O125",
+   "text": "up screen happy",
+   "words": 3,
+   "recordings": [
+    "audio/up_s02.wav",
+    "audio/screen_s03.wav",
+    "audio/happy_s02.wav"
+   ],
+   "gaps_s": [
+    0.106,
+    0.192
+   ],
+   "duration_s": 2.368
+  },
+  {
+   "id": "O126",
+   "text": "tell tomorrow",
+   "words": 2,
+   "recordings": [
+    "audio/tell_s03.wav",
+    "audio/tomorrow_s04.wav"
+   ],
+   "gaps_s": [
+    0.38
+   ],
+   "duration_s": 2.548
+  },
+  {
+   "id": "O127",
+   "text": "week keyboard",
+   "words": 2,
+   "recordings": [
+    "audio/week_s01.wav",
+    "audio/keyboard_s04.wav"
+   ],
+   "gaps_s": [
+    0.247
+   ],
+   "duration_s": 5.151
+  },
+  {
+   "id": "O128",
+   "text": "again walk",
+   "words": 2,
+   "recordings": [
+    "audio/again_s02.wav",
+    "audio/walk_s04.wav"
+   ],
+   "gaps_s": [
+    0.154
+   ],
+   "duration_s": 2.546
+  },
+  {
+   "id": "O129",
+   "text": "room there early",
+   "words": 3,
+   "recordings": [
+    "audio/room_s04.wav",
+    "audio/there_s02.wav",
+    "audio/early_s03.wav"
+   ],
+   "gaps_s": [
+    0.145,
+    0.1
+   ],
+   "duration_s": 2.719
+  },
+  {
+   "id": "O130",
+   "text": "power here now that message",
+   "words": 5,
+   "recordings": [
+    "audio/power_s01.wav",
+    "audio/here_s03.wav",
+    "audio/now_s02.wav",
+    "audio/that_s04.wav",
+    "audio/message_s03.wav"
+   ],
+   "gaps_s": [
+    0.217,
+    0.323,
+    0.243,
+    0.117
+   ],
+   "duration_s": 6.295
+  },
+  {
+   "id": "O131",
+   "text": "video sorry how low",
+   "words": 4,
+   "recordings": [
+    "audio/video_s01.wav",
+    "audio/sorry_s01.wav",
+    "audio/how_s01.wav",
+    "audio/low_s04.wav"
+   ],
+   "gaps_s": [
+    0.339,
+    0.296,
+    0.32
+   ],
+   "duration_s": 3.507
+  },
+  {
+   "id": "O132",
+   "text": "no up small",
+   "words": 3,
+   "recordings": [
+    "audio/no_s04.wav",
+    "audio/up_s03.wav",
+    "audio/small_s01.wav"
+   ],
+   "gaps_s": [
+    0.182,
+    0.258
+   ],
+   "duration_s": 5.716
+  },
+  {
+   "id": "O133",
+   "text": "this tired open corner",
+   "words": 4,
+   "recordings": [
+    "audio/this_s03.wav",
+    "audio/tired_s04.wav",
+    "audio/open_s04.wav",
+    "audio/corner_s04.wav"
+   ],
+   "gaps_s": [
+    0.304,
+    0.191,
+    0.218
+   ],
+   "duration_s": 3.37
+  },
+  {
+   "id": "O134",
+   "text": "sorry read write",
+   "words": 3,
+   "recordings": [
+    "audio/sorry_s04.wav",
+    "audio/read_s01.wav",
+    "audio/write_s02.wav"
+   ],
+   "gaps_s": [
+    0.3,
+    0.119
+   ],
+   "duration_s": 3.024
+  },
+  {
+   "id": "O135",
+   "text": "play computer great",
+   "words": 3,
+   "recordings": [
+    "audio/play_s03.wav",
+    "audio/computer_s02.wav",
+    "audio/great_s02.wav"
+   ],
+   "gaps_s": [
+    0.326,
+    0.242
+   ],
+   "duration_s": 5.042
+  },
+  {
+   "id": "O136",
+   "text": "week sister brother",
+   "words": 3,
+   "recordings": [
+    "audio/week_s03.wav",
+    "audio/sister_s04.wav",
+    "audio/brother_s03.wav"
+   ],
+   "gaps_s": [
+    0.378,
+    0.301
+   ],
+   "duration_s": 10.451
+  },
+  {
+   "id": "O137",
+   "text": "where mother floor volume friend",
+   "words": 5,
+   "recordings": [
+    "audio/where_s02.wav",
+    "audio/mother_s01.wav",
+    "audio/floor_s01.wav",
+    "audio/volume_s04.wav",
+    "audio/friend_s03.wav"
+   ],
+   "gaps_s": [
+    0.311,
+    0.165,
+    0.153,
+    0.394
+   ],
+   "duration_s": 5.125
+  },
+  {
+   "id": "O138",
+   "text": "near button wall bring",
+   "words": 4,
+   "recordings": [
+    "audio/near_s04.wav",
+    "audio/button_s03.wav",
+    "audio/wall_s01.wav",
+    "audio/bring_s04.wav"
+   ],
+   "gaps_s": [
+    0.398,
+    0.261,
+    0.172
+   ],
+   "duration_s": 4.06
+  },
+  {
+   "id": "O139",
+   "text": "mouse which",
+   "words": 2,
+   "recordings": [
+    "audio/mouse_s04.wav",
+    "audio/which_s04.wav"
+   ],
+   "gaps_s": [
+    0.377
+   ],
+   "duration_s": 2.305
+  },
+  {
+   "id": "O140",
+   "text": "empty why call always close",
+   "words": 5,
+   "recordings": [
+    "audio/empty_s04.wav",
+    "audio/why_s03.wav",
+    "audio/call_s02.wav",
+    "audio/always_s02.wav",
+    "audio/close_s01.wav"
+   ],
+   "gaps_s": [
+    0.283,
+    0.219,
+    0.317,
+    0.223
+   ],
+   "duration_s": 7.359
+  },
+  {
+   "id": "O141",
+   "text": "yours four listen start",
+   "words": 4,
+   "recordings": [
+    "audio/yours_s02.wav",
+    "audio/four_s02.wav",
+    "audio/listen_s03.wav",
+    "audio/start_s01.wav"
+   ],
+   "gaps_s": [
+    0.298,
+    0.272,
+    0.336
+   ],
+   "duration_s": 4.556
+  },
+  {
+   "id": "O142",
+   "text": "and high cold corner",
+   "words": 4,
+   "recordings": [
+    "audio/and_s03.wav",
+    "audio/high_s04.wav",
+    "audio/cold_s01.wav",
+    "audio/corner_s01.wav"
+   ],
+   "gaps_s": [
+    0.299,
+    0.304,
+    0.334
+   ],
+   "duration_s": 8.038
+  },
+  {
+   "id": "O143",
+   "text": "seven video wall inside",
+   "words": 4,
+   "recordings": [
+    "audio/seven_s03.wav",
+    "audio/video_s02.wav",
+    "audio/wall_s04.wav",
+    "audio/inside_s04.wav"
+   ],
+   "gaps_s": [
+    0.336,
+    0.301,
+    0.317
+   ],
+   "duration_s": 5.002
+  },
+  {
+   "id": "O144",
+   "text": "that hello near",
+   "words": 3,
+   "recordings": [
+    "audio/that_s02.wav",
+    "audio/hello_s03.wav",
+    "audio/near_s02.wav"
+   ],
+   "gaps_s": [
+    0.396,
+    0.251
+   ],
+   "duration_s": 3.558
+  },
+  {
+   "id": "O145",
+   "text": "give old",
+   "words": 2,
+   "recordings": [
+    "audio/give_s04.wav",
+    "audio/old_s01.wav"
+   ],
+   "gaps_s": [
+    0.12
+   ],
+   "duration_s": 4.925
+  },
+  {
+   "id": "O146",
+   "text": "mouse food light",
+   "words": 3,
+   "recordings": [
+    "audio/mouse_s01.wav",
+    "audio/food_s04.wav",
+    "audio/light_s01.wav"
+   ],
+   "gaps_s": [
+    0.331,
+    0.323
+   ],
+   "duration_s": 5.916
+  },
+  {
+   "id": "O147",
+   "text": "early first nurse",
+   "words": 3,
+   "recordings": [
+    "audio/early_s04.wav",
+    "audio/first_s01.wav",
+    "audio/nurse_s03.wav"
+   ],
+   "gaps_s": [
+    0.168,
+    0.263
+   ],
+   "duration_s": 2.896
+  },
+  {
+   "id": "O148",
+   "text": "right email goodbye thanks",
+   "words": 4,
+   "recordings": [
+    "audio/right_s01.wav",
+    "audio/email_s01.wav",
+    "audio/goodbye_s02.wav",
+    "audio/thanks_s04.wav"
+   ],
+   "gaps_s": [
+    0.127,
+    0.39,
+    0.103
+   ],
+   "duration_s": 9.65
+  },
+  {
+   "id": "O149",
+   "text": "table run empty this",
+   "words": 4,
+   "recordings": [
+    "audio/table_s04.wav",
+    "audio/run_s01.wav",
+    "audio/empty_s02.wav",
+    "audio/this_s04.wav"
+   ],
+   "gaps_s": [
+    0.118,
+    0.373,
+    0.18
+   ],
+   "duration_s": 4.839
+  },
+  {
+   "id": "O150",
+   "text": "how volume help dirty",
+   "words": 4,
+   "recordings": [
+    "audio/how_s03.wav",
+    "audio/volume_s02.wav",
+    "audio/help_s04.wav",
+    "audio/dirty_s02.wav"
+   ],
+   "gaps_s": [
+    0.118,
+    0.363,
+    0.135
+   ],
+   "duration_s": 3.88
+  },
+  {
+   "id": "O151",
+   "text": "morning wall what dirty",
+   "words": 4,
+   "recordings": [
+    "audio/morning_s01.wav",
+    "audio/wall_s02.wav",
+    "audio/what_s04.wav",
+    "audio/dirty_s04.wav"
+   ],
+   "gaps_s": [
+    0.384,
+    0.113,
+    0.154
+   ],
+   "duration_s": 4.328
+  },
+  {
+   "id": "O152",
+   "text": "left push",
+   "words": 2,
+   "recordings": [
+    "audio/left_s01.wav",
+    "audio/push_s04.wav"
+   ],
+   "gaps_s": [
+    0.3
+   ],
+   "duration_s": 2.732
+  },
+  {
+   "id": "O153",
+   "text": "welcome phone mine music night",
+   "words": 5,
+   "recordings": [
+    "audio/welcome_s03.wav",
+    "audio/phone_s04.wav",
+    "audio/mine_s03.wav",
+    "audio/music_s02.wav",
+    "audio/night_s03.wav"
+   ],
+   "gaps_s": [
+    0.295,
+    0.161,
+    0.172,
+    0.282
+   ],
+   "duration_s": 4.776
+  },
+  {
+   "id": "O154",
+   "text": "hot read print yesterday",
+   "words": 4,
+   "recordings": [
+    "audio/hot_s04.wav",
+    "audio/read_s02.wav",
+    "audio/print_s02.wav",
+    "audio/yesterday_s04.wav"
+   ],
+   "gaps_s": [
+    0.287,
+    0.13,
+    0.363
+   ],
+   "duration_s": 7.126
+  },
+  {
+   "id": "O155",
+   "text": "outside easy who",
+   "words": 3,
+   "recordings": [
+    "audio/outside_s02.wav",
+    "audio/easy_s04.wav",
+    "audio/who_s02.wav"
+   ],
+   "gaps_s": [
+    0.229,
+    0.263
+   ],
+   "duration_s": 4.069
+  },
+  {
+   "id": "O156",
+   "text": "thirsty time",
+   "words": 2,
+   "recordings": [
+    "audio/thirsty_s02.wav",
+    "audio/time_s04.wav"
+   ],
+   "gaps_s": [
+    0.285
+   ],
+   "duration_s": 2.373
+  },
+  {
+   "id": "O157",
+   "text": "late eight thirsty",
+   "words": 3,
+   "recordings": [
+    "audio/late_s04.wav",
+    "audio/eight_s04.wav",
+    "audio/thirsty_s01.wav"
+   ],
+   "gaps_s": [
+    0.338,
+    0.149
+   ],
+   "duration_s": 4.001
+  },
+  {
+   "id": "O158",
+   "text": "again hundred loud night yes",
+   "words": 5,
+   "recordings": [
+    "audio/again_s03.wav",
+    "audio/hundred_s01.wav",
+    "audio/loud_s04.wav",
+    "audio/night_s01.wav",
+    "audio/yes_s03.wav"
+   ],
+   "gaps_s": [
+    0.229,
+    0.197,
+    0.339,
+    0.321
+   ],
+   "duration_s": 8.582
+  },
+  {
+   "id": "O159",
+   "text": "far bring month pain inside",
+   "words": 5,
+   "recordings": [
+    "audio/far_s02.wav",
+    "audio/bring_s02.wav",
+    "audio/month_s03.wav",
+    "audio/pain_s03.wav",
+    "audio/inside_s03.wav"
+   ],
+   "gaps_s": [
+    0.154,
+    0.217,
+    0.322,
+    0.141
+   ],
+   "duration_s": 7.363
+  },
+  {
+   "id": "O160",
+   "text": "far hour down",
+   "words": 3,
+   "recordings": [
+    "audio/far_s01.wav",
+    "audio/hour_s01.wav",
+    "audio/down_s02.wav"
+   ],
+   "gaps_s": [
+    0.256,
+    0.127
+   ],
+   "duration_s": 3.815
+  },
+  {
+   "id": "O161",
+   "text": "okay right love",
+   "words": 3,
+   "recordings": [
+    "audio/okay_s04.wav",
+    "audio/right_s03.wav",
+    "audio/love_s04.wav"
+   ],
+   "gaps_s": [
+    0.345,
+    0.213
+   ],
+   "duration_s": 3.802
+  },
+  {
+   "id": "O162",
+   "text": "brother sit",
+   "words": 2,
+   "recordings": [
+    "audio/brother_s01.wav",
+    "audio/sit_s04.wav"
+   ],
+   "gaps_s": [
+    0.17
+   ],
+   "duration_s": 3.026
+  },
+  {
+   "id": "O163",
+   "text": "sure walk near",
+   "words": 3,
+   "recordings": [
+    "audio/sure_s02.wav",
+    "audio/walk_s01.wav",
+    "audio/near_s03.wav"
+   ],
+   "gaps_s": [
+    0.365,
+    0.153
+   ],
+   "duration_s": 3.073
+  },
+  {
+   "id": "O164",
+   "text": "but slow save",
+   "words": 3,
+   "recordings": [
+    "audio/but_s01.wav",
+    "audio/slow_s04.wav",
+    "audio/save_s04.wav"
+   ],
+   "gaps_s": [
+    0.187,
+    0.223
+   ],
+   "duration_s": 4.699
+  },
+  {
+   "id": "O165",
+   "text": "cold volume",
+   "words": 2,
+   "recordings": [
+    "audio/cold_s02.wav",
+    "audio/volume_s01.wav"
+   ],
+   "gaps_s": [
+    0.351
+   ],
+   "duration_s": 3.151
+  },
+  {
+   "id": "O166",
+   "text": "nine delete",
+   "words": 2,
+   "recordings": [
+    "audio/nine_s03.wav",
+    "audio/delete_s01.wav"
+   ],
+   "gaps_s": [
+    0.372
+   ],
+   "duration_s": 6.246
+  },
+  {
+   "id": "O167",
+   "text": "high pain",
+   "words": 2,
+   "recordings": [
+    "audio/high_s03.wav",
+    "audio/pain_s01.wav"
+   ],
+   "gaps_s": [
+    0.256
+   ],
+   "duration_s": 2.563
+  },
+  {
+   "id": "O168",
+   "text": "what later corner",
+   "words": 3,
+   "recordings": [
+    "audio/what_s03.wav",
+    "audio/later_s04.wav",
+    "audio/corner_s03.wav"
+   ],
+   "gaps_s": [
+    0.39,
+    0.328
+   ],
+   "duration_s": 3.355
+  },
+  {
+   "id": "O169",
+   "text": "four no ten door",
+   "words": 4,
+   "recordings": [
+    "audio/four_s01.wav",
+    "audio/no_s01.wav",
+    "audio/ten_s03.wav",
+    "audio/door_s03.wav"
+   ],
+   "gaps_s": [
+    0.27,
+    0.39,
+    0.365
+   ],
+   "duration_s": 6.085
+  },
+  {
+   "id": "O170",
+   "text": "hundred medicine drink",
+   "words": 3,
+   "recordings": [
+    "audio/hundred_s03.wav",
+    "audio/medicine_s01.wav",
+    "audio/drink_s03.wav"
+   ],
+   "gaps_s": [
+    0.363,
+    0.13
+   ],
+   "duration_s": 4.701
+  },
+  {
+   "id": "O171",
+   "text": "side goodbye file welcome because",
+   "words": 5,
+   "recordings": [
+    "audio/side_s04.wav",
+    "audio/goodbye_s01.wav",
+    "audio/file_s02.wav",
+    "audio/welcome_s02.wav",
+    "audio/because_s03.wav"
+   ],
+   "gaps_s": [
+    0.31,
+    0.285,
+    0.207,
+    0.354
+   ],
+   "duration_s": 4.605
+  },
+  {
+   "id": "O172",
+   "text": "fine watch",
+   "words": 2,
+   "recordings": [
+    "audio/fine_s03.wav",
+    "audio/watch_s03.wav"
+   ],
+   "gaps_s": [
+    0.187
+   ],
+   "duration_s": 2.338
+  },
+  {
+   "id": "O173",
+   "text": "empty camera mine",
+   "words": 3,
+   "recordings": [
+    "audio/empty_s03.wav",
+    "audio/camera_s04.wav",
+    "audio/mine_s01.wav"
+   ],
+   "gaps_s": [
+    0.288,
+    0.117
+   ],
+   "duration_s": 3.395
+  },
+  {
+   "id": "O174",
+   "text": "five battery",
+   "words": 2,
+   "recordings": [
+    "audio/five_s03.wav",
+    "audio/battery_s04.wav"
+   ],
+   "gaps_s": [
+    0.146
+   ],
+   "duration_s": 2.424
+  },
+  {
+   "id": "O175",
+   "text": "send show",
+   "words": 2,
+   "recordings": [
+    "audio/send_s02.wav",
+    "audio/show_s02.wav"
+   ],
+   "gaps_s": [
+    0.314
+   ],
+   "duration_s": 4.09
+  },
+  {
+   "id": "O176",
+   "text": "month last",
+   "words": 2,
+   "recordings": [
+    "audio/month_s04.wav",
+    "audio/last_s03.wav"
+   ],
+   "gaps_s": [
+    0.344
+   ],
+   "duration_s": 2.698
+  },
+  {
+   "id": "O177",
+   "text": "last medicine hot about hungry",
+   "words": 5,
+   "recordings": [
+    "audio/last_s02.wav",
+    "audio/medicine_s03.wav",
+    "audio/hot_s03.wav",
+    "audio/about_s02.wav",
+    "audio/hungry_s02.wav"
+   ],
+   "gaps_s": [
+    0.171,
+    0.202,
+    0.313,
+    0.162
+   ],
+   "duration_s": 8.068
+  }
+ ]
+}
