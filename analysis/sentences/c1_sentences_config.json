@@ -1,0 +1,114 @@
+{
+ "frozen_on": "2026-11-08",
+ "approved_by": "Sulaiman, 8 November 2026: write the analysis plan for Contribution 1 on sentences and commit it before any sentence recording is decoded by the unadapted recognisers",
+ "plan": "analysis/sentences/C1_SENTENCES_PLAN.md (the full text); EXTENSION_PLAN.md, Phase 16b",
+ "data": {
+  "corpus": "data/processed_sentences",
+  "splits_decoded": ["train", "dev"],
+  "recordings": {"train": 192, "dev": 28, "total": 220},
+  "reference_words": {"train": 640, "dev": 92, "total": 732},
+  "sentence_texts": 60,
+  "audio_seconds": 667.9,
+  "test": "the 20 test recordings are not decoded and no test output is read"
+ },
+ "decoding": {
+  "order": [
+   "pdsr eval --config configs/whisper_medium_zeroshot.yaml --split dev --runs runs/zeroshot_recheck",
+   "pdsr eval --config configs/wav2vec2_large_zeroshot.yaml --split dev --runs runs/zeroshot_recheck",
+   "pdsr eval --config configs/whisper_medium_zeroshot_sentences.yaml --split train",
+   "pdsr eval --run runs/whisper_medium_zeroshot_sentences_1337 --split dev",
+   "pdsr eval --config configs/wav2vec2_large_zeroshot_sentences.yaml --split train",
+   "pdsr eval --run runs/wav2vec2_large_zeroshot_sentences_1337 --split dev"
+  ],
+  "whisper": "Whisper-medium, no adaptation, language en, task transcribe, beam 5, no sampling, max_new_tokens 128 (pdsr/evaluate.py, unchanged)",
+  "wav2vec2": "wav2vec2-large-960h, no adaptation, greedy CTC (pdsr/evaluate.py, unchanged)",
+  "audio": "the processed corpus files as they are (16 kHz mono, leading and trailing silence removed), no peak normalisation, as in the word zero-shot runs",
+  "software_check": "the first two commands decode the 80 development words again with today's software; each output is compared with runs/<model>_zeroshot_1337/predictions_dev.jsonl after the normaliser below, and the number that differ is reported; nothing is changed because of it",
+  "gpu": "one command at a time, no other GPU job running; an interrupted command is restarted from zero and the interruption is logged"
+ },
+ "inputs_frozen": {
+  "confusion_graph": {
+   "path": "reports/contribution1/confusion_graph.json",
+   "sha256": "6b8fe1ebe6dd35f3c9568ed8254b0b9477498a58acdbdd0936bf83269b5df090",
+   "rows": 183,
+   "edges": 2156,
+   "built_from": "train and dev zero-shot errors of both recognisers on single words (analysis/contribution1/build_confusion_graph.py); never rebuilt or imported here"
+  },
+  "confusion_pairs": {
+   "path": "reports/contribution1/confusion_pairs.jsonl",
+   "sha256": "046da39f6e800b31f303866e4a71402c0e324b6b1e17501ab08f935de79bfa87",
+   "rows": 1190
+  },
+  "vocab_phonemes": {
+   "path": "analysis/contribution1/vocab_phonemes.json",
+   "sha256": "d0f27ac94ee1b2aa4af3004d802c955d8fccb52cfd0805e03e3ed8f458f32827"
+  },
+  "words_alone": [
+   "runs/whisper_medium_zeroshot_1337/predictions_train.jsonl",
+   "runs/whisper_medium_zeroshot_1337/predictions_dev.jsonl",
+   "runs/wav2vec2_large_zeroshot_1337/predictions_train.jsonl",
+   "runs/wav2vec2_large_zeroshot_1337/predictions_dev.jsonl"
+  ],
+  "sentence_model_dev": [
+   "runs/sentences_dev/whisper_medium_lora_sentences_random_1337/real_sentences.jsonl",
+   "runs/sentences_dev/whisper_medium_lora_sentences_random_2024/real_sentences.jsonl",
+   "runs/sentences_dev/whisper_medium_lora_sentences_random_42/real_sentences.jsonl"
+  ]
+ },
+ "text": {
+  "hyphens": "replaced by spaces before anything else",
+  "digit_tokens": {
+   "rule": "a token that is, after removing surrounding punctuation, one of these keys is replaced by its word; any other token with digits is left to the normaliser, which removes the digits as in Chapter 5",
+   "map": {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "20": "twenty", "50": "fifty", "1st": "first"},
+   "applies_to": "every hypothesis in this analysis, sentences and words alone alike; the frozen graph is not rebuilt"
+  },
+  "normaliser": "reranker.norm: lowercase, every character other than a to z, apostrophe and space becomes a space, spaces collapsed (the same function as the graph builder's norm)",
+  "correct_word": "exact string match after the normaliser, as in Chapter 5"
+ },
+ "phonemes": {
+  "hypothesis_tokens": "reranker.text_phonemes: CMUdict first pronunciation with stress digits removed, otherwise the rule-based fallback; identical to the graph builder's hyp_phonemes on all 1,188 non-empty single-word errors (checked 8 November 2026)",
+  "vocabulary_words": "phoneme_distance.word_phonemes",
+  "distance": "phoneme_distance.phoneme_distance (weighted edit distance divided by the longer length)"
+ },
+ "alignment": {
+  "tool": "jiwer 4.0.0 process_words(reference, hypothesis) on the normalised strings",
+  "substitute_chunks": "paired word by word in order",
+  "empty_hypothesis": "every reference word is a deletion"
+ },
+ "projection": {
+  "neighbours": 3,
+  "max_distance": 0.65,
+  "ties": "alphabetical, as the graph builder",
+  "rule": "a hypothesis token's targets are its 3 nearest vocabulary words by phoneme distance, kept if the distance is at most 0.65; the true word itself never counts as a match"
+ },
+ "error_types": {
+  "order": "reference positions left to right; for each substituted word: merge with the left neighbour, merge with the right neighbour, split with the left inserted token, split with the right inserted token; the first rule that holds is used and each deletion or insertion is used once",
+  "merge": "reference word i is substituted by token h, an adjacent reference word j (i-1 or i+1) is deleted, d(h, phonemes of the two words joined in reference order) <= 0.65 and is lower than both d(h, word i) and d(h, word j)",
+  "split": "reference word i is substituted by token h, an adjacent hypothesis token g (before or after h) is inserted, d(phonemes of h and g joined in hypothesis order, word i) <= 0.65 and is lower than both d(h, word i) and d(g, word i)",
+  "boundary_shift": "a substitution that is not part of a merge or split, where adding the last phoneme of the previous reference word at the start of word i, or the first phoneme of the next reference word at its end, gives a distance to h that is lower than d(h, word i) and at most 0.65",
+  "plain": "every other substitution, deletion and insertion"
+ },
+ "primary": {
+  "id": "Q1",
+  "measure": "share of in-sentence substitutions (not part of a merge or split; both recognisers pooled) with at least one target that is an edge of the true word in the frozen graph, among the substitutions that have at least one target (projectable)",
+  "interval": "95% percentile bootstrap, resampling the 60 sentence texts with all their recordings and both recognisers, 10,000 resamples, numpy.random.default_rng(1337)",
+  "chance": "permutation: within each recogniser the true words are shuffled among its substitutions, targets kept; 10,000 permutations, numpy.random.default_rng(1337); chance level = mean permuted share; one-sided p = (1 + number of permuted shares >= observed) / 10,001",
+  "reading": "above chance if p < 0.05; reported as the share, its interval and the chance level",
+  "minimum": "if fewer than 30 projectable substitutions, counts only and no test"
+ },
+ "secondary": {
+  "Q1_per_model": "the same measure for each recogniser, with its own interval and permutation",
+  "Q1_same_pronunciation": "count of substitutions whose token has distance 0 to the true word, and the Q1 share with them left out",
+  "Q1b_exact_recurrence": "share of in-sentence substitutions whose (true word, token) also appears in confusion_pairs.jsonl as (true, normalised output) for the same recogniser; descriptive, no test",
+  "Q2_error_types": "per recogniser: WER and reference words correct, substituted, deleted, in a merge, in a split; insertions; boundary shifts against a permutation of the neighbour phonemes (the (left, right) context pairs shuffled within recogniser among plain substitutions, 10,000 permutations, default_rng(1337)), one-sided p; up to five most frequent examples per type",
+  "Q3_alone_vs_sentence": "per recogniser, for the 154 vocabulary words in the sentences: exact-word accuracy alone (train and dev word recordings) against the share of their in-sentence occurrences aligned as correct; difference with a 95% bootstrap interval resampling words with all their recordings in both conditions (10,000, default_rng(1337)); Spearman correlation of per-word error rates alone and in sentences with the same bootstrap",
+  "Q4_sentence_model": "descriptive: every in-sentence word error of the three random sentence runs on the 28 real development sentences, D1 at the run's own bonus (0) and free decoding, aligned and classified with the same rules, with its graph status; no statistics"
+ },
+ "outputs": {
+  "runs": ["runs/zeroshot_recheck/", "runs/whisper_medium_zeroshot_sentences_1337/", "runs/wav2vec2_large_zeroshot_sentences_1337/"],
+  "script": "analysis/sentences/c1_sentences.py (step 3, implements this file without changes; any deviation is logged in the plan)",
+  "results": ["reports/sentences/c1_sentences_results.json", "reports/sentences/c1_sentences_alignments.jsonl"],
+  "documents": ["reports/sentences/c1_sentences.docx", "reports/sentences/c1_sentences_ar.docx"],
+  "report": "one short section in the sentence chapter, written with the Contribution 2 part"
+ }
+}

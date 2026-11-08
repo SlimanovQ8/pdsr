@@ -1,0 +1,31 @@
+# Phase 16b, Contribution 1 on sentences: off-the-shelf Whisper-medium, no adaptation, on the
+# sentence corpus. Identical to whisper_medium_zeroshot.yaml except run_id and processed_dir.
+# Only the train and dev splits are decoded (analysis/sentences/C1_SENTENCES_PLAN.md).
+run_id: whisper_medium_zeroshot_sentences
+seed: 1337
+
+model:
+  key: whisper-medium
+  language: en
+  task: transcribe
+
+adaptation:
+  type: none
+
+data:
+  processed_dir: data/processed_sentences
+  train_split: train
+  dev_split: dev
+  test_split: test
+  augment: false
+
+train: {}          # unused for zero-shot; defaults satisfy the schema
+
+eval:
+  beam_size: 5
+  temperature: 0.0
+  compute_semantic_score: true
+
+logging:
+  backend: tensorboard
+  project: pdsr
