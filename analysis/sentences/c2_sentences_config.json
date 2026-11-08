@@ -1,0 +1,71 @@
+{
+ "frozen_on": "2026-11-08",
+ "approved_by": "Sulaiman, 8 November 2026: start Contribution 2 on sentences in full, the same way as Contribution 1 (plan and settings committed before anything is measured)",
+ "plan": "analysis/sentences/C2_SENTENCES_PLAN.md (the full text); EXTENSION_PLAN.md, Phase 16b",
+ "data": {
+  "sentences": {"corpus": "data/processed_sentences", "splits": ["train", "dev"], "recordings": 220, "word_occurrences": 732, "words": 154},
+  "words_alone": {"corpus": "data/processed", "splits": ["train", "dev"], "recordings": 560, "words": "the 154 words the sentences use"},
+  "joined_sequences": {"audio": "runs/sentences_dev/audio/D001.wav to D200.wav", "built_by": "analysis/sentences/dev_sentences.json and sentence_dev.join", "words": "the 80 development word recordings"},
+  "test": "no test recording, test output or test feature is read"
+ },
+ "inputs_frozen": {
+  "c1_alignments": {"path": "reports/sentences/c1_sentences_alignments.jsonl", "sha256": "bfc5d347b2cbab7795287cf19f8ef01dc9f6ca97c79554a240b97817cff6e425"},
+  "c1_results": {"path": "reports/sentences/c1_sentences_results.json", "sha256": "3d7811f74f0edcf5b04a91d9950fa997cfe603bd3e29ae5ea6c74c0636cdaa02"},
+  "ch6_features": {"path": "reports/contribution2/acoustic_features.jsonl", "sha256": "47dd246883882cfca54f4960c18742540b4e5bd7ccf3fef9103372e84db8d2d1", "use": "only its 672 train and dev rows, for the reproduction check; test rows are skipped while reading"},
+  "dev_sentences": {"path": "analysis/sentences/dev_sentences.json", "sha256": "b8651f43a21aa50f481b59989abef36fb6d39858cb86e4fb6573fc5608fe5df7"},
+  "vocab_phonemes": {"path": "analysis/contribution1/vocab_phonemes.json", "sha256": "d0f27ac94ee1b2aa4af3004d802c955d8fccb52cfd0805e03e3ed8f458f32827"}
+ },
+ "alignment": {
+  "model": "facebook/wav2vec2-large-960h, unadapted (the Chapter 5 and 6 recogniser), loaded with pdsr.models.wav2vec2_finetune.load_wav2vec2; its processor prepares the audio as in pdsr eval",
+  "audio": "the processed files as they are",
+  "emissions": "log-softmax of the CTC logits, float32",
+  "target": "the reference words in capitals joined by '|', e.g. BATHROOM|FLOOR|DIRTY",
+  "aligner": "torchaudio.functional.forced_align (torchaudio 2.6.0), blank id 0, then torchaudio.functional.merge_tokens",
+  "frame_s": 0.02,
+  "word_interval": "from the start frame of the word's first letter to the end frame of its last letter",
+  "applied_to": ["the 200 joined sequences", "the 220 sentence recordings", "the 560 word recordings alone (single-word target), for the symmetric sensitivity and the durations"]
+ },
+ "f1": {
+  "pitch": "Praat through Parselmouth: to_pitch(time_step=0.01, pitch_floor=60, pitch_ceiling=400); voiced frames are those with F0 > 0",
+  "formants": "to_formant_burg(time_step=0.01, maximum_formant=5000); F1 read at each voiced frame time; frames with no F1 skipped",
+  "alone": "Chapter 6 measure: the mean F1 over all voiced frames of the whole word recording (phase_b_acoustics.py), recomputed and checked against the saved Chapter 6 values",
+  "in_sentence": "the same two Praat analyses run on the whole sentence recording; the mean F1 over voiced frames whose time lies inside the word's aligned interval (start <= t < end)",
+  "alone_aligned": "sensitivity: the mean F1 over voiced frames inside the aligned interval of the word recording",
+  "missing": "an occurrence with no voiced frame with an F1 value is missing and counted"
+ },
+ "validation": {
+  "data": "the 200 joined sequences, whose true word intervals are rebuilt with sentence_dev's join rules (the word's active part by the D2 threshold); the rebuilt audio must equal the saved file sample for sample, otherwise the script stops",
+  "V1": "per word: IoU of the aligned and true intervals, absolute start and end errors; reported: median IoU, share of words with IoU >= 0.5, median absolute start and end errors in ms",
+  "V2": "per word: F1 inside the aligned interval against F1 inside the true interval, from the same Praat pass on the joined audio; reported: Spearman correlation and median absolute difference in Hz",
+  "adequate_if": "at least 80% of words have IoU >= 0.5 and the V2 Spearman correlation is at least 0.8",
+  "if_not_adequate": "every F1 result inside sentences is reported as unreliable, and the report says so instead of reading the results"
+ },
+ "stats": {
+  "resamples": 10000,
+  "rng": "a fresh numpy.random.default_rng(1337) for each bootstrap",
+  "word_value": "the mean over the word's recordings or occurrences",
+  "Q1_primary": {
+   "measure": "per word D = F1 in sentences minus F1 alone (Chapter 6 measure), for the words with a value in both",
+   "report": "median D with a 95% percentile bootstrap interval resampling words; mean D; number of words with D < 0",
+   "test": "scipy.stats.wilcoxon on the per-word pairs, two-sided, zero_method 'wilcox'",
+   "reading": "F1 differs inside sentences if p < 0.05, in the direction of the median"
+  },
+  "Q1_sensitivity": "the same with F1 alone measured inside the aligned interval of the word recording",
+  "Q2": "Spearman correlation over words between D and E, where E = error rate in sentences minus error rate alone, averaged over the two recognisers, from the per-word counts of c1_sentences_results.json (q3 per_word); 95% bootstrap interval resampling words; scipy p, two-sided",
+  "Q3": {
+   "groups": "each word occurrence by the two recognisers' outputs at its position in c1_sentences_alignments.jsonl: CC both correct; WW-same both wrong with identical output (a deletion is the empty output, a word in a merge or split has that merge's or split's output); WW-diff; RW-whisper; RW-wav2vec2",
+   "counts_known_before_measuring": {"CC": 38, "WW-same": 12, "WW-diff": 536, "RW-whisper": 133, "RW-wav2vec2": 13, "CC_words": 21, "WW-same_words": 9},
+   "contrast_A": "WW-same against CC (the Chapter 6 contrast): Mann-Whitney U two-sided, Cliff's delta, 95% bootstrap interval of delta resampling words with all their occurrences",
+   "contrast_B": "all both-wrong (WW-same and WW-diff) against CC, the same statistics",
+   "vowel_check": "expected F1 per word = mean of the Hillenbrand et al. (1995) adult male F1 values (robustness_checks.F1_REF) over the vowels of its CMUdict pronunciation; residual = observed minus a straight-line fit of observed on expected over all in-sentence occurrences with a value; contrasts A and B on the residuals, Cliff's delta and Mann-Whitney p"
+  },
+  "Q4": "duration, both conditions from the aligned intervals: per word R = duration in sentences / duration alone; median R with a bootstrap interval; Spearman correlation over words between D and log R with a bootstrap interval",
+  "multiplicity": "Q1 is the one primary test; Q1 sensitivity, Q2, Q3 and Q4 are exploratory, reported without correction and labelled so"
+ },
+ "outputs": {
+  "script": "analysis/sentences/c2_sentences.py (implements this file; any change is logged in the plan)",
+  "results": ["reports/sentences/c2_sentences_results.json", "reports/sentences/c2_sentences_occurrences.jsonl", "reports/sentences/c2_sentences_alignment.jsonl"],
+  "documents": ["reports/sentences/c2_sentences.docx", "reports/sentences/c2_sentences_ar.docx"],
+  "report": "one short section in the sentence chapter, after the Contribution 1 section"
+ }
+}
