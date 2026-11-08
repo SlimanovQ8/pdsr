@@ -142,7 +142,7 @@ def cmd_score(run: str) -> None:
     cfg = config()
     if run not in cfg["runs"]:
         raise SystemExit(f"{run} is not one of the frozen runs")
-    variant = cfg["closed_phrase"]["variant"]
+    variant = cfg["sentences"]["closed_phrase"]["variant"]
     out = outputs_path(run)
     words_metrics = RUNS / run / "metrics_test_words.json"
     if out.exists() or words_metrics.exists():
