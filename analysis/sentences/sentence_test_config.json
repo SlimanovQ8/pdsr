@@ -1,0 +1,42 @@
+{
+ "frozen_on": "2026-11-08",
+ "approved_by": "Sulaiman, 8 November 2026: the test of all four sentence runs, with these settings committed (this file and sentence_test.py only) before any test recording is decoded",
+ "plan": "EXTENSION_PLAN.md, Phase 16 and the decision log of 8 November 2026",
+ "runs": [
+  "whisper_medium_lora_sentences_1337",
+  "whisper_medium_lora_sentences_random_1337",
+  "whisper_medium_lora_sentences_random_2024",
+  "whisper_medium_lora_sentences_random_42"
+ ],
+ "test_set_log": {
+  "whisper_medium_lora_sentences_1337": "P20",
+  "whisper_medium_lora_sentences_random_1337": "P21",
+  "whisper_medium_lora_sentences_random_2024": "P22",
+  "whisper_medium_lora_sentences_random_42": "P23"
+ },
+ "sentences": {
+  "split": "data/processed_sentence_model/test_sentences (20 recordings)",
+  "audio": "sentence_dev.live_input: the corpus preparation, then peak normalised to -1 dBFS, as the Nutq server and the real sentence check of development",
+  "primary_decoder": "d1",
+  "d1": "sentence_decoder.d1_decode, beam 4, at most 6 words, over reranker.VOCAB; bonus = the run's own d1_bonus from its 200 development sequences (reports/sentences/sentence_decoder_dev_results_<run>.json)",
+  "secondary_decoders": {
+   "free": "sentence_decoder.free_text, beam 5",
+   "d2": "sentence_decoder.d2_decode, split at pauses, frozen settings of Phase 10"
+  },
+  "closed_phrase": {
+   "phrases": "the 60 sentences of analysis/sentences/recording_sentences.json",
+   "scoring": "vocab_scoring.score_vocab on each phrase's training label tokens (sum of decoder log-probabilities after the forced prompt), as full-vocabulary scoring",
+   "variant": "V1",
+   "rule": "on development only: V1 or V2, whichever gets more of the 28 real development sentences fully right with random seed 1337; a tie keeps V1",
+   "development_result": {"V1": "28 of 28 fully right, WER 0.0", "V2": "27 of 28 fully right, WER 2.17"},
+   "development_file": "reports/sentences/closed_phrase_dev.json"
+  },
+  "outputs": "per decoder and for closed-phrase scoring: WER over all words, word errors, sentences fully right, by length (2 to 5 words), and a 95% bootstrap interval of the WER; the mean over the three random runs"
+ },
+ "words": {
+  "command": "pdsr eval --run runs/<run> --split test_words (free decoding, beam 5, the processed corpus audio), the 68 test words",
+  "baseline": "the augmented word run of the same seed, runs/whisper_medium_lora_aug_<seed>/predictions.jsonl (test-set log P17 to P19); plain 1337 is compared with augmented 1337",
+  "test": "exact two-sided McNemar test on exact-word correctness (fixed and broken words)"
+ },
+ "bootstrap": {"unit": "recording", "resamples": 10000, "seed": 20261108, "interval": "95% percentile"}
+}
