@@ -191,4 +191,7 @@ already reported in the sentence chapter are not analysed again.
 
 | Date | Change | Reason |
 |---|---|---|
-| | None yet | |
+| 2026-11-08 | Clarification, no change of method: every bootstrap and permutation draws from its own fresh `default_rng(1337)`; the Q1 shuffle runs over all of a recogniser's substitutions (as written), and the share is taken over the projectable ones | How the script reads the plan, written down before the script was run |
+| 2026-11-08 | Added one descriptive count to Q2: the outputs at least three times longer than their sentence and the inserted words they hold. Nothing else changed | After the run, Whisper's inserted words were seen to come mostly from a few long repeated outputs, which the report should say |
+| 2026-11-08 | The report section on Contribution 1 is written now, and the Contribution 2 part will be added to it later, not written together | Sulaiman asked for steps 2 to 4 in full on 8 November |
+| 2026-11-19 | Supervisor decision, no change to the analysis: the results go in the report (Section 9.7), with the section titled as exploratory | Dr. Lulwah (email 48): "Contribution 1 sounds worth including, clearly labelled exploratory" |
