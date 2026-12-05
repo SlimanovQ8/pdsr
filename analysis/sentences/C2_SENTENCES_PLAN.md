@@ -141,4 +141,6 @@ labelled so. Every result is an association for this speaker and these recognise
 
 | Date | Change | Reason |
 |---|---|---|
-| | None yet | |
+| 2026-11-08 | Outcome of the rule, no change: the aligner did not pass its check (60.2% of words with IoU of at least 0.5 against the 80% required; V2 correlation 0.74 against 0.8), so every F1 and duration result inside sentences is reported as unreliable and not read | The rule above, applied as written. Durations come from the same intervals, so they are treated the same way |
+| 2026-11-08 | Added `c2_sentences_diagnosis.py`, a description of how the placed intervals differ from the true ones (shorter, starting late, worst for the last word). It reads only the validation file and changes no result or rule | To explain the failed check in the report |
+| 2026-11-19 | Supervisor decision, no new analysis: the word boundaries are not marked by hand and Contribution 2 on sentences is left as an open question for future work; the failed check stays reported and the F1 results stay uninterpreted, as planned | Dr. Lulwah (email 48): with only 12 shared-error words (against 38 both right) the comparison would remain weak, and manual alignment would not address that |
