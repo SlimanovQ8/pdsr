@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "analysis" / "sentences"))
 
 import build_sentence_model_data as data  # noqa: E402
+import sentence_decoder_real_dev as real_dev  # noqa: E402
 import sentence_dev as dev  # noqa: E402
 import sentence_model_dev as model_dev  # noqa: E402
 
@@ -94,3 +95,25 @@ class TestRule:
 
     def test_tie_on_joined_keeps_plain(self) -> None:
         assert not model_dev.use_examples(30.0, 30.0, 10, 5, 8, 4)
+
+
+def pick(errors: tuple[int, int, int], joined: tuple[float, float, float]) -> str:
+    """The rule on (D1, free, D2) values."""
+    names = ("d1", "free", "d2")
+    real_errors = dict(zip(names, errors, strict=True))
+    return real_dev.pick(real_errors, dict(zip(names, joined, strict=True)))
+
+
+class TestDecoderRule:
+    def test_lowest_joined_among_the_close_ones(self) -> None:
+        assert pick((12, 10, 11), (9.0, 8.0, 20.0)) == "free"
+
+    def test_far_on_real_sentences_is_out_even_if_best_joined(self) -> None:
+        assert pick((14, 10, 11), (5.0, 8.0, 20.0)) == "free"
+
+    def test_margin_is_inclusive(self) -> None:
+        assert pick((13, 10, 20), (5.0, 8.0, 1.0)) == "d1"
+
+    def test_tie_prefers_d1_then_free(self) -> None:
+        assert pick((10, 10, 10), (8.0, 8.0, 8.0)) == "d1"
+        assert pick((20, 10, 10), (1.0, 8.0, 8.0)) == "free"
