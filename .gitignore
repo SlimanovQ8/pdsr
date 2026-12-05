@@ -36,6 +36,9 @@ wandb/
 Thumbs.db
 .vscode/
 
+# Browser automation scratch (page snapshots of signed-in sessions), local only
+/.playwright-mcp/
+
 # Flutter app and design handoff (separate project, kept out of this repo)
 /nutq/
 /design_handoff_nutq/
