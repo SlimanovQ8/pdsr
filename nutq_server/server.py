@@ -14,12 +14,18 @@ because phone takes arrive at whatever level the mic gave while the training
 clips peak near 0 dBFS (median -0.1). Audio is never kept: the upload goes to a
 temporary file that is deleted straight after decoding.
 
+Sentence mode (the Sentences screen) runs a second model, the sentence model of
+EXTENSION_PLAN.md Phase 16, set in analysis/sentences/app_sentence_config.json: D1 for any
+sentence of the 185 words, and closed-phrase scoring over the 60 recorded phrases for the
+phrase mode. The word screen keeps the word model above.
+
 Usage, from the repo root:
-  .venv\\Scripts\\python.exe nutq_server\\server.py [--run whisper_medium_lora_1337] [--port 8765]
+  .venv\\Scripts\\python.exe nutq_server\\server.py [--run whisper_medium_lora_1337]
+      [--sentence-run <run>] [--port 8765]
 
 Endpoints:
   GET  /health      {"ok": true, "run": ..., "device": ..., "vocab": 185,
-                     "sentences": "D1" | "D2" | null}
+                     "sentences": "D1" | "D2" | null, "sentence_run": ..., "phrases": 60}
   POST /transcribe  body = WAV bytes ->
                     {"kind": "strong" | "unsure" | "didntCatch", "word": ...,
                      "alternatives": [...], "heard": ..., "logprob": ..., "ms": ...}
@@ -27,9 +33,11 @@ Endpoints:
                     analysis/sentences/live_sentences.json) and X-Nutq-Retake: 1 ->
                     {"kind": "sentence" | "didntCatch", "design", "text", "words", "free",
                      "outputs": {"D1", "D2"}, "reference", "ms", ...}
-                    Sentence mode (IMPROVEMENT_PLAN.md, Phase 10) runs only once the decoder is
-                    frozen in analysis/sentences/sentence_config.json. With a session header, each
-                    take adds one text line (no audio) to runs/live_sentences/<session>.jsonl.
+                    With a session header, each take adds one text line (no audio) to
+                    runs/live_sentences/<session>.jsonl.
+  POST /phrase      body = WAV bytes ->
+                    {"kind": "phrase" | "didntCatch", "text", "alternatives": [3 phrases],
+                     "ms", ...}
 """
 
 import argparse
@@ -79,8 +87,13 @@ SILENCE_DBFS = -45.0
 TARGET_PEAK = 10 ** (-1 / 20)  # -1 dBFS
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # ~5 min of 16 kHz mono WAV
 SR = 16_000
-# Sentence mode (Phase 10): the frozen decoder, the fixed sentence list, and the text-only live log.
-SENTENCE_CONFIG = ROOT / "analysis" / "sentences" / "sentence_config.json"
+# Sentence mode: the sentence model and its decoder (EXTENSION_PLAN.md Phase 16; the Phase 10
+# record stays in sentence_config.json), the 60 phrases of the phrase mode, the fixed live list
+# and the text-only live log.
+SENTENCE_CONFIG = ROOT / "analysis" / "sentences" / "app_sentence_config.json"
+PHRASES = ROOT / "analysis" / "sentences" / "recording_sentences.json"
+N_PHRASE_ALTERNATIVES = 3
+SENTENCE_REPORTS = ROOT / "reports" / "sentences"
 LIVE_SENTENCES = ROOT / "analysis" / "sentences" / "live_sentences.json"
 LIVE_LOG_DIR = ROOT / "runs" / "live_sentences"
 SESSION_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")  # becomes a file name
@@ -92,6 +105,27 @@ def load_sentence_config(path: Path = SENTENCE_CONFIG) -> tuple[dict | None, str
         return None, None
     raw = path.read_bytes()
     return json.loads(raw), hashlib.sha1(raw).hexdigest()
+
+
+def load_phrases(path: Path = PHRASES) -> list[str]:
+    """The 60 recorded phrases, in list order (the order breaks a tie)."""
+    return [s["text"] for s in json.loads(path.read_text(encoding="utf-8"))["sentences"]]
+
+
+def rank_phrases(
+    scores, phrases: list[str], k: int = N_PHRASE_ALTERNATIVES
+) -> tuple[str, list[str]]:
+    """The best phrase and the next k, highest score first; ties keep list order."""
+    order = sorted(range(len(phrases)), key=lambda i: -float(scores[i]))
+    return phrases[order[0]], [phrases[i] for i in order[1 : k + 1]]
+
+
+def d1_bonus_for(run: str) -> float:
+    """A sentence run's own D1 bonus, chosen on its 200 development sequences."""
+    path = SENTENCE_REPORTS / f"sentence_decoder_dev_results_{run}.json"
+    if not path.exists():
+        raise SystemExit(f"{path} not found: {run} has no development sequences, so no D1 bonus")
+    return float(json.loads(path.read_text(encoding="utf-8"))["d1_bonus"])
 
 
 def live_items(path: Path = LIVE_SENTENCES) -> dict[str, str]:
@@ -172,48 +206,70 @@ def decide(beams: list[dict]) -> dict:
 class Recogniser:
     """The merged Whisper model plus the per-request pipeline."""
 
-    def __init__(self, run_name: str):
+    def __init__(self, run_name: str, sentence_run: str | None = None):
         import torch
         import transformers
 
+        transformers.logging.set_verbosity_error()  # keep the console to one line per word
+
+        self.run = run_name
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self._torch = torch
+        self._lock = threading.Lock()  # one GPU, one decode at a time
+        self.model, self.processor = self._load(run_name)
+        self.sentence_config, self.sentence_config_sha1 = load_sentence_config()
+        self.sentence_run = None
+        self.phrases: list[str] = []
+        if self.sentence_config:
+            self.sentence_run = sentence_run or self.sentence_config["run"]
+            # A run's own development bonus: the frozen one for the configured run.
+            self.d1_bonus = (
+                float(self.sentence_config["d1_bonus"])
+                if self.sentence_run == self.sentence_config["run"]
+                else d1_bonus_for(self.sentence_run)
+            )
+            if self.sentence_run == run_name:
+                self.sentence_model, self.sentence_processor = self.model, self.processor
+            else:
+                self.sentence_model, self.sentence_processor = self._load(self.sentence_run)
+            self.phrases = load_phrases()
+        # Untimed warm-up through the whole path: librosa compiles its trim
+        # code on first use (~8 s), which would otherwise land on the first word.
+        self.transcribe_wav(_tone_wav())
+        if self.sentence_config:
+            self.sentence_wav(_tone_wav())
+            self.phrase_wav(_tone_wav())
+
+    def _load(self, run_name: str):
+        """One run's merged Whisper model (fp16 on the GPU) and its processor."""
         from pdsr.evaluate import _load_model_for_eval, _load_run_config
         from pdsr.utils.seeding import set_all_seeds
-
-        transformers.logging.set_verbosity_error()  # keep the console to one line per word
 
         run_dir = ROOT / "runs" / run_name
         if not run_dir.exists():
             raise SystemExit(f"{run_dir} not found")
         cfg, _ = _load_run_config(run_dir)
         set_all_seeds(cfg.seed)
-        self.run = run_name
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        model, self.processor, family = _load_model_for_eval(cfg, run_dir)
+        model, processor, family = _load_model_for_eval(cfg, run_dir)
         if family != "whisper":
             raise SystemExit(f"{run_name} is not a Whisper run")
         model = model.to(self.device).eval()
         if self.device == "cuda":
             model = model.half()  # as export_beams.py, so scores match the dev calibration
-        self.model = model
-        self._torch = torch
-        self._lock = threading.Lock()  # one GPU, one decode at a time
-        self.sentence_config, self.sentence_config_sha1 = load_sentence_config()
-        # Untimed warm-up through the whole path: librosa compiles its trim
-        # code on first use (~8 s), which would otherwise land on the first word.
-        self.transcribe_wav(_tone_wav())
-        if self.sentence_config:
-            self.sentence_wav(_tone_wav())
+        return model, processor
 
     @property
     def sentence_design(self) -> str | None:
         return self.sentence_config["design"] if self.sentence_config else None
 
-    def beams(self, waveform: np.ndarray) -> list[dict]:
-        inputs = self.processor.feature_extractor(
+    def beams(self, waveform: np.ndarray, model=None, processor=None) -> list[dict]:
+        model = model or self.model
+        processor = processor or self.processor
+        inputs = processor.feature_extractor(
             [waveform], sampling_rate=SR, return_tensors="pt"
-        ).input_features.to(device=self.device, dtype=self.model.dtype)
+        ).input_features.to(device=self.device, dtype=model.dtype)
         with self._lock, self._torch.no_grad():
-            out = self.model.generate(
+            out = model.generate(
                 inputs,
                 num_beams=N_BEAMS,
                 do_sample=False,
@@ -221,7 +277,7 @@ class Recogniser:
                 output_scores=True,
                 return_dict_in_generate=True,
             )
-        texts = self.processor.batch_decode(out.sequences, skip_special_tokens=True)
+        texts = processor.batch_decode(out.sequences, skip_special_tokens=True)
         scores = out.sequences_scores.tolist()
         return [
             {"text": t.strip(), "score": round(s, 4)} for t, s in zip(texts, scores, strict=True)
@@ -264,16 +320,16 @@ class Recogniser:
         y = peak_normalise(samples)
         words = list(vocab.VOCAB)
 
+        model, processor = self.sentence_model, self.sentence_processor
+
         def run(which):
             t = time.perf_counter()
             with self._lock:
                 if which == "D1":
-                    feats = sd.features(self.processor, y)
-                    out, _ = sd.d1_decode(
-                        self.model, self.processor, feats, words, bonus=cfg["d1_bonus"]
-                    )
+                    feats = sd.features(processor, y)
+                    out, _ = sd.d1_decode(model, processor, feats, words, bonus=self.d1_bonus)
                 else:
-                    out = sd.d2_decode(self.model, self.processor, y, words)
+                    out = sd.d2_decode(model, processor, y, words)
             return " ".join(out), round((time.perf_counter() - t) * 1000)
 
         text, ms_design = run(design)
@@ -282,7 +338,7 @@ class Recogniser:
         def rest():
             other = "D2" if design == "D1" else "D1"
             t = time.perf_counter()
-            free = self.beams(y)[0]["text"]
+            free = self.beams(y, model, processor)[0]["text"]
             ms_free = round((time.perf_counter() - t) * 1000)
             other_text, ms_other = run(other)
             return {
@@ -292,6 +348,26 @@ class Recogniser:
             }
 
         return answer, rest
+
+    def phrase_wav(self, wav: bytes) -> dict:
+        """Phrase mode: the closest of the 60 phrases by closed-phrase scoring, and 3 more."""
+        import sentence_decoder as sd
+        import vocab_scoring as vs
+
+        if not self.sentence_config:
+            raise RuntimeError("sentence mode is not set up")
+        samples, level = self._prepare(wav)
+        answer = {"level_dbfs": round(level, 1)}
+        if level < SILENCE_DBFS:
+            return {**answer, "kind": "didntCatch", "text": "", "alternatives": []}
+        y = peak_normalise(samples)
+        with self._lock:
+            feats = sd.features(self.sentence_processor, y)
+            sums, _ = vs.score_vocab(
+                self.sentence_model, self.sentence_processor, feats, self.phrases
+            )
+        best, alternatives = rank_phrases(sums, self.phrases)
+        return {**answer, "kind": "phrase", "text": best, "alternatives": alternatives}
 
     def sentence_wav(self, wav: bytes) -> dict:
         """Answer and log record together (used for the warm-up and by scripts)."""
@@ -349,6 +425,8 @@ def make_handler(engine, log_dir: Path = LIVE_LOG_DIR):
                         "device": engine.device,
                         "vocab": len(rr.VOCAB),
                         "sentences": engine.sentence_design,
+                        "sentence_run": getattr(engine, "sentence_run", None),
+                        "phrases": len(getattr(engine, "phrases", [])),
                     },
                 )
             else:
@@ -364,6 +442,9 @@ def make_handler(engine, log_dir: Path = LIVE_LOG_DIR):
         def do_POST(self):
             if self.path == "/sentence":
                 self._sentence()
+                return
+            if self.path == "/phrase":
+                self._phrase()
                 return
             if self.path != "/transcribe":
                 self._json(404, {"error": "not found"})
@@ -385,6 +466,30 @@ def make_handler(engine, log_dir: Path = LIVE_LOG_DIR):
                 result.get("logprob"),
                 result["kind"],
                 result.get("word"),
+                result.get("alternatives") or "",
+                result["ms"],
+            )
+            self._json(200, result)
+
+        def _phrase(self):
+            if not engine.sentence_design:
+                self._json(503, {"error": "sentence mode is not set up"})
+                return
+            wav = self._read_wav()
+            if wav is None:
+                return
+            start = time.perf_counter()
+            try:
+                result = engine.phrase_wav(wav)
+            except Exception as e:
+                logger.exception("phrase failed")
+                self._json(500, {"error": f"{type(e).__name__}: {e}"})
+                return
+            result["ms"] = round((time.perf_counter() - start) * 1000)
+            logger.info(
+                "phrase -> %s %r %s in %d ms",
+                result["kind"],
+                result.get("text"),
                 result.get("alternatives") or "",
                 result["ms"],
             )
@@ -493,6 +598,11 @@ def lan_addresses() -> tuple[str | None, list[str]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--run", default=DEFAULT_RUN, help="run directory name under runs/")
+    parser.add_argument(
+        "--sentence-run",
+        default=None,
+        help="sentence model run under runs/ (default: the one in app_sentence_config.json)",
+    )
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
@@ -501,9 +611,17 @@ def main() -> None:
     # Windows throttles background processes; a throttled CPU thread slows every GPU step.
     logger.info("power throttling off: %s", sentence_decoder.prefer_speed())
     logger.info("loading %s ...", args.run)
-    engine = Recogniser(args.run)
+    engine = Recogniser(args.run, sentence_run=args.sentence_run)
     server = ThreadingHTTPServer(("0.0.0.0", args.port), make_handler(engine))
     logger.info("ready on %s (%s)", args.run, engine.device)
+    if engine.sentence_run:
+        logger.info(
+            "sentences: %s on %s (bonus %s); phrases: %d",
+            engine.sentence_design,
+            engine.sentence_run,
+            engine.d1_bonus,
+            len(engine.phrases),
+        )
     primary, others = lan_addresses()
     if primary:
         logger.info("in the app: Settings > Recognition > %s:%d", primary, args.port)

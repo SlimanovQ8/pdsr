@@ -86,10 +86,12 @@ class FakeEngine:
     device = "cpu"
     sentence_design = "D1"
     sentence_config_sha1 = "abc"
+    sentence_run = "fake_sentence_run"
 
     def __init__(self):
         self.received = []
         self.rest_calls = 0
+        self.phrases = ["no thanks", "water please", "sit chair"]
 
     def sentence_answer(self, wav: bytes):
         self.received.append(wav)
@@ -114,6 +116,15 @@ class FakeEngine:
     def transcribe_wav(self, wav: bytes) -> dict:
         self.received.append(wav)
         return {"kind": "strong", "word": "water", "alternatives": [], "heard": "water"}
+
+    def phrase_wav(self, wav: bytes) -> dict:
+        self.received.append(wav)
+        return {
+            "kind": "phrase",
+            "text": "water please",
+            "alternatives": ["no thanks", "sit chair"],
+            "level_dbfs": -12.0,
+        }
 
 
 @pytest.fixture
@@ -205,6 +216,8 @@ def test_http_health_and_transcribe(served):
             "device": "cpu",
             "vocab": 185,
             "sentences": "D1",
+            "sentence_run": "fake_sentence_run",
+            "phrases": 3,
         }
 
     req = urllib.request.Request(
@@ -230,3 +243,56 @@ def test_http_rejects_empty_body_and_unknown_paths(served):
     with pytest.raises(urllib.error.HTTPError) as e:
         urllib.request.urlopen(f"{base}/nope", timeout=5)
     assert e.value.code == 404
+
+
+def test_rank_phrases_orders_by_score_and_keeps_list_order_on_ties():
+    phrases = ["a b", "c d", "e f", "g h", "i j"]
+    best, alts = ns.rank_phrases(np.array([-5.0, -1.0, -3.0, -1.0, -9.0]), phrases)
+    assert best == "c d"
+    assert alts == ["g h", "e f", "a b"]
+    assert ns.rank_phrases(np.array([-1.0, -2.0]), ["x", "y"], k=3) == ("x", ["y"])
+
+
+def test_phrase_endpoint_returns_the_best_phrase_and_alternatives(served):
+    base, engine = served
+    req = urllib.request.Request(f"{base}/phrase", data=b"RIFF-fake-wav", method="POST")
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        out = json.load(resp)
+    assert out["kind"] == "phrase"
+    assert out["text"] == "water please"
+    assert out["alternatives"] == ["no thanks", "sit chair"]
+    assert isinstance(out["ms"], int)
+    assert not engine.log_dir.exists()  # the phrase mode logs nothing
+
+
+def test_phrase_endpoint_waits_for_sentence_mode_and_needs_a_body(served):
+    base, engine = served
+    empty = urllib.request.Request(f"{base}/phrase", data=b"", method="POST")
+    with pytest.raises(urllib.error.HTTPError) as e:
+        urllib.request.urlopen(empty, timeout=5)
+    assert e.value.code == 400
+    engine.sentence_design = None
+    req = urllib.request.Request(f"{base}/phrase", data=b"RIFF-fake-wav", method="POST")
+    with pytest.raises(urllib.error.HTTPError) as e:
+        urllib.request.urlopen(req, timeout=5)
+    assert e.value.code == 503
+
+
+def test_app_sentence_config_uses_the_sentence_model_with_its_own_d1_bonus():
+    cfg, sha1 = ns.load_sentence_config()
+    assert cfg is not None and len(sha1) == 40
+    assert cfg["design"] == "D1"
+    assert "sentences" in cfg["run"]
+    assert ns.load_phrases() == [
+        s["text"] for s in json.loads(ns.PHRASES.read_text(encoding="utf-8"))["sentences"]
+    ]
+    assert len(ns.load_phrases()) == 60
+    dev = ns.SENTENCE_REPORTS / f"sentence_decoder_dev_results_{cfg['run']}.json"
+    if not dev.exists():
+        pytest.skip("development sequences not on this machine")
+    assert ns.d1_bonus_for(cfg["run"]) == cfg["d1_bonus"]
+
+
+def test_d1_bonus_needs_the_runs_development_sequences():
+    with pytest.raises(SystemExit):
+        ns.d1_bonus_for("no_such_run")

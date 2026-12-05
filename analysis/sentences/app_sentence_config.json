@@ -1,0 +1,34 @@
+{
+ "decided_on": "2026-11-08",
+ "purpose": "The app's sentence mode (Nutq Sentences screen), EXTENSION_PLAN.md Phase 16: the new sentence model and the decoder chosen by the development rule (D1, not D2), plus a phrase mode with closed-phrase scoring over the 60 phrases. The Phase 10 record stays in sentence_config.json.",
+ "run": "whisper_medium_lora_sentences_random_1337",
+ "run_reason": "Random-order examples were chosen by the data rule on seed 1337, and the decoder rule was applied on the same run; seed 1337 is also the seed of the app's word model. Seeds 2024 and 42 are close on development and can be loaded with --sentence-run.",
+ "design": "D1",
+ "d1_bonus": 0,
+ "d1_bonus_source": "the run's own 200 development sequences (reports/sentences/sentence_decoder_dev_results_whisper_medium_lora_sentences_random_1337.json)",
+ "d1": {
+  "beam": 4,
+  "max_words": 6,
+  "vocabulary": "reranker.VOCAB (185 words)"
+ },
+ "phrases": {
+  "list": "analysis/sentences/recording_sentences.json",
+  "count": 60,
+  "scoring": "vocab_scoring.score_vocab on each phrase's training label tokens, variant V1 (sum of decoder log-probabilities), as analysis/sentences/sentence_test_config.json",
+  "alternatives": 3,
+  "confidence": "none: the app shows the best phrase and the next three; no threshold was tuned"
+ },
+ "audio": "the corpus preparation, then peak normalised to -1 dBFS, then a silence gate at -45 dBFS (as the word mode)",
+ "development": {
+  "real_sentences_d1": {
+   "word_errors": 8,
+   "words": 92,
+   "fully_right": 22,
+   "of": 28
+  },
+  "joined_sequences_d1_wer": 9.27,
+  "phrases_v1_fully_right": 28
+ },
+ "test_set_log": "P21 (D1 4.41% WER, 17 of 20 sentences; closed-phrase 20 of 20); reported, not used for any choice here",
+ "code": "nutq_server/server.py, analysis/sentences/sentence_decoder.py, analysis/contribution1/vocab_scoring.py"
+}

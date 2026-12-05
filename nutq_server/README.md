@@ -27,8 +27,10 @@ to type in the app under Settings → Recognition, e.g. `172.20.10.2:8765`.
 The phone and the PC must be on the same Wi-Fi or hotspot. In the Android
 emulator, use `10.0.2.2:8765`.
 
-Options: `--run <run dir under runs/>` (default `whisper_medium_lora_1337`),
-`--port <n>` (default 8765).
+Options: `--run <run dir under runs/>` (default `whisper_medium_lora_1337`, the
+word model), `--sentence-run <run>` (default: the sentence model in
+`analysis/sentences/app_sentence_config.json`), `--port <n>` (default 8765).
+Loading both models takes about two minutes.
 
 ## What the app shows
 
@@ -52,26 +54,40 @@ per word, 0.9 s worst.
 - `POST /transcribe` with the WAV as the body:
   `{"kind": "strong" | "unsure" | "didntCatch", "word", "alternatives", "heard", "logprob", "level_dbfs", "ms"}`
 
+- `POST /phrase` with the WAV as the body:
+  `{"kind": "phrase" | "didntCatch", "text", "alternatives", "level_dbfs", "ms"}`; the closest
+  of the 60 recorded phrases and the next three. Nothing is logged.
 - `POST /sentence` with the WAV as the body, and optionally the headers
   `X-Nutq-Session` (letters, digits, `_`, `-`), `X-Nutq-Item` (an ID from
   `analysis/sentences/live_sentences.json`, e.g. `S07`) and `X-Nutq-Retake: 1`:
   `{"kind": "sentence" | "didntCatch", "design", "text", "words", "free", "outputs": {"D1", "D2"}, "reference", "level_dbfs", "ms", "ms_parts"}`
 
-## Sentence test (IMPROVEMENT_PLAN.md, Phase 10)
+## Sentences screen (EXTENSION_PLAN.md, Phase 16)
 
-Sentence mode turns on only when the decoder is frozen in
-`analysis/sentences/sentence_config.json` (`/health` then reports `"sentences": "D1"` or `"D2"`).
-Each take is decoded three ways on the same audio: free decoding (the model's
-own text), D1 (vocabulary-constrained beam search) and D2 (split at pauses,
-one frozen-V1 word per part); the app shows the frozen design's sentence.
+The Sentences screen uses a second model, the sentence model trained on the
+speaker's words, sentences and random-order examples
+(`whisper_medium_lora_sentences_random_1337`), set in
+`analysis/sentences/app_sentence_config.json` with the decoder chosen on
+development data: D1 at the run's own bonus. The word screen keeps the word
+model. Two modes:
 
-With a session header, every take adds one line to
-`runs/live_sentences/<session>.jsonl`: time, sentence ID, its reference text
-(looked up here, never sent by the phone), all three outputs, level and
-timings. Text only: the audio is deleted after decoding, as for single words.
-Practice takes are logged under the session `practice`.
+| Mode | Endpoint | What it does |
+| --- | --- | --- |
+| Any sentence | `/sentence` | D1: any sequence of the 185 words, in any order |
+| My phrases | `/phrase` | closed-phrase scoring: the closest of the 60 recorded phrases, plus the next three |
 
-In the app: Settings, then Sentence test. Results of a session:
+Same-output check on the 28 real development sentences through HTTP
+(`nutq_server/check_dev_sentences.py`, development only): D1 gave the saved
+development output on 28 of 28 (22 fully right), phrase mode
+28 of 28 (28 fully right). Time per take on an RTX 2070 Super:
+D1 median 3.9 s (worst 8.5 s), phrase median 0.9 s
+(worst 3.5 s).
+
+The Phase 10 live test path is kept: with a session header, `/sentence` also
+logs free decoding and D2 (on the sentence model) after the reply, text only.
+The Phase 10 record stays in `analysis/sentences/sentence_config.json`.
+
+Results of a logged session:
 `.venv\Scripts\python.exe analysis\sentences\live_results.py <session>`.
 
 There is no authentication: anyone on the same network can send audio to it
